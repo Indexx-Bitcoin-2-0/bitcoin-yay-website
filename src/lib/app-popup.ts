@@ -18,6 +18,7 @@ export type AppPopup = {
   popupNoteIcon?: string;
   updatedAt?: string;
   active?: boolean;
+  appPopups?: Record<string, boolean>;
 };
 
 const POPUP_NAME = "btcy-app-popup";
@@ -34,7 +35,7 @@ export function loadAppPopup(): Promise<AppPopup | null> {
       .then(response => (response.ok ? response.json() : null))
       .then(payload => {
         const popup: AppPopup | null = payload?.data ?? null;
-        if (!popup?.active || !(popup.title || popup.body)) return null;
+        if (!popup?.active || popup.appPopups?.loyaltyAirdrop === false || !(popup.title || popup.body)) return null;
         try {
           if (localStorage.getItem(popupDismissKey(popup))) return null;
         } catch { /* storage blocked: show it */ }
