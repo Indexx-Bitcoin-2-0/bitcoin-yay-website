@@ -11,7 +11,6 @@ import {
 } from "@/components/ui/carousel";
 import NewYearPromotionalBanner from "./NewYearPromotionalBanner";
 import SlateLotteryBanner from "./SlateLotteryBanner";
-import BlackFridayAirdropBanner from "./BlackFridayAirdropBanner";
 import LeaderboardBanner from "./LeaderboardBanner";
 
 
@@ -46,10 +45,6 @@ const HomeBannerSlider = () => {
       onMouseLeave={() => setIsPaused(false)}
     >
       <CarouselContent className="items-stretch">
-        {/* The current airdrop goes first. */}
-        <CarouselItem>
-          <BlackFridayAirdropBanner />
-        </CarouselItem>
         <CarouselItem>
           <NewYearPromotionalBanner />
         </CarouselItem>
