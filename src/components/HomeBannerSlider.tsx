@@ -14,6 +14,7 @@ import SlateLotteryBanner from "./SlateLotteryBanner";
 import BlackFridayAirdropBanner from "./BlackFridayAirdropBanner";
 import LeaderboardBanner from "./LeaderboardBanner";
 
+
 // Time each banner stays before auto-advancing (ms).
 const AUTOPLAY_INTERVAL = 6000;
 
