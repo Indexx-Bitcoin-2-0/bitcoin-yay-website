@@ -36,7 +36,7 @@ export type Campaign = {
   points?: PointsRules | null;
 };
 
-export type PointsTier = { key: string; title?: string; points: number };
+export type PointsTier = { key: string; title?: string; points: number; reward?: string };
 export type PointsRules = {
   daily: { mining: number; watch_earn: number; social_boost: number; share_boost: number; allFourBonus: number };
   streak: { days: number; points: number; max: number };
