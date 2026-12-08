@@ -31,6 +31,41 @@ export type Campaign = {
   displayTimeZone?: string;
   allowRegistration?: boolean;
   faq?: Array<{ question: string; answer: string }>;
+  /** New Year Airdrop and later: Yay Points instead of a referral draw. */
+  pointsEnabled?: boolean;
+  points?: PointsRules | null;
+};
+
+export type PointsTier = { key: string; title?: string; points: number };
+export type PointsRules = {
+  daily: { mining: number; watch_earn: number; social_boost: number; share_boost: number; allFourBonus: number };
+  streak: { days: number; points: number; max: number };
+  followAll: number;
+  qualifiedReferral: number;
+  p2pFirstBuy: number;
+  p2pRepeatBuy: number;
+  p2pRepeatBuyMax: number;
+  referralFirstBuy: number;
+  p2pSale: number;
+  p2pSaleMax: number;
+  doublePoints?: { start: string; end: string } | null;
+  tiers: PointsTier[];
+};
+export type Points = {
+  total: number;
+  breakdown: Record<string, number>;
+  tier: PointsTier | null;
+  nextTier: (PointsTier & { remaining: number }) | null;
+  referredBuyers: number;
+  rank: number | null;
+  today: { day: string; done: string[] };
+};
+export type PointsLeaderboard = { updatedAt: string | null; rows: Array<{ rank: number; participant: string; points: number; tier: string | null; referredBuyers: number }> };
+export type CommunityPool = {
+  newBuyerTrades: number;
+  steps: Array<{ step: number; trades: number; amount: number | string | null; currency: string; unlocked: boolean }>;
+  unlockedStep: number;
+  next: { step: number; trades: number; remaining: number } | null;
 };
 
 export type LeaderboardRow = { rank: number; participant: string; verifiedReferrals: number; totalReferrals: number; milestone: string | null; milestoneTitle: string | null; luckyDrawEligible: boolean };
@@ -49,6 +84,7 @@ export type Progress = {
   isWinner?: boolean;
   referralUrl?: string;
   statusMessage?: string;
+  points?: Points | null;
 };
 
 const DEFAULT_TIME_ZONE = "America/Los_Angeles";
@@ -104,6 +140,8 @@ const readJson = async <T>(response: Response): Promise<T> => {
 
 export const getCampaign = () => fetch(CAMPAIGN_BASE).then(response => readJson<Campaign>(response));
 export const getLeaderboard = () => fetch(`${CAMPAIGN_BASE}/leaderboard`).then(response => readJson<LeaderboardRow[]>(response));
+export const getPointsLeaderboard = () => fetch(`${CAMPAIGN_BASE}/points/leaderboard`).then(response => readJson<PointsLeaderboard>(response));
+export const getCommunityPool = () => fetch(`${CAMPAIGN_BASE}/community-pool`).then(response => readJson<CommunityPool>(response));
 export const getWinners = () => fetch(`${CAMPAIGN_BASE}/winners`).then(response => readJson<Winners>(response));
 
 export const getProgress = (token: string) =>
