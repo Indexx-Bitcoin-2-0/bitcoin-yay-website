@@ -5,7 +5,8 @@ import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import PopupComponent from "@/components/PopupComponent";
 import CustomButton from "@/components/CustomButton";
-import DefaultArt from "@/assets/images/btcy-airdrop/btcy-airdrop-eagle.webp";
+// Same default art as the app's airdrop popup, so both match when the admin sets no image.
+import DefaultArt from "@/assets/images/btcy-airdrop/btcy-airdrop-rider.png";
 import UsdxxMark from "@/assets/images/usdxx/usdxx-mark.webp";
 import BtcyMark from "@/assets/images/btcy-airdrop/btcy-mark.png";
 import { AppPopup, isPopupHiddenOn, loadAppPopup, popupDismissKey, popupLinkHref } from "@/lib/app-popup";

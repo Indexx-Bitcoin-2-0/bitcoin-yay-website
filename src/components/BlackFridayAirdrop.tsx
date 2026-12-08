@@ -28,7 +28,7 @@ import {
 
 // Same look as the main /airdrop page: big headings, art beside the hero,
 // illustrated steps, Key Dates and FAQs. The reward is paid in BTCY Tokens.
-import EagleArt from "@/assets/images/btcy-airdrop/btcy-airdrop-eagle.webp";
+import EagleArt from "@/assets/images/btcy-airdrop/btcy-airdrop-rider.png";
 import BtcyCoin from "@/assets/images/quantum-mining/btcy-icon.webp";
 import BtcyMark from "@/assets/images/btcy-airdrop/btcy-mark.png";
 import StepRegister from "@/assets/images/btcy-airdrop/register.png";
@@ -177,7 +177,7 @@ export default function BlackFridayAirdrop() {
           {message ? <p className="mt-3 text-lg text-primary">{message}</p> : null}
         </div>
         <div className="relative mx-auto lg:mx-0 lg:w-[40%] flex justify-center">
-          <Image src={EagleArt} alt="An eagle carrying a bag of BTCY coins" priority className="w-80 md:w-120 xl:w-150 mt-10" />
+          <Image src={EagleArt} alt="Bitcoin Yay rider with BTCY coins" priority className="w-80 md:w-120 xl:w-150 mt-10" />
         </div>
       </div>
 

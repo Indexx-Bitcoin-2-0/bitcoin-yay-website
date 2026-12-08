@@ -5,7 +5,7 @@ import CustomButton2 from "./CustomButton2";
 import LogoImage from "@/assets/images/main-logo.svg";
 import IndexxLogo from "@/assets/images/indexx.ai.svg";
 import StarButtonImage from "@/assets/images/buttons/star-button.webp";
-import EagleArt from "@/assets/images/btcy-airdrop/btcy-airdrop-eagle.webp";
+import EagleArt from "@/assets/images/btcy-airdrop/btcy-airdrop-rider.png";
 import BtcyMark from "@/assets/images/btcy-airdrop/btcy-mark.png";
 
 // Black Friday Airdrop banner, first slide of the home page banner slider
