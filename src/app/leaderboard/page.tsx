@@ -146,9 +146,11 @@ export default function LeaderboardPage() {
             return (
               <div
                 key={entry.rank}
-                className={`grid grid-cols-[44px_1fr_auto_auto] items-center gap-3 border-b border-white/5 px-4 py-4 transition-colors last:border-b-0 hover:bg-white/5 md:grid-cols-[64px_1fr_140px_120px] md:px-6 ${
-                  top ? "bg-primary/[0.06]" : ""
-                } ${entry.isMe ? "ring-1 ring-inset ring-primary" : ""}`}
+                className={`grid grid-cols-[44px_1fr_auto_auto] items-center gap-3 border-b border-l-[3px] border-b-white/5 px-4 py-4 transition-colors last:border-b-0 hover:bg-white/5 md:grid-cols-[64px_1fr_140px_120px] md:px-6 ${
+                  entry.isMe
+                    ? "border-l-primary bg-primary/[0.14]"
+                    : `border-l-transparent ${top ? "bg-primary/[0.06]" : ""}`
+                }`}
               >
                 {/* Rank */}
                 <span className="text-lg font-bold text-white">
