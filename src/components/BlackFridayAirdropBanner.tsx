@@ -8,9 +8,9 @@ import StarButtonImage from "@/assets/images/buttons/star-button.webp";
 import EagleArt from "@/assets/images/btcy-airdrop/btcy-airdrop-rider.png";
 import BtcyMark from "@/assets/images/btcy-airdrop/btcy-mark.png";
 
-// Black Friday Airdrop banner, first slide of the home page banner slider
-// (src/components/HomeBannerSlider.tsx). Same design as the Black Friday
-// pop-up ("Something big is coming!"), with BTCY coins instead of INEX.
+// Current airdrop banner (New Year Airdrop: 12 Days of Yay), first slide of
+// the home page banner slider (src/components/HomeBannerSlider.tsx). Same
+// design as the Black Friday banner. BTCY amounts only, never a dollar value.
 const BlackFridayAirdropBanner = () => {
   return (
     <div className="relative flex h-full w-full flex-col overflow-hidden rounded-2xl bg-[#2a2a2a] p-8 md:p-10">
@@ -41,25 +41,25 @@ const BlackFridayAirdropBanner = () => {
 
         <div className="flex flex-[1.3] flex-col items-center p-2 text-center md:p-6">
           <h1 className="text-4xl font-extrabold uppercase leading-[1.05] tracking-tight text-white md:text-6xl">
-            Something big
+            New Year
             <br />
-            is coming!
+            Airdrop
           </h1>
           <div className="mt-5 h-1 w-40 rounded bg-[#f28132]" />
           <p className="mt-5 text-2xl font-extrabold uppercase leading-tight text-[#f28132] md:text-4xl">
-            Black Friday is closer
+            12 Days
             <br />
-            than you think.
+            of Yay
           </p>
           <p className="mt-5 text-base font-bold text-white md:text-xl">
-            Stay active. Keep mining. Keep following.
+            Earn Yay Points every day. Reach a tier, climb the leaderboard.
           </p>
 
           {/* Prize line */}
           <div className="mt-6 flex items-center gap-3 rounded-full border border-[#f28132]/50 px-5 py-2">
             <Image src={BtcyMark} alt="BTCY" className="h-8 w-8" />
             <p className="text-sm font-bold text-white md:text-base">
-              <span className="text-[#f28132]">$200 in Bitcoin Yay Rewards</span> · paid in BTCY Tokens
+              <span className="text-[#f28132]">100,000 BTCY Reward Pool</span> · 4 tiers + Top 10
             </p>
           </div>
 

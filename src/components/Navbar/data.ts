@@ -59,6 +59,15 @@ const header_data = [
     href: "/p2p",
     hasMegaDrop: false,
   },
+  {
+    // The current BTCY airdrop (New Year Airdrop): /airdrop shows whichever
+    // airdrop the admin made current.
+    mainTextDesktop: "Airdrop",
+    mainTextMob: "Airdrop",
+    active: false,
+    href: "/airdrop",
+    hasMegaDrop: false,
+  },
   // {
   //   mainTextDesktop: "Bible",
   //   mainTextMob: "Bible",
