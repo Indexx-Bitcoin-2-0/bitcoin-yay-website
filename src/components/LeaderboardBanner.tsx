@@ -1,23 +1,23 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Image from "next/image";
+import { getStationLeaderboard, StationLeaderboardRow } from "@/lib/mining-station-leaderboard";
 import CustomButton2 from "./CustomButton2";
 import MiningStationLogo from "@/assets/images/mining-station/mining-station-logo.png";
 import ViewAllButtonImage from "@/assets/images/buttons/view-all-button.webp";
 
 // Mining Station Leaderboard promo banner — shows the current top 3 winners.
 // Rendered inside the home page banner slider (src/components/HomeBannerSlider.tsx).
-// TODO(backend): replace TOP3 with the live top-3 from the leaderboard endpoint.
 const MEDALS: Record<number, string> = { 1: "🥇", 2: "🥈", 3: "🥉" };
 
-// Ordered for a podium layout: 2nd · 1st · 3rd.
-const TOP3 = [
-  { rank: 2, name: "Sarah J.", referrals: 187 },
-  { rank: 1, name: "John S.", referrals: 210 },
-  { rank: 3, name: "David M.", referrals: 165 },
-];
-
 const LeaderboardBanner = () => {
+  const [top, setTop] = useState<StationLeaderboardRow[]>([]);
+  useEffect(() => {
+    getStationLeaderboard({ page: 0, pageSize: 3 }).then(b => setTop(b.rows)).catch(() => setTop([]));
+  }, []);
+  // Podium order: 2nd · 1st · 3rd (only the ranks that exist).
+  const podium = [top[1], top[0], top[2]].filter(Boolean) as StationLeaderboardRow[];
   return (
     <div className="relative flex h-full w-full flex-col overflow-hidden rounded-2xl bg-[#2a2a2a] p-8 md:p-10">
       {/* Soft accent */}
@@ -38,7 +38,7 @@ const LeaderboardBanner = () => {
         <div className="flex flex-[1.1] flex-col p-4 md:p-8">
           <div className="mb-3 self-start rounded-full bg-[#f28132]/15 px-4 py-1">
             <span className="text-sm font-semibold text-[#f28132]">
-              🏆 Updated Weekly
+              🏆 Last 7 days
             </span>
           </div>
 
@@ -49,8 +49,7 @@ const LeaderboardBanner = () => {
           </h1>
 
           <p className="mb-5 max-w-xs text-sm text-white/80 md:text-base">
-            This week&apos;s top Mining Station owners ranked by their active
-            referrals.
+            Top Mining Station owners ranked by referrals active in the last 7 days.
           </p>
 
           <div className="self-start">
@@ -65,7 +64,10 @@ const LeaderboardBanner = () => {
 
         {/* Right Section - Podium (top 3) */}
         <div className="flex flex-1 items-end justify-center gap-3 md:gap-4">
-          {TOP3.map((winner, index) => {
+          {!podium.length ? (
+            <p className="text-center text-white/60">No Mining Stations on the board yet.</p>
+          ) : null}
+          {podium.map((winner, index) => {
             const first = winner.rank === 1;
             return (
               <div
@@ -96,10 +98,10 @@ const LeaderboardBanner = () => {
                   {winner.name}
                 </span>
                 <span className="text-base font-bold text-[#f28132] md:text-2xl">
-                  {winner.referrals}
+                  {winner.activeReferrals}
                 </span>
                 <span className="text-[10px] uppercase tracking-wide text-white/50 md:text-sm">
-                  Referrals
+                  Active referrals
                 </span>
               </div>
             );
