@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import CustomButton2 from "@/components/CustomButton2";
 import LoginPopup from "@/components/LoginPopup";
+import { PointsDashboard, PointsSections } from "@/components/AirdropPoints";
 import { useAuth } from "@/contexts/AuthContext";
 import {
   Campaign,
@@ -84,7 +85,7 @@ export default function BlackFridayAirdrop() {
     setMessage("");
     try {
       await joinCampaign(user.access_token);
-      setMessage("You're in. Share your link to start collecting verified referrals.");
+      setMessage(campaign?.pointsEnabled ? "You're in. Your Yay Points count from now on." : "You're in. Share your link to start collecting verified referrals.");
       loadProgress();
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "Unable to join right now.");
@@ -124,7 +125,13 @@ export default function BlackFridayAirdrop() {
   const faq = campaign.faq || [];
   const milestoneArt = [MilestoneArt1, MilestoneArt2];
 
-  const steps = [
+  const pts = Boolean(campaign.pointsEnabled);
+  const steps = pts ? [
+    { image: StepRegister, title: "Join the Airdrop", text: "Sign in with your Bitcoin Yay account (linked to Indexx) and join. Points count from then on." },
+    { image: StepMine, title: "Do the Daily Checklist", text: "Mine, Watch & Earn, Social Boost and Share & Boost every day for points and streak bonuses." },
+    { image: StepShare, title: "Bring Buyers", text: "Friends who join, mine and buy BTCY on P2P earn you the most points." },
+    { image: StepVerified, title: "Reach a Tier", text: "Everyone who reaches a tier gets its reward after review. The Top 100 share a bonus pool." },
+  ] : [
     { image: StepRegister, title: "Join the Airdrop", text: "Sign in with your Bitcoin Yay account and join the airdrop." },
     { image: StepShare, title: "Share Your Link", text: "Copy your unique referral link and share it with friends." },
     { image: StepMine, title: "Friends Start Mining", text: "Invite genuine users: they sign up through your link and activate mining in the app." },
@@ -175,7 +182,7 @@ export default function BlackFridayAirdrop() {
       </div>
 
       {/* Prize pool */}
-      {draw?.totalPool ? (
+      {draw?.totalPool && !pts ? (
         <section className="mt-60 px-4 md:px-20 xl:px-20 text-center">
           <h2 className="text-5xl lg:text-8xl font-bold">REWARD POOL</h2>
           <div className="mt-16 flex flex-col lg:flex-row items-center justify-center gap-12">
@@ -208,7 +215,7 @@ export default function BlackFridayAirdrop() {
       </section>
 
       {/* Milestones */}
-      {milestones.length ? (
+      {milestones.length && !pts ? (
         <section className="mt-80 px-4 md:px-20 xl:px-20">
           <h2 className="text-6xl lg:text-8xl text-center font-bold">What You Get</h2>
           <div className={`mt-20 grid gap-16 max-w-6xl mx-auto ${milestones.length > 1 ? "md:grid-cols-2" : ""}`}>
@@ -236,17 +243,19 @@ export default function BlackFridayAirdrop() {
 
       {/* Referral dashboard */}
       <section id="dashboard" className="mt-80 px-4 md:px-20 xl:px-40 scroll-mt-40">
-        <h2 className="text-5xl lg:text-7xl font-bold text-center">Your Referral Dashboard</h2>
+        <h2 className="text-5xl lg:text-7xl font-bold text-center">{pts ? "Your Yay Points" : "Your Referral Dashboard"}</h2>
         <div className="mx-auto mt-16 max-w-5xl rounded-3xl bg-bg1 p-8 md:p-12">
           {!isAuthenticated ? (
             <div className="flex flex-col items-center text-center">
-              <p className="text-2xl text-tertiary">Sign in to see your total and verified referrals and your referral link.</p>
+              <p className="text-2xl text-tertiary">{pts ? "Sign in to see your points, rank and today's checklist." : "Sign in to see your total and verified referrals and your referral link."}</p>
               <div className="mt-8">
                 <CustomButton2 image={RegisterButtonImage} text="Sign in" onClick={() => setLoginOpen(true)} imageStyling="w-24" />
               </div>
             </div>
           ) : (
             <>
+              {pts ? <PointsDashboard campaign={campaign} progress={progress} /> : null}
+              {pts ? null : <>
               {progress?.isWinner && draw ? <p className="mb-6 rounded-2xl border border-primary/60 p-5 text-xl font-semibold text-primary">You are a winner: {money(draw.prizeAmount)}. Your reward is confirmed after final verification.</p> : null}
               <div className="grid gap-6 sm:grid-cols-2">
                 <div className="rounded-2xl bg-white/5 p-8 text-center"><p className="text-6xl font-bold">{total}</p><p className="mt-2 text-xl text-tertiary">Total referrals</p></div>
@@ -261,6 +270,7 @@ export default function BlackFridayAirdrop() {
               <p className="mt-6 text-lg text-tertiary">Only verified referrals count. A referral is verified after they sign up with your link, activate mining and complete {dayRule}.</p>
               {progress?.nextMilestone ? <p className="mt-3 text-xl font-semibold text-primary">{progress.nextMilestone.remaining} more verified referral{progress.nextMilestone.remaining === 1 ? "" : "s"} to reach {progress.nextMilestone.referrals}.</p> : null}
               {progress?.luckyDrawEligible && !progress?.isWinner ? <p className="mt-3 text-xl font-semibold text-primary">You qualify for the reward draw (subject to review).</p> : null}
+              </>}
               {progress?.referralUrl ? (
                 <div className="mt-8 flex flex-col items-center gap-6 md:flex-row">
                   <code className="w-full flex-1 overflow-x-auto rounded-2xl bg-black/40 px-5 py-4 text-base">{progress.referralUrl}</code>
@@ -277,8 +287,10 @@ export default function BlackFridayAirdrop() {
         </div>
       </section>
 
+      {pts ? <PointsSections campaign={campaign} /> : null}
+
       {/* BTCY reward: what winners get and how they can use it */}
-      {isBtcy ? (
+      {isBtcy && !pts ? (
         <section className="mt-80 px-4 md:px-20 xl:px-20">
           <div className="flex flex-col items-center text-center">
             <Image src={BtcyMark} alt="BTCY" className="w-28 md:w-36" />
@@ -311,7 +323,7 @@ export default function BlackFridayAirdrop() {
           {[
             [formatDate(campaign.startsAt, campaign), "Campaign start"],
             [formatDate(campaign.endsAt, campaign), "End of campaign period"],
-            [announcement ? formatDate(announcement, campaign) : "To be announced", "Winners announced"],
+            [announcement ? formatDate(announcement, campaign) : "To be announced", pts ? "Results announced" : "Winners announced"],
           ].map(([date, label]) => (
             <div key={label} className="w-90 flex flex-col">
               <h3 className="text-[40px] md:text-4xl font-bold text-center md:text-left">{date}</h3>
@@ -322,7 +334,7 @@ export default function BlackFridayAirdrop() {
       </section>
 
       {/* Winners */}
-      <section className="mt-80 px-4 md:px-20 xl:px-40">
+      {pts ? null : <section className="mt-80 px-4 md:px-20 xl:px-40">
         <h2 className="text-5xl lg:text-7xl font-bold text-center">Winners</h2>
         <div className="mx-auto mt-16 max-w-5xl">
           {winners?.published && winners.winners.length ? (
@@ -339,10 +351,10 @@ export default function BlackFridayAirdrop() {
             <p className="text-center text-2xl text-tertiary">{announcement ? `Winners will be announced on ${formatDate(announcement, campaign)}, after referral and eligibility checks.` : "Winners will be announced after referral and eligibility checks."}</p>
           )}
         </div>
-      </section>
+      </section>}
 
       {/* Leaderboard */}
-      {leaderboard.length ? (
+      {leaderboard.length && !pts ? (
         <section className="mt-60 px-4 md:px-20 xl:px-40">
           <h2 className="text-5xl lg:text-7xl font-bold text-center">Referral Leaderboard</h2>
           <p className="mx-auto mt-6 max-w-3xl text-center text-xl text-tertiary">Ranked by verified referrals. This shows progress only: winners are drawn at random from everyone who qualifies.</p>
@@ -363,11 +375,19 @@ export default function BlackFridayAirdrop() {
         <div className="max-w-4xl flex flex-col items-start justify-center gap-4 mt-10 flex-1 px-4 md:px-20 xl:px-6">
           <h2 className="text-[40px] md:text-7xl xl:text-[100px] font-bold">Eligibility & Rules</h2>
           <ul className="mt-10 list-disc pl-6 text-xl md:text-3xl flex flex-col gap-6 md:gap-10">
+            {pts ? <>
+              <li>Use a valid Bitcoin Yay account linked to an Indexx account. Points count only after you join</li>
+              <li>Checklist items count only when the app has recorded them. Screenshots sent to us do not count</li>
+              <li>Only completed P2P trades with a verified transaction hash, both sides through KYC and above the minimum size, count. Trades between the same two accounts count once</li>
+              <li>Referrals count once they mine on 3 of their first 7 days. Self-referrals, duplicate or fake accounts and bots are removed and lose all points</li>
+              <li>The Top 100 and Legend tier are reviewed before payout. We can refuse suspicious activity. Rewards are paid in BTCY Tokens to your Indexx wallet</li>
+            </> : <>
             <li>Use a valid Bitcoin Yay account and your own unique referral link</li>
             <li>Only genuine referrals who complete {dayRule} count toward your {entryTarget || ""} verified referrals</li>
             <li>Self-referrals, duplicate or fake accounts, bots and manipulated activity are ineligible</li>
             <li>Bitcoin Yay may review activity and disqualify invalid referrals before confirming winners</li>
             <li>All rewards are subject to verification and the <Link className="underline" href="/black-friday/terms">final campaign terms</Link></li>
+            </>}
           </ul>
           <div className="mx-auto md:mx-0 mt-10 flex justify-center md:justify-start items-center md:items-start gap-10 md:gap-20">
             <CustomButton2 image={DownloadLogo} text="Download on App Store" link="/#apple-store-download" imageStyling="w-40" />
