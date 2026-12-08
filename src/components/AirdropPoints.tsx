@@ -99,10 +99,11 @@ export function PointsSections({ campaign }: { campaign: Campaign }) {
                 <p className="text-5xl font-bold text-primary">{t.points}</p>
                 <p className="text-lg text-tertiary">points</p>
                 <h3 className="mt-4 text-3xl font-semibold">{tierTitle(t)}</h3>
+                {t.reward ? <p className="mt-2 text-2xl font-semibold text-primary">{t.reward}</p> : null}
               </div>
             ))}
           </div>
-          <p className="mx-auto mt-8 max-w-4xl text-center text-lg text-tertiary">Everyone who reaches a tier gets that tier&apos;s reward, after review. Reward amounts are announced with the final rules.</p>
+          <p className="mx-auto mt-8 max-w-4xl text-center text-lg text-tertiary">Everyone who reaches a tier gets that tier&apos;s reward, after review. Amounts are drafts until the final rules.</p>
         </section>
       ) : null}
 
