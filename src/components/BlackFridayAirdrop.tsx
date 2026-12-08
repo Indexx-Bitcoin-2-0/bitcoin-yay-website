@@ -130,7 +130,7 @@ export default function BlackFridayAirdrop() {
     { image: StepRegister, title: "Join the Airdrop", text: "Sign in with your Bitcoin Yay account (linked to Indexx) and join. Points count from then on." },
     { image: StepMine, title: "Do the Daily Checklist", text: "Mine, Watch & Earn, Social Boost and Share & Boost every day for points and streak bonuses." },
     { image: StepShare, title: "Bring Buyers", text: "Friends who join, mine and buy BTCY on P2P earn you the most points." },
-    { image: StepVerified, title: "Reach a Tier", text: "Everyone who reaches a tier gets its reward after review. The Top 100 share a bonus pool." },
+    { image: StepVerified, title: "Reach a Tier", text: "Everyone who reaches 60 points or more shares the tier pools. The final Top 10 win prizes on top." },
   ] : [
     { image: StepRegister, title: "Join the Airdrop", text: "Sign in with your Bitcoin Yay account and join the airdrop." },
     { image: StepShare, title: "Share Your Link", text: "Copy your unique referral link and share it with friends." },
@@ -380,7 +380,9 @@ export default function BlackFridayAirdrop() {
               <li>Checklist items count only when the app has recorded them. Screenshots sent to us do not count</li>
               <li>Only completed P2P trades with a verified transaction hash, both sides through KYC and above the minimum size, count. Trades between the same two accounts count once</li>
               <li>Referrals count once they mine on 3 of their first 7 days. Self-referrals, duplicate or fake accounts and bots are removed and lose all points</li>
-              <li>The Top 100 and Legend tier are reviewed before payout. We can refuse suspicious activity. Rewards are paid in BTCY Tokens to your Indexx wallet</li>
+              <li>The Top 10 and every Legend are checked by hand before payout. Anyone who breaks the rules is removed and loses all points. We can refuse suspicious activity</li>
+              <li>Rewards are paid in BTCY Tokens to your Indexx wallet after the fraud review: half on 15 January, half on 15 February</li>
+              <li>In-app rules and eligibility apply</li>
             </> : <>
             <li>Use a valid Bitcoin Yay account and your own unique referral link</li>
             <li>Only genuine referrals who complete {dayRule} count toward your {entryTarget || ""} verified referrals</li>
