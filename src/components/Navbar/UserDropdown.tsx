@@ -57,7 +57,7 @@ const UserDropdown: React.FC<UserDropdownProps> = ({
             ref={dropdownRef}
         >
             {/* Trigger */}
-            <div className="flex items-center gap-3 cursor-pointer py-2 px-4 rounded-full transition-colors">
+            <div className="flex items-center gap-2 2xl:gap-3 cursor-pointer py-2 px-2 2xl:px-4 rounded-full transition-colors">
                 <div className="w-10 flex items-center justify-center">
                     <Image
                         src={ProfileIcon}
@@ -65,7 +65,10 @@ const UserDropdown: React.FC<UserDropdownProps> = ({
                         className="w-full h-full object-fit"
                     />
                 </div>
-                <span className="text-white font-medium text-base hidden md:block">
+                <span
+                    className="text-white font-medium text-sm 2xl:text-base hidden md:block max-w-[120px] 2xl:max-w-[200px] truncate"
+                    title={user.name ?? dummyName}
+                >
                     {user.name ?? dummyName}
                 </span>
             </div>

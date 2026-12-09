@@ -12,6 +12,10 @@
   --color-bg2: #2f2f2f;
   --color-bg3: #818181;
 
+  /* Extra-wide breakpoint (1800px): the top nav only gets its full spacing
+     and full-size logo here; below it the nav tightens so it stays on one line. */
+  --breakpoint-3xl: 112.5rem;
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);

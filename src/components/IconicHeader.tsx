@@ -68,7 +68,9 @@ const IconicHeader = () => {
   return (
     <div className="absolute inset-x-0 top-[150px] z-[5] h-[84px] bg-bg md:h-[104px]">
       <div className="mx-auto flex h-full max-w-7xl items-center px-2 md:px-4">
-        <div className="flex w-full items-center justify-start gap-6 overflow-x-auto px-1 [scrollbar-width:none] md:justify-center md:gap-14 lg:gap-20 [&::-webkit-scrollbar]:hidden">
+        {/* Scrolls sideways on phones; the right-edge fade shows there is more.
+            From md up every item fits, so it centres with no fade. */}
+        <div className="flex w-full items-center justify-start gap-5 overflow-x-auto px-1 pr-8 [scrollbar-width:none] [mask-image:linear-gradient(to_right,#000_80%,transparent)] sm:gap-8 md:justify-center md:gap-10 md:pr-1 md:[mask-image:none] lg:gap-16 xl:gap-20 [&::-webkit-scrollbar]:hidden">
           {ITEMS.map((item) => {
             const { name, href, icon, openInNewTab } = item;
             const active = isActive(href);

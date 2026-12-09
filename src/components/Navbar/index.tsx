@@ -90,25 +90,31 @@ const Backdrop = memo(({ visible }: { visible: boolean }) => (
 Backdrop.displayName = "Backdrop";
 
 // Extract logo component
+// Full wordmark from md up. Sized per breakpoint so it leaves room for the
+// desktop links at xl (1280px) instead of pushing them onto two lines.
 const Logo = () => (
-  <div className="">
-    <Link href="/" className="">
+  <div className="hidden md:block shrink-0">
+    <Link href="/" className="block">
       <Image
         src={logo}
         alt="logo"
-        className="w-[165px] md:w-[270px] hover:scale-105 transition-transform duration-300"
+        priority
+        className="w-[180px] 2xl:w-[230px] 3xl:w-[270px] h-auto hover:scale-105 transition-transform duration-300"
       />
     </Link>
   </div>
 );
 
+// Icon-only mark on phones. Shown/hidden with CSS rather than the JS
+// `isMobile` flag, so the right logo is there on first paint (no swap flash).
 const MobileLogo = () => (
-  <div className="">
-    <Link href="/" className="">
+  <div className="md:hidden shrink-0">
+    <Link href="/" className="block">
       <Image
         src={mobLogo}
         alt="logo"
-        className="w-[80px] hover:scale-105 transition-transform duration-300"
+        priority
+        className="w-[56px] sm:w-[72px] h-auto hover:scale-105 transition-transform duration-300"
       />
     </Link>
   </div>
@@ -1075,16 +1081,17 @@ const Navbar: React.FC = () => {
         </PopupComponent>
       )} */}
 
-      <div className="relative flex items-center justify-between h-[150px] px-4 lg:px-[60px] mx-auto">
+      <div className="relative flex items-center justify-between gap-3 h-[150px] px-4 md:px-8 2xl:px-[60px] mx-auto">
         {/* {!isMobile && <Backdrop visible={backdropVisibility} />}
         {isMobile && <Backdrop visible={menuOpen} />} */}
 
-        <div className="flex items-center w-full xl:justify-start xl:w-auto">
-          {isMobile ? <MobileLogo /> : <Logo />}
+        <div className="flex items-center min-w-0 w-full xl:justify-start xl:w-auto xl:shrink-0">
+          <MobileLogo />
+          <Logo />
 
           {/* Mobile Balance Widget - Center */}
           {isAuthenticated && user ? (
-            <div className="flex-1 flex justify-center xl:hidden px-2">
+            <div className="flex-1 min-w-0 flex justify-center xl:hidden px-2">
               <BalanceWidget
                 nuggetBalance={balances.nugget}
                 withdrawnBalance={balances.withdrawn}
@@ -1102,7 +1109,7 @@ const Navbar: React.FC = () => {
 
           {/* Mobile menu toggle button */}
           <button
-            className="flex xl:hidden text-secondry ml-auto"
+            className="flex xl:hidden shrink-0 p-2 -mr-1 text-tertiary hover:text-primary ml-auto"
             onClick={toggleMobileMenu}
             aria-label={menuOpen ? "Close menu" : "Open menu"}
           >
@@ -1134,12 +1141,14 @@ const Navbar: React.FC = () => {
         </div>
 
         {/* Desktop Navigation */}
-        <div className="hidden xl:flex items-center">
-          <ul className="inline-flex my-0 flex-1">
+        {/* Links never wrap; spacing and type tighten between xl and 2xl so
+            all items fit on one line from 1280px up. */}
+        <div className="hidden xl:flex flex-1 min-w-0 items-center justify-center">
+          <ul className="flex flex-nowrap items-center my-0">
             {headerData.map((element, idx) => (
               <li
                 key={idx}
-                className="list-none p-[9px_15px] group"
+                className="list-none shrink-0 px-[7px] py-[9px] 2xl:px-[11px] 3xl:px-[15px] group"
                 onMouseEnter={() =>
                   updateBackDropVisibility(!element.hasMegaDrop ? "" : "enter")
                 }
@@ -1154,7 +1163,7 @@ const Navbar: React.FC = () => {
                     element.authTokenRedirect &&
                     handleNavLinkClick(element as unknown as LinkItem, event)
                   }
-                  className={`text-sm font-normal transition-all duration-300 hover:text-primary ${
+                  className={`whitespace-nowrap text-[13px] 2xl:text-sm font-normal transition-all duration-300 hover:text-primary ${
                     element.active ? "text-primary" : "text-tertiary"
                   } group-hover:text-primary`}
                   onMouseEnter={() =>
@@ -1187,7 +1196,7 @@ const Navbar: React.FC = () => {
                           }`}
                           key={elemIdx}
                         >
-                          <header className="text-xs font-medium my-6">
+                          <header className="text-xs font-medium my-6 text-tertiary/60">
                             {section.heading}
                           </header>
                           <ul
@@ -1216,7 +1225,7 @@ const Navbar: React.FC = () => {
         </div>
 
         {/* Auth Section (Desktop) */}
-        <div className="hidden xl:flex items-center gap-8 ml-auto">
+        <div className="hidden xl:flex items-center shrink-0">
           {isAuthenticated && user ? (
             <>
               <UserDropdown
@@ -1227,7 +1236,7 @@ const Navbar: React.FC = () => {
               />
             </>
           ) : (
-            <div className="text-sm font-normal transition-all duration-300 flex gap-10">
+            <div className="whitespace-nowrap text-[13px] 2xl:text-sm font-normal transition-all duration-300 flex gap-5 2xl:gap-10">
               <button
                 onClick={() => setIsLoginPopupOpen(true)}
                 className="hover:text-primary text-tertiary cursor-pointer"
@@ -1258,7 +1267,7 @@ const Navbar: React.FC = () => {
           One instance, always rendered: the nine-oval product launcher, ported
           from the indexx welcome page (components/ProductLauncher).
         */}
-        <div className="flex items-center ml-4 max-xl:ml-auto">
+        <div className="flex items-center shrink-0 xl:ml-2">
             <ProductLauncher icon={zodiacLogo} theme="dark" />
         </div>
 
