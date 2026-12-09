@@ -1,7 +1,7 @@
 const INDEX_X_DOMAIN = "indexx.ai";
 const BITCOIN_YAY_DOMAIN = "bitcoinyay.com";
 
-export const DEFAULT_API_BASE_URL = `https://test.api.v1.${INDEX_X_DOMAIN}`;
+export const DEFAULT_API_BASE_URL = `https://api.v1.${INDEX_X_DOMAIN}`;
 
 export const API_BASE_URL = (
   process.env.NEXT_PUBLIC_API_URL ?? DEFAULT_API_BASE_URL
@@ -13,14 +13,14 @@ export function buildApiUrl(path: string) {
 
 const INDEX_X_URLS = {
   home: `https://${INDEX_X_DOMAIN}`,
-  exchange: `https://test.cex.${INDEX_X_DOMAIN}`,
+  exchange: `https://cex.${INDEX_X_DOMAIN}`,
   shop: `https://shop.${INDEX_X_DOMAIN}`,
   lottery: `https://lotto.${INDEX_X_DOMAIN}`,
   academy: `https://academy.${INDEX_X_DOMAIN}`,
-  wallStreet: `https://test.wallstreet.${INDEX_X_DOMAIN}`,
+  wallStreet: `https://wallstreet.${INDEX_X_DOMAIN}`,
 } as const;
 
-const BITCOIN_YAY_URL = `https://test.${BITCOIN_YAY_DOMAIN}`;
+const BITCOIN_YAY_URL = `https://${BITCOIN_YAY_DOMAIN}`;
 const WIBS_URL = "https://whoisbitcoinsatoshi.wtf";
 const APPLE_APP_URL =
   "https://apps.apple.com/ph/app/bitcoin-yay/id6744868017";
@@ -44,7 +44,7 @@ export const EXTERNAL_URLS = {
   },
   app: {
     website: BITCOIN_YAY_URL,
-    miningStation: `https://test.miningstation.${BITCOIN_YAY_DOMAIN}/`,
+    miningStation: `https://miningstation.${BITCOIN_YAY_DOMAIN}/`,
     walletOverview: `${INDEX_X_URLS.exchange}/wallet/overview`,
     kycAccount: `${INDEX_X_URLS.exchange}/indexx-exchange/account`,
   },
@@ -106,7 +106,7 @@ export const EXTERNAL_URLS = {
     quantumMining: `${YOUTUBE_URL}/embed/bVbsQwh_GCI`,
   },
   promotion: {
-    emmm: "https://test.emmm.io/",
+    emmm: "https://emmm.io/",
   },
   privacy: {
     googleAnalyticsOptOut:

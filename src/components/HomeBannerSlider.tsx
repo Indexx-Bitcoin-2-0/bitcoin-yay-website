@@ -11,8 +11,8 @@ import {
 } from "@/components/ui/carousel";
 import NewYearPromotionalBanner from "./NewYearPromotionalBanner";
 import SlateLotteryBanner from "./SlateLotteryBanner";
-import BlackFridayAirdropBanner from "./BlackFridayAirdropBanner";
 import LeaderboardBanner from "./LeaderboardBanner";
+
 
 // Time each banner stays before auto-advancing (ms).
 const AUTOPLAY_INTERVAL = 6000;
@@ -45,10 +45,6 @@ const HomeBannerSlider = () => {
       onMouseLeave={() => setIsPaused(false)}
     >
       <CarouselContent className="items-stretch">
-        {/* The current airdrop goes first. */}
-        <CarouselItem>
-          <BlackFridayAirdropBanner />
-        </CarouselItem>
         <CarouselItem>
           <NewYearPromotionalBanner />
         </CarouselItem>
