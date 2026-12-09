@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef } from 'react';
 import Image from 'next/image';
 import ProfileIcon from '@/assets/images/profile-icon.webp';
 import Link from 'next/link';
@@ -38,10 +38,12 @@ const UserDropdown: React.FC<UserDropdownProps> = ({
         }, 200);
     };
 
-    // Name shown for the account: the username, else the email (never a placeholder name).
-    const displayName = user.name || user.email || "My account";
-    // The email line under the name, only when it adds something (not the same text twice).
-    const showEmailLine = Boolean(user.email) && user.email !== displayName;
+    // As on main: a short name on top (the username, or the part of the email
+    // before "@"), with the full email on the line below.
+    const emailPrefix = user.email ? user.email.split("@")[0] : "";
+    const displayName =
+        (user.name && !user.name.includes("@") ? user.name : emailPrefix) || "My account";
+    const showEmailLine = Boolean(user.email);
 
     const formatBalance = (value: number) => {
         return new Intl.NumberFormat('en-US', {
@@ -59,7 +61,7 @@ const UserDropdown: React.FC<UserDropdownProps> = ({
         >
             {/* Trigger */}
             <div className="flex items-center gap-3 cursor-pointer py-2 px-4 rounded-full transition-colors">
-                <div className="w-10 flex items-center justify-center">
+                <div className="w-10 shrink-0 flex items-center justify-center">
                     <Image
                         src={ProfileIcon}
                         alt="Profile"
@@ -79,7 +81,7 @@ const UserDropdown: React.FC<UserDropdownProps> = ({
                 <div className="p-6">
                     {/* Header Section */}
                     <div className="flex items-center text-center mb-8 gap-4">
-                        <div className="w-20 h-20">
+                        <div className="w-20 h-20 shrink-0">
                             <div className="w-full h-full flex items-center justify-center">
                                 <Image
                                     src={ProfileIcon}
@@ -88,7 +90,7 @@ const UserDropdown: React.FC<UserDropdownProps> = ({
                                 />
                             </div>
                         </div>
-                        <div className="flex flex-col items-start">
+                        <div className="flex flex-col items-start min-w-0">
                             <h3 className="text-xl font-bold text-[#E0E0E0] mb-1">{displayName}</h3>
                             {showEmailLine && (
                                 <p className="text-sm text-gray-400 mb-2 truncate w-full">{user.email}</p>
