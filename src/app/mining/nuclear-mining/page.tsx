@@ -323,12 +323,16 @@ const NuclearMiningPage = () => {
           </p>
           <ul className="mt-20 list-disc list-inside text-xl flex flex-col gap-6 max-w-[400px]">
             <li>
-              <span className="font-bold line-through">
-                {duration === "weekly" ? "$150" : "$600"}
-              </span> $ {currentPrice.toFixed(duration === "weekly" ? 2 : 0)}/{priceLabel} subscription fee
+              {referralPromo && duration === "monthly" ? (
+                <>
+                  <span className="font-bold line-through">$ {currentPrice.toFixed(0)}</span>{" "}
+                  <span className="font-bold text-primary">{formatUsd(referralPromo.finalAmount)}</span>/{priceLabel} subscription fee
+                </>
+              ) : (
+                <>$ {currentPrice.toFixed(duration === "weekly" ? 2 : 0)}/{priceLabel} subscription fee</>
+              )}
             </li>
-            <li>1 BTCY ~ $ 0.10</li>
-            <li>~13.5 BTCY/hour ~ $ 1.35</li>
+            <li>~13.5 BTCY/hour</li>
             <li className="text-primary">Referral Bonuses</li>
             <li>Priority Mining Support</li>
             <li>Enjoy 9× more tokens than the 1.5 BTCY free plan for faster overall growth.</li>
