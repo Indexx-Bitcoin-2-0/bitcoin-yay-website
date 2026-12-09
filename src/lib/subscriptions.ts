@@ -140,6 +140,9 @@ export type PlanCatalog = Record<string, PlanCatalogEntry>;
 // indexx-exchange-backend/controllers/bitcoinyaySubscription.controller.ts.
 export async function fetchPlanCatalog(email?: string): Promise<PlanCatalog> {
   const url = new URL(PLAN_CATALOG_URL);
+  // "web": include website-only sales (e.g. the Christmas sale); the apps
+  // charge through the stores and read sales separately.
+  url.searchParams.set("channel", "web");
   const trimmedEmail = email?.trim();
   if (trimmedEmail) {
     url.searchParams.set("email", trimmedEmail);
