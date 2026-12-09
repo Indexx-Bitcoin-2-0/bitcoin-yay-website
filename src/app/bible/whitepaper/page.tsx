@@ -298,7 +298,7 @@ export default function Whitepaper() {
                   Electric Power
                 </td>
                 <td className="py-2 px-2 sm:px-2 md:py-3 md:px-4 min-w-32 whitespace-nowrap lg:w-1/4 lg:whitespace-normal align-top border-r border-bg2">
-                  $100/mo
+                  $35/mo
                 </td>
                 <td className="py-2 px-2 sm:px-2 md:py-3 md:px-4 min-w-32 whitespace-nowrap lg:w-1/4 lg:whitespace-normal align-top border-r border-bg2">
                   ≈ 4.5 BTCY Nugget/hour
@@ -312,7 +312,7 @@ export default function Whitepaper() {
                   Turbo Power
                 </td>
                 <td className="py-2 px-2 sm:px-2 md:py-3 md:px-4 min-w-32 whitespace-nowrap lg:w-1/4 lg:whitespace-normal align-top border-r border-bg2">
-                  $300/mo
+                  $75/mo
                 </td>
                 <td className="py-2 px-2 sm:px-2 md:py-3 md:px-4 min-w-32 whitespace-nowrap lg:w-1/4 lg:whitespace-normal align-top border-r border-bg2">
                   ≈ 9 BTCY Nugget/hour
@@ -326,7 +326,7 @@ export default function Whitepaper() {
                   Nuclear Power
                 </td>
                 <td className="py-2 px-2 sm:px-2 md:py-3 md:px-4 min-w-32 whitespace-nowrap lg:w-1/4 lg:whitespace-normal align-top border-r border-bg2">
-                  $600/mo
+                  $100/mo
                 </td>
                 <td className="py-2 px-2 sm:px-2 md:py-3 md:px-4 min-w-32 whitespace-nowrap lg:w-1/4 lg:whitespace-normal align-top border-r border-bg2">
                   ≈ 13.5 BTCY Nugget/hour

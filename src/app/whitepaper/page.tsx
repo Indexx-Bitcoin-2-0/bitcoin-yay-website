@@ -295,7 +295,7 @@ export default function whitepaper() {
                   Electric Power
                 </td>
                 <td className="py-2 px-2 sm:px-2 md:py-3 md:px-4 min-w-32 whitespace-nowrap lg:w-1/5 lg:whitespace-normal align-top">
-                  $100 / month
+                  $35 / month
                 </td>
                 <td className="py-2 px-2 sm:px-2 md:py-3 md:px-4 min-w-32 whitespace-nowrap lg:w-1/5 lg:whitespace-normal align-top">
                   3x
@@ -315,7 +315,7 @@ export default function whitepaper() {
                   Turbo Power
                 </td>
                 <td className="py-2 px-2 sm:px-2 md:py-3 md:px-4 min-w-32 whitespace-nowrap lg:w-1/5 lg:whitespace-normal align-top">
-                  $300 / month
+                  $75 / month
                 </td>
                 <td className="py-2 px-2 sm:px-2 md:py-3 md:px-4 min-w-32 whitespace-nowrap lg:w-1/5 lg:whitespace-normal align-top">
                   6x
@@ -335,7 +335,7 @@ export default function whitepaper() {
                   Nuclear Power
                 </td>
                 <td className="py-2 px-2 sm:px-2 md:py-3 md:px-4 min-w-32 whitespace-nowrap lg:w-1/5 lg:whitespace-normal align-top">
-                  $600 / month
+                  $100 / month
                 </td>
                 <td className="py-2 px-2 sm:px-2 md:py-3 md:px-4 min-w-32 whitespace-nowrap lg:w-1/5 lg:whitespace-normal align-top">
                   9x

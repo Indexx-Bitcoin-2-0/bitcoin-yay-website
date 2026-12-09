@@ -76,7 +76,7 @@ export default function PowerMiningFunnelPage() {
 
             <div className="space-y-2">
               <p className="text-2xl md:text-3xl lg:text-4xl font-bold text-white">
-                $180 / month  <span className="text-base md:text-lg text-gray-400">(~13.5 BTCY / hour)</span>
+                $100 / month  <span className="text-base md:text-lg text-gray-400">(~13.5 BTCY / hour)</span>
               </p>
 
             </div>
@@ -140,23 +140,6 @@ export default function PowerMiningFunnelPage() {
                 </p>
               </div>
 
-              <div>
-                <h4 className="text-lg md:text-xl font-bold text-primary mb-2">
-                  Step 2: <span className="text-white">Dollar Equivalent</span>
-                </h4>
-                <p className="text-base md:text-lg text-white">
-                  1080 × 0.10 = $108
-                </p>
-              </div>
-
-              <div>
-                <h4 className="text-lg md:text-xl font-bold text-primary mb-2">
-                  Step 3: <span className="text-white">Bitcoin Equivalent</span>
-                </h4>
-                <p className="text-base md:text-lg text-white">
-                  Total BTC = 1080 × 0.000001 = 0.00108 BTC
-                </p>
-              </div>
             </div>
           </div>
 
@@ -185,23 +168,6 @@ export default function PowerMiningFunnelPage() {
                 </p>
               </div>
 
-              <div>
-                <h4 className="text-lg md:text-xl font-bold text-primary mb-2">
-                  Step 3: <span className="text-white">Dollar Equivalent</span>
-                </h4>
-                <p className="text-base md:text-lg text-white">
-                  9720 × 0.10 = $972
-                </p>
-              </div>
-
-              <div>
-                <h4 className="text-lg md:text-xl font-bold text-primary mb-2">
-                  Step 4: <span className="text-white">Bitcoin Equivalent</span>
-                </h4>
-                <p className="text-base md:text-lg text-white">
-                  9720 × 0.000001 = 0.00972 BTC
-                </p>
-              </div>
             </div>
           </div>
         </div>

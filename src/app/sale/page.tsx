@@ -7,6 +7,7 @@ import Image from "next/image";
 import Link from "next/link";
 import axios from "axios";
 import CustomButton2 from "@/components/CustomButton2";
+import PowerPlanCardPrice from "@/components/PowerPlanCardPrice";
 
 import CartButtonImage from "@/assets/images/UpgradeNowSalesPage.svg";
 import GooglePlayButtonImage from "@/assets/images/buttons/get-on-playstore-button.webp";
@@ -272,17 +273,7 @@ export default function SalePage() {
                                 <h3 className="text-xl md:text-2xl font-bold text-white mb-2">
                                     Electric Mining
                                 </h3>
-                                <p className="text-sm md:text-base text-gray-400 mb-4">
-                                    $30 / month - ~4.5 BTCY/hr
-                                </p>
-                                <div className="flex flex-col gap-2 mb-4">
-                                    <span className="text-base md:text-lg lg:text-xl font-bold text-gray-400 line-through">
-                                        $100
-                                    </span>
-                                    <span className="text-3xl md:text-4xl lg:text-5xl font-bold text-primary">
-                                        $30
-                                    </span>
-                                </div>
+                                <PowerPlanCardPrice planKey="electric" speed="~4.5 BTCY/hr" />
                                 <div className="flex flex-col gap-2 text-sm md:text-base text-gray-300">
                                     <p className="">Referral + Priority</p>
                                 </div>
@@ -296,17 +287,7 @@ export default function SalePage() {
                                 <h3 className="text-xl md:text-2xl font-bold text-white mb-2">
                                     Turbo Mining
                                 </h3>
-                                <p className="text-sm md:text-base text-gray-400 mb-4">
-                                    $90 / month - ~9 BTCY/hr
-                                </p>
-                                <div className="flex flex-col gap-2 mb-4">
-                                    <span className="text-base md:text-lg lg:text-xl font-bold text-gray-400 line-through">
-                                        $300
-                                    </span>
-                                    <span className="text-3xl md:text-4xl lg:text-5xl font-bold text-primary">
-                                        $90
-                                    </span>
-                                </div>
+                                <PowerPlanCardPrice planKey="turbo" speed="~9 BTCY/hr" />
                                 <div className="flex flex-col gap-2 text-sm md:text-base text-gray-300">
                                     <p className="">Referral + Priority</p>
                                 </div>
@@ -320,17 +301,7 @@ export default function SalePage() {
                                 <h3 className="text-xl md:text-2xl font-bold text-white mb-2">
                                     Nuclear Mining
                                 </h3>
-                                <p className="text-sm md:text-base text-gray-400 mb-4">
-                                    $180 / month - ~13.5 BTCY/hr
-                                </p>
-                                <div className="flex flex-col gap-2 mb-4">
-                                    <span className="text-base md:text-lg lg:text-xl font-bold text-gray-400 line-through">
-                                        $600
-                                    </span>
-                                    <span className="text-3xl md:text-4xl lg:text-5xl font-bold text-primary">
-                                        $180
-                                    </span>
-                                </div>
+                                <PowerPlanCardPrice planKey="nuclear" speed="~13.5 BTCY/hr" />
                                 <div className="flex flex-col gap-2 text-sm md:text-base text-gray-300">
                                     <p className="">Referral + Priority</p>
                                 </div>
