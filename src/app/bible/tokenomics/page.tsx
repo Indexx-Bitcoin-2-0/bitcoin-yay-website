@@ -194,7 +194,7 @@ export default function Tokenomics() {
         <CustomUnorderedList>
           <CustomListItem2
             title="Revenue Model: "
-            content="The subscription fees ($100, $300, $600 per month for Electric, Turbo, Nuclear) provide a steady revenue stream to the project (similar to cloud mining services or freemium games with subscription tiers). This revenue can fund operations and, importantly, can be used to buy Bitcoin for the reserve, supporting the BTCY peg and ecosystem."
+            content="The subscription fees ($35, $75, $100 per month for Electric, Turbo, Nuclear) provide a steady revenue stream to the project (similar to cloud mining services or freemium games with subscription tiers). This revenue can fund operations and, importantly, can be used to buy Bitcoin for the reserve, supporting the BTCY peg and ecosystem."
           />
           <CustomListItem2
             title="Distribution Control: "
@@ -210,7 +210,7 @@ export default function Tokenomics() {
           />
           <CustomListItem2
             title="Halving Effect on Plans: "
-            content="Importantly, when a halving occurs every plan's output halves (since it's proportional). After the first halving, for example, the Free plan might drop to ~0.75 BTCY/hour, Electric to ~2.25, Turbo to ~4.5, Nuclear to ~6.75. The ratios (1:3:6:9) remain the same, so paid tiers always maintain their relative advantage, but the absolute difference in earnings between tiers narrows over time in terms of BTCY/hour. However, if BTCY's value increases over time (due to increasing scarcity and adoption), even the reduced rates can be worthwhile. The subscription prices themselves could potentially be adjusted via governance in the future (for instance, they might introduce an option to pay for plans in BTCY or tweak pricing if $600 becomes too high or too low relative to BTCY's value)."
+            content="Importantly, when a halving occurs every plan's output halves (since it's proportional). After the first halving, for example, the Free plan might drop to ~0.75 BTCY/hour, Electric to ~2.25, Turbo to ~4.5, Nuclear to ~6.75. The ratios (1:3:6:9) remain the same, so paid tiers always maintain their relative advantage, but the absolute difference in earnings between tiers narrows over time in terms of BTCY/hour. However, if BTCY's value increases over time (due to increasing scarcity and adoption), even the reduced rates can be worthwhile. The subscription prices themselves could potentially be adjusted via governance in the future (for instance, they might introduce an option to pay for plans in BTCY or tweak pricing if the prices become too high or too low relative to BTCY's value)."
           />
           <CustomListItem2
             title="Referral and Community Mining Boosts: "
