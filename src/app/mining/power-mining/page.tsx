@@ -30,9 +30,6 @@ const PowerMiningPage = () => {
             earnings by completing daily tasks, referring friends, and staying
             active!
           </p>
-          <p className="text-2xl font-light mt-2 text-primary">
-            Have at least 5 Referrals
-          </p>
         </div>
       </div>
 
