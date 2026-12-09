@@ -7,6 +7,17 @@ export const API_BASE_URL = (
   process.env.NEXT_PUBLIC_API_URL ?? DEFAULT_API_BASE_URL
 ).replace(/\/$/, "");
 
+/** True when this site talks to the test backend (test.api.v1.indexx.ai). */
+export const IS_TEST_API = /^https?:\/\/test\./i.test(API_BASE_URL);
+
+/**
+ * Stripe for Power Mining subscriptions. On for the test site (Stripe test
+ * mode). On the live site it stays off until NEXT_PUBLIC_POWER_MINING_STRIPE=on
+ * is set, after the backend's live Stripe account is ready.
+ */
+export const POWER_MINING_STRIPE_ENABLED =
+  IS_TEST_API || process.env.NEXT_PUBLIC_POWER_MINING_STRIPE === "on";
+
 export function buildApiUrl(path: string) {
   return `${API_BASE_URL}${path.startsWith("/") ? path : `/${path}`}`;
 }
