@@ -38,9 +38,10 @@ const UserDropdown: React.FC<UserDropdownProps> = ({
         }, 200);
     };
 
-    // Dummy data as requested
-    const dummyName = "Shawn Mendes";
-    const joinDate = "December 15, 2025";
+    // Name shown for the account: the username, else the email (never a placeholder name).
+    const displayName = user.name || user.email || "My account";
+    // The email line under the name, only when it adds something (not the same text twice).
+    const showEmailLine = Boolean(user.email) && user.email !== displayName;
 
     const formatBalance = (value: number) => {
         return new Intl.NumberFormat('en-US', {
@@ -66,7 +67,7 @@ const UserDropdown: React.FC<UserDropdownProps> = ({
                     />
                 </div>
                 <span className="text-white font-medium text-base hidden md:block">
-                    {user.name ?? dummyName}
+                    {displayName}
                 </span>
             </div>
 
@@ -88,8 +89,10 @@ const UserDropdown: React.FC<UserDropdownProps> = ({
                             </div>
                         </div>
                         <div className="flex flex-col items-start">
-                            <h3 className="text-xl font-bold text-[#E0E0E0] mb-1">{user.name ?? dummyName}</h3>
-                            <p className="text-sm text-gray-400 mb-2 truncate w-full">{user.email}</p>
+                            <h3 className="text-xl font-bold text-[#E0E0E0] mb-1">{displayName}</h3>
+                            {showEmailLine && (
+                                <p className="text-sm text-gray-400 mb-2 truncate w-full">{user.email}</p>
+                            )}
                         </div>
 
                     </div>
