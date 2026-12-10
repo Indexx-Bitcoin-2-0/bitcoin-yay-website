@@ -47,8 +47,7 @@ const plans: Plan[] = [
         btcPerHour: 4.5,
         hourlyEarnings: 0.45,
         features: [
-            "1 BTCY ~ $0.10",
-            "~4.5 BTCY/hour ~ $0.45",
+            "~4.5 BTCY/hour (3× the free rate)",
             "Referral Bonuses",
             "Priority Mining Support",
         ],
@@ -61,8 +60,7 @@ const plans: Plan[] = [
         btcPerHour: 9,
         hourlyEarnings: 0.9,
         features: [
-            "1 BTCY ~ $0.10",
-            "~9 BTCY/hour ~ $0.90",
+            "~9 BTCY/hour (6× the free rate)",
             "Enhanced Referral Bonuses",
             "Priority Mining Support",
             "24/7 Premium Support",
@@ -76,8 +74,7 @@ const plans: Plan[] = [
         btcPerHour: 13.5,
         hourlyEarnings: 1.35,
         features: [
-            "1 BTCY ~ $0.10",
-            "~13.5 BTCY/hour ~ $1.35",
+            "~13.5 BTCY/hour (9× the free rate)",
             "Maximum Referral Bonuses",
             "VIP Mining Support",
             "24/7 Premium Support",
@@ -93,7 +90,7 @@ const FREE_PLAN_DATA: Plan = {
     hourlyEarnings: 0,
     features: [
         "Speed Boost x1",
-        "1.5 BTCY/hour ~ $0.15",
+        "1.5 BTCY/hour",
         "No subscription fee",
         "Keep earning while you decide",
     ],
@@ -122,6 +119,8 @@ const DEFAULT_SPEED_BOOSTS: Record<AvailablePlanKey, number> = {
     turbo: 6,
     nuclear: 9,
 };
+
+const FREE_MINING_RATE = 1.5;
 
 const getDefaultSpeedBoost = (value?: AvailablePlanKey) =>
     value ? DEFAULT_SPEED_BOOSTS[value] ?? 1 : 1;
@@ -336,9 +335,12 @@ export default function SubscriptionPage() {
         typeof miningPlan?.miningRate === "number"
             ? miningPlan.miningRate
             : currentPlanData.btcPerHour;
+    // The backend stores speedBoost as the plan's hourly rate (Electric 4.5,
+    // Turbo 9, Nuclear 13.5), not a multiplier. Show it as a multiple of the
+    // 1.5 BTCY/hour free rate, the same 3x / 6x / 9x the plan pages use.
     const planSpeedBoost =
-        typeof miningPlan?.speedBoost === "number"
-            ? miningPlan.speedBoost
+        typeof planMiningRate === "number" && planMiningRate > 0
+            ? planMiningRate / FREE_MINING_RATE
             : getDefaultSpeedBoost(activePlanKey);
     const planStatus = miningPlan?.status ?? activeEntry?.status ?? "Active";
     const planPaymentMethod = miningPlan?.paymentMethod ?? paymentMethod;
@@ -669,9 +671,6 @@ export default function SubscriptionPage() {
                                     </p>
                                     <p className="text-lg text-white">
                                         {plan.btcPerHour} BTCY/hour
-                                    </p>
-                                    <p className="text-lg text-primary">
-                                        ~${plan.hourlyEarnings.toFixed(2)}/hour
                                     </p>
                                 </div>
                                 <div className="mb-6 flex justify-center">
