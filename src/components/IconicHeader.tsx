@@ -11,6 +11,7 @@ import { getAuthenticatedWalletUrl } from "@/lib/authenticated-wallet";
 import AlchemyIcon from "@/assets/images/iconicHeader/alchemyIconicHeader.png";
 import BuyBtcyIcon from "@/assets/images/iconicHeader/buyBtcyIconicHeader.png";
 import SellBtcyIcon from "@/assets/images/iconicHeader/sellBtcyIconicHeader.png";
+import P2PIcon from "@/assets/images/iconicHeader/p2pIconicHeader.png";
 import MiningStationIcon from "@/assets/images/iconicHeader/miningStationIconicHeader.png";
 import SubscriptionIcon from "@/assets/images/iconicHeader/powerMiningIconicHeader.png";
 
@@ -34,7 +35,7 @@ const ITEMS: IconicItem[] = [
   { name: "Alchemy", href: "/alchemy", icon: AlchemyIcon },
   { name: "Buy BTCY", href: "/quantum-mining", icon: BuyBtcyIcon },
   { name: "Sell BTCY", href: "/sell-btcy", icon: SellBtcyIcon },
-  { name: "P2P", href: "/p2p", icon: SellBtcyIcon },
+  { name: "P2P", href: "/p2p", icon: P2PIcon },
 
   { name: "Power Mining", href: "/mining/power-mining", icon: SubscriptionIcon },
 ];
