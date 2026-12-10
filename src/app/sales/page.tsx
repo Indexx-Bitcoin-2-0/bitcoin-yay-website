@@ -487,7 +487,7 @@ export default function SalePage() {
                                 Are Bitcoin-yay tokens backed by real blockchain technology?
                             </AccordionTrigger>
                             <AccordionContent className="text-base md:text-lg text-gray-300 pt-2 pb-4">
-                                Yes, Bitcoin-yay is secured by true blockchain technology, giving you transparent and tamper-proof ownership. With the official launch coming soon, the price is expected to increase — so buying now offers the highest benefit.
+                                Yes, Bitcoin-yay is secured by true blockchain technology, giving you transparent and tamper-proof ownership. Like any token, BTCY has no guaranteed price: its value can go up or down, and may be zero.
                             </AccordionContent>
                         </AccordionItem>
 
