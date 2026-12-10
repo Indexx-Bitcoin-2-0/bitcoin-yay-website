@@ -1324,9 +1324,16 @@ const QuantumMiningPage = () => {
           </h1>
 
           <p className="mt-10 text-2xl md:text-3xl max-w-3xl">
-            No mining required. Buy BTCY directly at an early-stage price.
-            <br />
-            BTCY is a pre-listed digital asset connected with Indexx.ai
+            {/* Time-sensitive line ("last week") — update or remove once the
+                Bitcoin dip is no longer recent. */}
+            <span className="block font-semibold text-primary">
+              Bitcoin dipped last week. BTCY&apos;s early-stage price makes now a
+              good moment to start.
+            </span>
+            <span className="mt-3 block">
+              No mining required. Buy BTCY directly — a pre-listed digital asset
+              connected with Indexx.ai.
+            </span>
           </p>
 
           <div className="mt-10 flex flex-row items-start gap-16">
