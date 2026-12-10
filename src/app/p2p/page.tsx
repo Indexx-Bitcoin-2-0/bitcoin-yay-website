@@ -420,11 +420,10 @@ function SellTab({
   }) => void;
 }) {
   const [amount, setAmount] = useState("");
-  // Start from the market price (1 BTC = 1,000,000 BTCY, as on the Alchemy
-  // page and in the backend) instead of a fixed number that goes stale.
+  // The price is fixed: every listing is priced by the server at the market
+  // price (1 BTC = 1,000,000 BTCY). This copy is only for the estimate.
   const [price, setPrice] = useState("");
   const [marketPrice, setMarketPrice] = useState<number | null>(null);
-  const priceTouched = useRef(false);
   useEffect(() => {
     let cancelled = false;
     const url = `${EXTERNAL_URLS.api.coinGeckoPrice}?ids=bitcoin&vs_currencies=usd`;
@@ -435,7 +434,7 @@ function SellTab({
         if (cancelled || !Number.isFinite(btc) || btc <= 0) return;
         const btcy = Number((btc / 1_000_000).toFixed(4));
         setMarketPrice(btcy);
-        if (!priceTouched.current) setPrice(String(btcy));
+        setPrice(String(btcy));
       })
       .catch(() => {});
     return () => {
@@ -476,7 +475,7 @@ function SellTab({
       return setError(
         `You can list at most ${formatBtcy(available)} BTCY.`,
       );
-    if (priceNum <= 0) return setError("Enter a price per BTCY.");
+    if (priceNum <= 0) return setError("The market price is still loading. Please try again in a moment.");
     if (total < 10)
       return setError(
         `Minimum order value is $10 — increase the amount or price (currently ${formatUsd(total)}).`,
@@ -589,20 +588,14 @@ function SellTab({
                 <input
                   id="sell-price"
                   value={price}
-                  onChange={(e) => {
-                    priceTouched.current = true;
-                    setPrice(e.target.value.replace(/[^0-9.]/g, ""));
-                  }}
-                  inputMode="decimal"
+                  readOnly
+                  aria-readonly="true"
                   placeholder={marketPrice === null ? "Loading market price..." : undefined}
-                  className="w-full rounded-xl border border-white/15 bg-black/40 py-3 pl-8 pr-4 text-white outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
+                  className="w-full cursor-not-allowed rounded-xl border border-white/10 bg-black/20 py-3 pl-8 pr-4 text-white/80 outline-none"
                 />
               </div>
               <p className="mt-2 text-xs text-tertiary/60">
-                {marketPrice !== null
-                  ? `Market price now: about $${marketPrice} per BTCY (1 BTC = 1,000,000 BTCY). `
-                  : ""}
-                Your estimated payout updates as you set the amount and price.
+                Fixed at the market price (1 BTC = 1,000,000 BTCY). Your offer is listed at the market price when you create it.
               </p>
             </div>
           </div>
