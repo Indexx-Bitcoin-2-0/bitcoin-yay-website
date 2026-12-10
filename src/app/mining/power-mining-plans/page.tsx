@@ -367,7 +367,7 @@ const PowerMiningPlansPage = () => {
           <div className="w-full lg:w-1/2 flex justify-center">
             <Image
               src={ElectricMiningArtImage1}
-              alt="Quantum Mining Pro"
+              alt="Buy BTCY Pro"
               className="w-80 md:w-96 lg:w-120 xl:w-140"
             />
           </div>

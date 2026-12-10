@@ -114,10 +114,10 @@ export default function QuantumMiningPage() {
                 Alchemy Gateway
               </h1>
               <h2 className="text-2xl md:text-4xl font-semibold mb-4">
-                Quantum Mining
+                Buy BTCY
               </h2>
               <p className="text-xl text-tertiary">
-                Please log in to access the Quantum Mining Alchemy Gateway.
+                Please log in to access the Buy BTCY Alchemy Gateway.
               </p>
             </div>
           </div>
@@ -170,17 +170,17 @@ export default function QuantumMiningPage() {
       <div className="mt-20 flex flex-col items-center text-center">
         <Image
           src={QuantumMiningButtonImage}
-          alt="Quantum Mining"
+          alt="Buy BTCY"
           className="w-40"
         />
         <h1 className="mt-10 text-5xl md:text-[80px] font-bold">
-          QUANTUM MINING GOPHER
+          BUY BTCY GOPHER
         </h1>
         <h2 className="mt-2 text-3xl md:text-[50px] font-bold">
           ALCHEMY GATEWAY
         </h2>
         <p className="mt-6 text-xl font-light max-w-5xl">
-          Eligibility for the Quantum Mining Gopher Alchemy Gateway requires an
+          Eligibility for the Buy BTCY Gopher Alchemy Gateway requires an
           active Turbo Power Mining subscription.
         </p>
       </div>

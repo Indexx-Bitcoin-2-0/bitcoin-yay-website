@@ -55,7 +55,7 @@ const BlackFridayPopup: React.FC<BlackFridayPopupProps> = ({
                 <div className="flex justify-center mb-4 md:mb-6">
                     <Image
                         src={ArtImage1}
-                        alt="Quantum Mining Icon"
+                        alt="Buy BTCY Icon"
                         className="w-24 h-24 md:w-32 md:h-32 lg:w-40 lg:h-40 object-contain"
                     />
                 </div>

@@ -215,7 +215,7 @@ export default function Whitepaper() {
           content={
             <>
               <CustomListItem content="BTCY Nugget: off-chain, non-transferable accrual; records contribution history. Mined exclusively via the BTCY App." />
-              <CustomListItem content="BTCY Token: on-chain, transferable asset on Solana and Tron. It cannot be mined directly. It is acquired by converting Nuggets through Alchemy (using recommended wallets: Phantom for Solana, TronLink for Tron), purchasing via mining packages (e.g., Quantum Mining), or buying on the open market." />
+              <CustomListItem content="BTCY Token: on-chain, transferable asset on Solana and Tron. It cannot be mined directly. It is acquired by converting Nuggets through Alchemy (using recommended wallets: Phantom for Solana, TronLink for Tron), purchasing via mining packages (e.g., Buy BTCY), or buying on the open market." />
             </>
           }
         />

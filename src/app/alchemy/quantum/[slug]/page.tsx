@@ -282,10 +282,10 @@ export default function AlchemyDetailPage({ params }: AlchemyDetailPageProps) {
             <div className="pt-20 flex justify-center items-center min-h-96">
               <div className="text-center">
                 <h1 className="text-3xl md:text-4xl font-semibold mb-4">
-                  Quantum Mining Alchemy
+                  Buy BTCY Alchemy
                 </h1>
                 <p className="text-xl text-tertiary">
-                  Please log in to access the Quantum Mining Alchemy Gateway.
+                  Please log in to access the Buy BTCY Alchemy Gateway.
                 </p>
               </div>
             </div>
@@ -384,7 +384,7 @@ export default function AlchemyDetailPage({ params }: AlchemyDetailPageProps) {
             />
           </div>
           <div className="w-full lg:w-1/2 flex flex-col justify-start items-start relative z-10">
-            <h1 className="text-5xl font-semibold">Quantum Mining Alchemy</h1>
+            <h1 className="text-5xl font-semibold">Buy BTCY Alchemy</h1>
             <p className="mt-4 text-lg text-tertiary">
               This Alchemy will turn your current BTCY as Nuggets into BTCY
               microtoken

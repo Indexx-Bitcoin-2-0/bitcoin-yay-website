@@ -370,7 +370,7 @@ export default function Home() {
             />
           </div>
           <p className="mt-4 text-lg font-semibold group-hover:text-primary">
-            QUANTUM MINING
+            BUY BTCY
           </p>
           <p className="mt-2 text-base text-white">Buy</p>
           <p className="mt-2 text-sm text-white max-w-xs text-center">

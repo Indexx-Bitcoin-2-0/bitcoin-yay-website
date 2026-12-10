@@ -202,7 +202,7 @@ const CarouselFrame8 = () => {
           is Powered by indexx.ai
         </h3>
         <p className="text-base md:text-lg lg:text-xl xl:text-2xl hidden md:block max-w-2xl mt-4 leading-relaxed">
-          Indexx.ai is the official host of Bitcoin Yay (BTCY) powering its blockchain wallet, ecosystem, and utilities like Alchemy, Snatch Mining, Power Mining and Quantum Mining. It’s where BTCY becomes real, secure, and trade-ready.
+          Indexx.ai is the official host of Bitcoin Yay (BTCY) powering its blockchain wallet, ecosystem, and utilities like Alchemy, Snatch Mining, Power Mining and Buy BTCY. It’s where BTCY becomes real, secure, and trade-ready.
         </p>
       </div>
       <div className="w-full md:w-1/2 flex justify-center md:justify-end items-center">

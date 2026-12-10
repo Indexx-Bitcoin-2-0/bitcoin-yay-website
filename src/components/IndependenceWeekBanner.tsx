@@ -11,7 +11,7 @@ import AmericanFlag from "@/assets/images/art.png";
 // BTCY Independence Week (4th of July) promo banner. Rendered inside the home
 // page banner slider (src/components/HomeBannerSlider.tsx).
 const OFFERS = [
-  { Icon: Rocket, text: "30% Bonus on Quantum Mining", accent: true },
+  { Icon: Rocket, text: "30% Bonus on Buy BTCY", accent: true },
   { Icon: Zap, text: "20% OFF on Power Mining", accent: false },
   { Icon: Target, text: "Bet on EMMM → 30% OFF Power Mining", accent: true },
 ];

@@ -5,7 +5,7 @@ export const balanceCopy = {
     withdrawnBody:
       "Withdrawn BTCY is the slice of your BTCY Nugget that has already passed reviews and landed in your Stellar wallet. It's the historical total you've moved out so far.",
     tokenBody:
-      "BTCY Token is delivered when you buy through Quantum Mining or future Alchemy drops. Keep these tokens in your Indexx Exchange wallet for now so you lock your allocation before live trading opens up to the broader market.",
+      "BTCY Token is delivered when you buy through Buy BTCY or future Alchemy drops. Keep these tokens in your Indexx Exchange wallet for now so you lock your allocation before live trading opens up to the broader market.",
   },
   modals: {
     nugget: {
@@ -29,7 +29,7 @@ export const balanceCopy = {
     token: {
       title: "What is BTCY Token?",
       body: [
-        "BTCY Token arrives when you purchase through Quantum Mining or limited Alchemy events. These are the transferable tokens built for the wider Indexx ecosystem.",
+        "BTCY Token arrives when you purchase through Buy BTCY or limited Alchemy events. These are the transferable tokens built for the wider Indexx ecosystem.",
         "Park them inside Indexx Exchange today, secure your allocation, and be ready for trading once listings ignite.",
       ],
       ctaLabel: "Buy BTCY Now",

@@ -164,7 +164,7 @@ export default function QuantumSalePage() {
 
                         {/* Descriptive Paragraph */}
                         <p className="text-base md:text-lg lg:text-xl text-gray-300 mb-8 md:mb-10 leading-relaxed">
-                            Skip the daily taps. Jump straight into the BTCY ecosystem with Quantum Mining – a limited pre-sale of BTCY tokens before launch.
+                            Skip the daily taps. Jump straight into the BTCY ecosystem with Buy BTCY – a limited pre-sale of BTCY tokens before launch.
                         </p>
 
                         {/* Action Buttons */}
@@ -318,7 +318,7 @@ export default function QuantumSalePage() {
                 <div className="flex flex-col items-center justify-center">
                     {/* Title */}
                     <h2 className="text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold text-primary text-center mb-12 md:mb-16">
-                        Why Choose Quantum Mining?
+                        Why Choose Buy BTCY?
                     </h2>
 
                     {/* Benefits List */}
@@ -329,7 +329,7 @@ export default function QuantumSalePage() {
                                 1. Skip Daily Mining – Get BTCY Instantly
                             </h3>
                             <p className="text-base md:text-lg lg:text-xl text-gray-300 leading-relaxed">
-                                Quantum Mining is for people who don&apos;t want to tap and mine every day. Instead of slowly collecting nuggets, you can buy BTCY tokens directly in the pre-sale and lock in your position immediately.
+                                Buy BTCY is for people who don&apos;t want to tap and mine every day. Instead of slowly collecting nuggets, you can buy BTCY tokens directly in the pre-sale and lock in your position immediately.
                             </p>
                         </div>
 
@@ -349,7 +349,7 @@ export default function QuantumSalePage() {
                                 3. Aligned with Bitcoin – Pegged Ratio
                             </h3>
                             <p className="text-base md:text-lg lg:text-xl text-gray-300 leading-relaxed">
-                                BTCY is designed with a target peg of 1,000,000 BTCY = 1 BTC, connecting the ecosystem to Bitcoin&apos;s price. Quantum Mining lets you participate in that vision early—while understanding that the peg, listing, and future market price are not guaranteed and can change.
+                                BTCY is designed with a target peg of 1,000,000 BTCY = 1 BTC, connecting the ecosystem to Bitcoin&apos;s price. Buy BTCY lets you participate in that vision early—while understanding that the peg, listing, and future market price are not guaranteed and can change.
                             </p>
                         </div>
                     </div>
@@ -371,7 +371,7 @@ export default function QuantumSalePage() {
                     FAQ
                 </h2>
                 <h3 className="text-xl md:text-2xl lg:text-3xl font-semibold text-primary text-center mb-12 md:mb-16">
-                    Quantum Mining, BTCY & 12.12 Sale
+                    Buy BTCY & 12.12 Sale
                 </h3>
 
                 <div className="space-y-4">
@@ -381,10 +381,10 @@ export default function QuantumSalePage() {
                             className="border border-bg2 rounded-lg px-4 md:px-6"
                         >
                             <AccordionTrigger className="text-left text-lg md:text-xl font-semibold text-white hover:no-underline">
-                                What is Quantum Mining?
+                                What is Buy BTCY?
                             </AccordionTrigger>
                             <AccordionContent className="text-base md:text-lg text-gray-300 pt-2 pb-4">
-                                Quantum Mining is our pre-sale route for BTCY. Instead of mining nuggets inside the app and converting later, you buy BTCY tokens directly before launch. It&apos;s designed for users who want to secure tokens upfront rather than tap and mine daily.
+                                Buy BTCY is our pre-sale route for BTCY. Instead of mining nuggets inside the app and converting later, you buy BTCY tokens directly before launch. It&apos;s designed for users who want to secure tokens upfront rather than tap and mine daily.
                             </AccordionContent>
                         </AccordionItem>
 
@@ -393,12 +393,12 @@ export default function QuantumSalePage() {
                             className="border border-bg2 rounded-lg px-4 md:px-6 mt-4"
                         >
                             <AccordionTrigger className="text-left text-lg md:text-xl font-semibold text-white hover:no-underline">
-                                How is Quantum Mining different from Power Mining?
+                                How is Buy BTCY different from Power Mining?
                             </AccordionTrigger>
                             <AccordionContent className="text-base md:text-lg text-gray-300 pt-2 pb-4">
                                 <ul className="list-disc list-inside space-y-2">
                                     <li><strong>Power Mining:</strong> You mine nuggets in the app faster and with longer sessions, then later convert those nuggets into BTCY via Alchemy when the feature is live.</li>
-                                    <li><strong>Quantum Mining:</strong> You skip nuggets entirely and purchase BTCY tokens directly as a pre-sale. It&apos;s about getting tokens now rather than grinding daily mining sessions.</li>
+                                    <li><strong>Buy BTCY:</strong> You skip nuggets entirely and purchase BTCY tokens directly as a pre-sale. It&apos;s about getting tokens now rather than grinding daily mining sessions.</li>
                                 </ul>
                             </AccordionContent>
                         </AccordionItem>
@@ -408,7 +408,7 @@ export default function QuantumSalePage() {
                             className="border border-bg2 rounded-lg px-4 md:px-6 mt-4"
                         >
                             <AccordionTrigger className="text-left text-lg md:text-xl font-semibold text-white hover:no-underline">
-                                What exactly am I buying with Quantum Mining?
+                                What exactly am I buying with Buy BTCY?
                             </AccordionTrigger>
                             <AccordionContent className="text-base md:text-lg text-gray-300 pt-2 pb-4">
                                 You are purchasing an allocation of BTCY tokens in advance, under our pre-sale terms. These tokens are not yet listed or tradable on public exchanges. They will be delivered/activated according to the project&apos;s launch and token release schedule, subject to the platform&apos;s terms and any applicable regulations.
@@ -420,10 +420,10 @@ export default function QuantumSalePage() {
                             className="border border-bg2 rounded-lg px-4 md:px-6 mt-4"
                         >
                             <AccordionTrigger className="text-left text-lg md:text-xl font-semibold text-white hover:no-underline">
-                                How does the 12.12 Quantum Mining sale work?
+                                How does the 12.12 Buy BTCY sale work?
                             </AccordionTrigger>
                             <AccordionContent className="text-base md:text-lg text-gray-300 pt-2 pb-4">
-                                On 12 December (12.12), Quantum Mining purchases of BTCY made through the sales funnel will receive a 10% discount on the token price shown. The discount will be clearly displayed at checkout. This promotion is time-limited and only valid during the 12.12 sale window.
+                                On 12 December (12.12), BTCY purchases made through Buy BTCY will receive a 10% discount on the token price shown. The discount will be clearly displayed at checkout. This promotion is time-limited and only valid during the 12.12 sale window.
                             </AccordionContent>
                         </AccordionItem>
 
@@ -447,7 +447,7 @@ export default function QuantumSalePage() {
                                 Is BTCY listed on any exchange right now?
                             </AccordionTrigger>
                             <AccordionContent className="text-base md:text-lg text-gray-300 pt-2 pb-4">
-                                No. BTCY is not currently listed on any exchange. Quantum Mining is a pre-launch token purchase. Future listings, if they happen, will be announced separately and are not guaranteed.
+                                No. BTCY is not currently listed on any exchange. Buy BTCY is a pre-launch token purchase. Future listings, if they happen, will be announced separately and are not guaranteed.
                             </AccordionContent>
                         </AccordionItem>
 
@@ -456,7 +456,7 @@ export default function QuantumSalePage() {
                             className="border border-bg2 rounded-lg px-4 md:px-6 mt-4"
                         >
                             <AccordionTrigger className="text-left text-lg md:text-xl font-semibold text-white hover:no-underline">
-                                Does Quantum Mining guarantee that BTCY will go up in value?
+                                Does Buy BTCY guarantee that BTCY will go up in value?
                             </AccordionTrigger>
                             <AccordionContent className="text-base md:text-lg text-gray-300 pt-2 pb-4">
                                 No. There is no guarantee that BTCY will increase in value, be listed on exchanges, or be tradeable in your region. Crypto tokens are highly volatile, and you should assume you can lose some or all of the funds you commit.
@@ -468,10 +468,10 @@ export default function QuantumSalePage() {
                             className="border border-bg2 rounded-lg px-4 md:px-6 mt-4"
                         >
                             <AccordionTrigger className="text-left text-lg md:text-xl font-semibold text-white hover:no-underline">
-                                Who is Quantum Mining best suited for?
+                                Who is Buy BTCY best suited for?
                             </AccordionTrigger>
                             <AccordionContent className="text-base md:text-lg text-gray-300 pt-2 pb-4">
-                                Quantum Mining is aimed at users who:
+                                Buy BTCY is aimed at users who:
                                 <ul className="list-disc list-inside space-y-2 mt-2">
                                     <li>Don&apos;t want to tap and mine every day</li>
                                     <li>Prefer buying tokens directly instead of grinding nuggets</li>
@@ -485,14 +485,14 @@ export default function QuantumSalePage() {
                             className="border border-bg2 rounded-lg px-4 md:px-6 mt-4"
                         >
                             <AccordionTrigger className="text-left text-lg md:text-xl font-semibold text-white hover:no-underline">
-                                Can I still mine for free or use Power Mining if I choose Quantum Mining?
+                                Can I still mine for free or use Power Mining if I choose Buy BTCY?
                             </AccordionTrigger>
                             <AccordionContent className="text-base md:text-lg text-gray-300 pt-2 pb-4">
-                                Yes. Quantum Mining is optional. You can still:
+                                Yes. Buy BTCY is optional. You can still:
                                 <ul className="list-disc list-inside space-y-2 mt-2">
                                     <li>Mine for free inside the app</li>
                                     <li>Upgrade to Power Mining for faster nugget earning</li>
-                                    <li>Or combine all three: free mining, Power Mining, and Quantum Mining depending on your strategy and risk appetite.</li>
+                                    <li>Or combine all three: free mining, Power Mining, and Buy BTCY depending on your strategy and risk appetite.</li>
                                 </ul>
                             </AccordionContent>
                         </AccordionItem>
@@ -505,7 +505,7 @@ export default function QuantumSalePage() {
                                 Where do my purchased BTCY tokens and withdrawn nuggets go?
                             </AccordionTrigger>
                             <AccordionContent className="text-base md:text-lg text-gray-300 pt-2 pb-4">
-                                Your BTCY app account is directly linked to your Indexx.ai asset wallet. When you buy BTCY through Quantum Mining or withdraw mined nuggets via Alchemy, the resulting BTCY tokens are sent to your Indexx.ai asset wallet automatically. You can log into Indexx.ai using your Bitcoin Yay (BTCY) account, view your BTCY balance there, and use any supported features on the exchange once BTCY is live and available.
+                                Your BTCY app account is directly linked to your Indexx.ai asset wallet. When you use Buy BTCY or withdraw mined nuggets via Alchemy, the resulting BTCY tokens are sent to your Indexx.ai asset wallet automatically. You can log into Indexx.ai using your Bitcoin Yay (BTCY) account, view your BTCY balance there, and use any supported features on the exchange once BTCY is live and available.
                             </AccordionContent>
                         </AccordionItem>
                     </Accordion>
@@ -519,16 +519,16 @@ export default function QuantumSalePage() {
                 </h2>
                 <div className="text-sm md:text-base text-gray-300 leading-relaxed space-y-4">
                     <p>
-                        BTCY purchased through Quantum Mining represents a pre-sale of tokens, not mined nuggets, and the BTCY token is not currently listed on any exchange. Access to liquidity, trading, or cashing out is not guaranteed and depends on future listings, market demand, regulatory approvals, and technical implementation.
+                        BTCY purchased through Buy BTCY represents a pre-sale of tokens, not mined nuggets, and the BTCY token is not currently listed on any exchange. Access to liquidity, trading, or cashing out is not guaranteed and depends on future listings, market demand, regulatory approvals, and technical implementation.
                     </p>
                     <p>
                         The stated target ratio of 1,000,000 BTCY = 1 BTC is an internal design/pegging reference and not a guaranteed price, promise of value, or binding commitment. The value of BTCY may go up, down, or become zero.
                     </p>
                     <p>
-                        Quantum Mining, Power Mining, and all BTCY products are not investment products, do not guarantee any profit or return, and should not be treated as financial advice. Participation may involve a high level of risk. Always do your own research and only spend what you can afford to lose, especially in experimental or pre-launch crypto ecosystems.
+                        Buy BTCY, Power Mining, and all BTCY products are not investment products, do not guarantee any profit or return, and should not be treated as financial advice. Participation may involve a high level of risk. Always do your own research and only spend what you can afford to lose, especially in experimental or pre-launch crypto ecosystems.
                     </p>
                     <p>
-                        Availability of Quantum Mining and any discounts (including the 12.12 sale) may be subject to change, regional restrictions, and updated terms without prior notice.
+                        Availability of Buy BTCY and any discounts (including the 12.12 sale) may be subject to change, regional restrictions, and updated terms without prior notice.
                     </p>
                 </div>
             </div>

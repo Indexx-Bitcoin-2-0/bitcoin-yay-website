@@ -792,7 +792,7 @@ export default function PrivacyPolicy() {
         {/* Quantum Mining Sales & Purchase Policy */}
         <div className="my-20">
           <h2 className="text-2xl md:text-5xl font-bold mt-8 max-w-300 md:leading-16 text-secondary">
-            bitcoin-yay — Quantum Mining Sales & Purchase Policy
+            bitcoin-yay — Buy BTCY Sales & Purchase Policy
           </h2>
           <p className="text-xl md:text-2xl font-medium my-6 text-tertiary">
             Issued By: bitcoin-yay (Hosted by Indexx.ai)
@@ -802,8 +802,8 @@ export default function PrivacyPolicy() {
             title="1. Introduction"
             content={
               <>
-                <CustomListItem content="This Sales & Purchase Policy governs all transactions made through the bitcoin-yay Quantum Mining feature. By completing a Quantum Mining purchase, you acknowledge that you have read, understood, and agreed to the terms outlined below." />
-                <CustomListItem content="Quantum Mining allows users to acquire BTCY tokens instantly, without having to mine 100,000 BTCY through the app. It is designed for users who wish to gain early exposure to BTCY before official exchange listings." />
+                <CustomListItem content="This Sales & Purchase Policy governs all transactions made through the bitcoin-yay Buy BTCY feature. By completing a Buy BTCY purchase, you acknowledge that you have read, understood, and agreed to the terms outlined below." />
+                <CustomListItem content="Buy BTCY allows users to acquire BTCY tokens instantly, without having to mine 100,000 BTCY through the app. It is designed for users who wish to gain early exposure to BTCY before official exchange listings." />
               </>
             }
           />
@@ -812,7 +812,7 @@ export default function PrivacyPolicy() {
             title="2. Nature of Purchase"
             content={
               <>
-                <CustomListItem content="All Quantum Mining purchases are final and non-refundable." />
+                <CustomListItem content="All Buy BTCY purchases are final and non-refundable." />
                 <CustomListItem content="Upon payment confirmation, the purchased BTCY tokens are automatically credited to the user's Indexx Asset Wallet." />
                 <CustomListItem content="Indexx.ai is the official host platform for bitcoin-yay and functions as the custodial wallet and exchange infrastructure for BTCY." />
                 <CustomListItem content="Users are not required to transfer or claim their purchased tokens manually — all assets are secured and viewable within their Indexx account." />
@@ -824,9 +824,9 @@ export default function PrivacyPolicy() {
             title="3. Token Storage and Access"
             content={
               <>
-                <CustomListItem content="BTCY purchased through Quantum Mining is deposited directly into the Indexx Asset Wallet linked to the buyer's verified account." />
+                <CustomListItem content="BTCY purchased through Buy BTCY is deposited directly into the Indexx Asset Wallet linked to the buyer's verified account." />
                 <CustomListItem content="Users can access their wallet anytime by logging into www.indexx.ai with their registered email and password." />
-                <CustomListItem content="The wallet balance will display the BTCY holdings acquired via Quantum Mining." />
+                <CustomListItem content="The wallet balance will display the BTCY holdings acquired via Buy BTCY." />
                 <CustomListItem content="Tokens remain securely stored until the official BTCY listing date, after which users will be able to trade, withdraw, or utilize their BTCY tokens within the Indexx ecosystem." />
               </>
             }
@@ -836,10 +836,10 @@ export default function PrivacyPolicy() {
             title="4. Refund Policy"
             content={
               <>
-                <CustomListItem content="All Quantum Mining transactions are final." />
+                <CustomListItem content="All Buy BTCY transactions are final." />
                 <CustomListItem content="Once the payment is processed and BTCY tokens have been delivered to the Indexx wallet, no refunds, chargebacks, or reversals can be issued." />
                 <CustomListItem content="This applies regardless of payment method (PayPal, credit card, cryptocurrency, etc.)." />
-                <CustomListItem content="By proceeding with a Quantum Mining purchase, users explicitly acknowledge that they waive any right to a refund or reversal of funds." />
+                <CustomListItem content="By proceeding with a Buy BTCY purchase, users explicitly acknowledge that they waive any right to a refund or reversal of funds." />
               </>
             }
           />
@@ -848,7 +848,7 @@ export default function PrivacyPolicy() {
             title="5. Token Listing & Trading"
             content={
               <>
-                <CustomListItem content="BTCY tokens purchased via Quantum Mining will become tradable on Indexx.ai upon official listing." />
+                <CustomListItem content="BTCY tokens purchased via Buy BTCY will become tradable on Indexx.ai upon official listing." />
                 <CustomListItem content="Listing timelines and exchange details will be communicated publicly through official bitcoin-yay and Indexx.ai channels." />
                 <CustomListItem content="Until then, tokens remain visible but locked within the Indexx Asset Wallet, ensuring secure custody." />
               </>
@@ -861,7 +861,7 @@ export default function PrivacyPolicy() {
             content={
               <>
                 <CustomListItem content="Ensuring they are logged into the correct Indexx account before completing a purchase." />
-                <CustomListItem content="Reading all Quantum Mining instructions and policies prior to making payment." />
+                <CustomListItem content="Reading all Buy BTCY instructions and policies prior to making payment." />
                 <CustomListItem content="Maintaining security of their Indexx and bitcoin-yay login credentials." />
                 <CustomListItem content="Staying informed through official communication channels to avoid misinformation or scams." />
               </>
@@ -886,7 +886,7 @@ export default function PrivacyPolicy() {
           <div className="my-10">
             <p className="text-sm md:text-base font-semibold my-4">Summary</p>
             <p className="text-sm md:text-base text-tertiary my-4">
-              When you buy BTCY through Quantum Mining:
+              When you use Buy BTCY:
             </p>
             <ul className="list-disc ml-6 my-4 flex flex-col gap-3">
               <li className="text-sm md:text-base text-tertiary">

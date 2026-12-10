@@ -904,7 +904,7 @@ export default function AlchemyPage() {
               />
             </div>
             <p className="mt-2 text-lg font-semibold group-hover:text-primary">
-              QUANTUM MINING
+              BUY BTCY
             </p>
           </Link>
           {isPowerMiningActive && (

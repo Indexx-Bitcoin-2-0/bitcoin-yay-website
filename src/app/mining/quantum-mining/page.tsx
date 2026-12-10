@@ -18,7 +18,7 @@ const PowerMiningPage = () => {
       <div className="flex items-center justify-items-center gap-12">
         <div className="mt-10 md:mt-20 w-full flex flex-col justify-items-center items-center">
           <h1 className="text-[40px] md:text-7xl font-bold lg:leading-28">
-            Quantum Mining
+            Buy BTCY
           </h1>
           <h2 className="text-[30px] md:text-4xl font-semibold">
             Purchase Plan
@@ -52,7 +52,7 @@ const PowerMiningPage = () => {
       <div className="flex items-center justify-center my-40 md:my-60 max-w-7xl mx-auto aspect-video">
         <iframe
           src={EXTERNAL_URLS.videos.quantumMining}
-          title="Quantum Mining"
+          title="Buy BTCY"
           frameBorder="0"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
           allowFullScreen
@@ -67,7 +67,7 @@ const PowerMiningPage = () => {
           <div className="w-full lg:w-1/2 flex justify-center">
             <Image
               src={NuclearMiningArtImage1}
-              alt="Quantum Mining Pro"
+              alt="Buy BTCY Pro"
               className="w-80 md:w-96 lg:w-120 xl:w-140"
             />
           </div>
@@ -96,12 +96,12 @@ const PowerMiningPage = () => {
 
             {/* Title */}
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6">
-              Quantum Mining Pro (2026 Edition)
+              Buy BTCY Pro (2026 Edition)
             </h2>
 
             {/* Description */}
             <p className="text-base md:text-lg text-gray-300 leading-relaxed mb-8">
-              Quantum Mining is for people who don't want to tap and mine every day. Instead of slowly collecting nuggets, you can buy BTCY tokens directly in the pre-sale and lock in your position immediately. BTCY purchased through Quantum Mining represents a pre-sale of tokens, not mined nuggets, and the BTCY token is not currently listed on any exchange. Access to liquidity, trading, or cashing out is not guaranteed and depends on future listings, market demand, regulatory approvals, and technical implementation.
+              Buy BTCY is for people who don't want to tap and mine every day. Instead of slowly collecting nuggets, you can buy BTCY tokens directly in the pre-sale and lock in your position immediately. BTCY purchased through Buy BTCY represents a pre-sale of tokens, not mined nuggets, and the BTCY token is not currently listed on any exchange. Access to liquidity, trading, or cashing out is not guaranteed and depends on future listings, market demand, regulatory approvals, and technical implementation.
             </p>
 
             {/* Features */}
