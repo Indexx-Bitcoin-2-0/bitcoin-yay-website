@@ -12,6 +12,7 @@ import Dropdown from "@/components/p2p/Dropdown";
 import PopupComponent from "@/components/PopupComponent";
 import LoginPopup from "@/components/LoginPopup";
 import { useAuth } from "@/contexts/AuthContext";
+import { EXTERNAL_URLS } from "@/lib/api-config";
 import CartButtonImage from "@/assets/images/buttons/cart-button.webp";
 import CheckMarkButtonImage from "@/assets/images/buttons/check-mark-button.webp";
 import CancelOrderImage from "@/assets/images/buttons/cancelOrder.svg";
@@ -419,7 +420,28 @@ function SellTab({
   }) => void;
 }) {
   const [amount, setAmount] = useState("");
-  const [price, setPrice] = useState("0.063");
+  // Start from the market price (1 BTC = 1,000,000 BTCY, as on the Alchemy
+  // page and in the backend) instead of a fixed number that goes stale.
+  const [price, setPrice] = useState("");
+  const [marketPrice, setMarketPrice] = useState<number | null>(null);
+  const priceTouched = useRef(false);
+  useEffect(() => {
+    let cancelled = false;
+    const url = `${EXTERNAL_URLS.api.coinGeckoPrice}?ids=bitcoin&vs_currencies=usd`;
+    fetch(url)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        const btc = Number(d?.bitcoin?.usd);
+        if (cancelled || !Number.isFinite(btc) || btc <= 0) return;
+        const btcy = Number((btc / 1_000_000).toFixed(4));
+        setMarketPrice(btcy);
+        if (!priceTouched.current) setPrice(String(btcy));
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, []);
   const [method, setMethod] = useState<string>(NEW_LISTING_PAYMENT_METHODS[0]);
   const [usdtNetwork, setUsdtNetwork] = useState<string>(USDT_NETWORKS[0].tag);
   const [fields, setFields] = useState<Record<string, string>>({});
@@ -567,12 +589,21 @@ function SellTab({
                 <input
                   id="sell-price"
                   value={price}
-                  onChange={(e) => setPrice(e.target.value.replace(/[^0-9.]/g, ""))}
+                  onChange={(e) => {
+                    priceTouched.current = true;
+                    setPrice(e.target.value.replace(/[^0-9.]/g, ""));
+                  }}
                   inputMode="decimal"
+                  placeholder={marketPrice === null ? "Loading market price..." : undefined}
                   className="w-full rounded-xl border border-white/15 bg-black/40 py-3 pl-8 pr-4 text-white outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
                 />
               </div>
-              <p className="mt-2 text-xs text-tertiary/60">Your estimated payout updates as you set the amount and price.</p>
+              <p className="mt-2 text-xs text-tertiary/60">
+                {marketPrice !== null
+                  ? `Market price now: about $${marketPrice} per BTCY (1 BTC = 1,000,000 BTCY). `
+                  : ""}
+                Your estimated payout updates as you set the amount and price.
+              </p>
             </div>
           </div>
 
