@@ -491,7 +491,7 @@ export default function SalePage() {
                                 How does the Christmas Power Mining Sale work?
                             </AccordionTrigger>
                             <AccordionContent className="text-base md:text-lg text-gray-300 pt-2 pb-4">
-                                From 14 December to 2 January (until 23:59 UTC), Electric, Turbo and Nuclear Mining are <strong>50% off</strong>: $17.50 instead of $35, $37.50 instead of $75 and $50 instead of $100 a month. On bitcoinyay.com the sale price applies to new plans, renewals and upgrades paid during the sale. In the app, the price your app store shows before you confirm is the price you pay. Normal prices return on 3 January. If you have joined the New Year Airdrop, buying or renewing a plan also earns you 20 Yay Points (once).
+                                From 14 December to 2 January (until 23:59 UTC), Electric, Turbo and Nuclear Mining are <strong>50% off</strong>: $17.50 instead of $35, $37.50 instead of $75 and $50 instead of $100 a month. On bitcoinyay.com the sale price applies to new plans, renewals and upgrades paid during the sale. In the app, the price your app store shows before you confirm is the price you pay. Normal prices return on 3 January.
                             </AccordionContent>
                         </AccordionItem>
 
