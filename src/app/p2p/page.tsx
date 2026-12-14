@@ -100,7 +100,17 @@ function tradeToOrder(trade: P2PApiTrade, offer?: P2PApiOffer): P2POrder {
     amount: trade.cryptoAmount,
     price: trade.pricePerUnit,
     paymentMethods: [trade.paymentMethod],
-    paymentDetails: formatPaymentDetails(offer?.paymentInstructions) || undefined,
+    // The buyer doesn't have the seller's offer (offer is only looked up in
+    // the viewer's own listings), so fall back to the seller's receiving
+    // details the backend copies onto the trade when it is created.
+    paymentDetails:
+      formatPaymentDetails(offer?.paymentInstructions) ||
+      (trade.paymentDetails && typeof trade.paymentDetails === "object"
+        ? formatPaymentDetails(trade.paymentDetails as import("@/lib/p2p/api").P2PPaymentInstructions)
+        : typeof trade.paymentDetails === "string"
+          ? trade.paymentDetails
+          : "") ||
+      undefined,
     status: mapBackendTradeStatus(trade.status),
     createdAt: trade.createdAt,
     hasPaymentProof: Boolean(trade.paymentProof),
@@ -1036,7 +1046,7 @@ function TradeRoom({
           {role === "buyer" && order.paymentDetails && (
             <div className="col-span-2 rounded-lg border border-primary/30 bg-primary/5 p-3">
               <p className="text-tertiary/60">Send payment to</p>
-              <p className="font-medium text-primary">{order.paymentDetails}</p>
+              <p className="break-all font-medium text-primary select-all">{order.paymentDetails}</p>
             </div>
           )}
         </div>
