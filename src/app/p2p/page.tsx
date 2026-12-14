@@ -970,6 +970,13 @@ function TradeRoom({
         myActions.push(
           <Btn key="v" label="Validate Payment" loadingLabel="Verifying…" action="validate_payment" image={CheckMarkButtonImage} disabled={!txHash.trim()} />,
           <Btn key="c" label="Cancel" loadingLabel="Cancelling…" action="cancel" image={CancelOrderImage} />,
+          // A payment with no on-chain hash to validate (e.g. an exchange
+          // "internal transfer") can only be settled by an admin: disputing
+          // stops the payment window expiring and puts it in admin review.
+          <Btn key="d" label="Dispute" loadingLabel="Submitting…" action="dispute" image={DisputeButtonImage} />,
+        );
+        waitingMsg.push(
+          "Paid but have no transaction hash (for example an exchange internal transfer)? Tap Dispute so an admin can review it before the payment window closes.",
         );
       } else {
         showProofUpload = true;
