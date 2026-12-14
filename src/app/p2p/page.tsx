@@ -780,6 +780,40 @@ function MyOrdersTab({
 // Trade Room modal (escrow lifecycle)
 // ---------------------------------------------------------------------------
 
+// "USDT (BEP20): 0xabc…" -> "0xabc…": the buyer pastes this into a wallet,
+// so copy the bare address. Other details (bank, handle) are copied whole.
+function copyablePaymentValue(details: string): string {
+  const m = /(0x[a-fA-F0-9]{40}|T[1-9A-HJ-NP-Za-km-z]{33}|[1-9A-HJ-NP-Za-km-z]{32,44})\s*$/.exec(details);
+  return m ? m[1] : details;
+}
+
+function CopyButton({ value }: { value: string }) {
+  const [copied, setCopied] = useState(false);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(value);
+    } catch {
+      const el = document.createElement("textarea");
+      el.value = value;
+      document.body.appendChild(el);
+      el.select();
+      document.execCommand("copy");
+      document.body.removeChild(el);
+    }
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
+  return (
+    <button
+      type="button"
+      onClick={copy}
+      className="mt-2 rounded-md border border-primary/50 px-3 py-1 text-xs font-semibold text-primary hover:bg-primary/10"
+    >
+      {copied ? "Copied ✓" : "Copy address"}
+    </button>
+  );
+}
+
 function TradeRoom({
   order,
   currentEmail,
@@ -1054,6 +1088,7 @@ function TradeRoom({
             <div className="col-span-2 rounded-lg border border-primary/30 bg-primary/5 p-3">
               <p className="text-tertiary/60">Send payment to</p>
               <p className="break-all font-medium text-primary select-all">{order.paymentDetails}</p>
+              <CopyButton value={copyablePaymentValue(order.paymentDetails)} />
             </div>
           )}
         </div>
