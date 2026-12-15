@@ -446,6 +446,15 @@ const QuantumMiningPage = () => {
     null
   );
   const [isIndexxPayBusy, setIsIndexxPayBusy] = useState(false);
+  // Coming back from the indexx Pay checkout with the browser's Back button
+  // can restore this page as it was left, still "Opening indexx Pay…".
+  useEffect(() => {
+    const onPageShow = (event: PageTransitionEvent) => {
+      if (event.persisted) setIsIndexxPayBusy(false);
+    };
+    window.addEventListener("pageshow", onPageShow);
+    return () => window.removeEventListener("pageshow", onPageShow);
+  }, []);
 
   // Socket
   const socketRef = useRef<unknown>(null);
@@ -1309,6 +1318,8 @@ const QuantumMiningPage = () => {
     // and comes back to ?status=success&orderId=…. BTCY is credited when
     // indexx Pay's signed "paid" message reaches the backend.
     if (selectedPaymentOption === "Indexx Pay") {
+      if (isIndexxPayBusy) return;
+      setIsIndexxPayBusy(true);
       try {
         const res = await createQuantumOrder({
           email: user.email,
@@ -1343,6 +1354,7 @@ const QuantumMiningPage = () => {
         openGenericFailure(
           message || "We couldn't open the indexx Pay checkout. Please try again."
         );
+        setIsIndexxPayBusy(false);
       }
       return;
     }
@@ -1674,15 +1686,53 @@ const QuantumMiningPage = () => {
             balance) vs. what brings new money in (a payment method), instead
             of flattening both into one undifferentiated row. */}
         {INDEXX_PAY_ONLY ? (
-          <div className="mb-8">
-            <div className="flex justify-center">
-              {METHOD_PAYMENT_OPTIONS.filter((option) => option.name === "Indexx Pay").map((option) =>
-                renderPaymentOptionTile(option)
+          <div className="mb-8 mx-auto w-full max-w-[460px] flex flex-col gap-3">
+            <button
+              type="button"
+              disabled={isBuyDisabled || isIndexxPayBusy}
+              aria-busy={isIndexxPayBusy}
+              onClick={() => {
+                if (isBuyDisabled || isIndexxPayBusy) return;
+                handleBuyNow();
+              }}
+              className="flex w-full min-h-[64px] items-center justify-center gap-3 rounded-[14px] px-6 text-white text-lg md:text-xl font-semibold tracking-[0.01em] bg-[linear-gradient(180deg,#3460c9_0%,#2c51b1_100%)] shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_8px_20px_-8px_rgba(44,81,177,0.75)] transition hover:brightness-110 active:translate-y-px focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#8db6ff] disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              {isIndexxPayBusy ? (
+                <span
+                  aria-hidden="true"
+                  className="h-5 w-5 rounded-full border-[2.5px] border-white/35 border-t-white animate-spin"
+                />
+              ) : (
+                <Image
+                  src="/logos/pay.png"
+                  alt=""
+                  width={34}
+                  height={30}
+                  className="rounded-md bg-white p-[2px]"
+                />
               )}
-            </div>
-            <p className="text-center text-tertiary text-sm mt-4">
-              Pay by card, Apple Pay, Google Pay, PayPal, bank, Zelle, wire or USDT on indexx Pay.
-            </p>
+              <span>
+                {isIndexxPayBusy ? (
+                  "Opening indexx Pay…"
+                ) : (
+                  <>
+                    Pay with <b className="font-extrabold">indexx Pay</b>
+                  </>
+                )}
+              </span>
+            </button>
+            <ul className="flex flex-wrap justify-center gap-1.5">
+              {["Card", "Apple Pay", "Google Pay", "PayPal", "Bank (ACH)", "Zelle", "Wire", "USDT"].map(
+                (method) => (
+                  <li
+                    key={method}
+                    className="rounded-full bg-white/10 px-2.5 py-1.5 text-xs font-medium text-[#c9d3ea]"
+                  >
+                    {method}
+                  </li>
+                )
+              )}
+            </ul>
           </div>
         ) : (
         <div className="mb-8 space-y-6">
@@ -1819,7 +1869,7 @@ const QuantumMiningPage = () => {
             image={CartButtonImage}
             text={
               selectedPaymentOption === "Indexx Pay" && isIndexxPayBusy
-                ? "Processing…"
+                ? "Opening indexx Pay…"
                 : "With Quantum Power"
             }
             onClick={() => {
