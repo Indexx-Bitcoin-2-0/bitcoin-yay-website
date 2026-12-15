@@ -1,5 +1,6 @@
 "use client";
 
+import axios from "axios";
 import { API_BASE_URL, EXTERNAL_URLS } from "@/lib/api-config";
 
 import Image from "next/image";
@@ -1297,11 +1298,46 @@ const QuantumMiningPage = () => {
       network: isCryptoPayment(selectedPaymentOption) ? selectedNetwork : undefined,
     });
 
-    // Indexx Pay doesn't create a Quantum payment order at all -- it's a
-    // direct USDXX->BTCY conversion against the user's own balance, shown
-    // in a popup rather than confirmed immediately (see IndexxPayPopup).
+    // Indexx Pay: the backend creates the Quantum order and its indexx Pay
+    // checkout; the shopper pays there (card, PayPal, bank, Zelle, USDT...)
+    // and comes back to ?status=success&orderId=…. BTCY is credited when
+    // indexx Pay's signed "paid" message reaches the backend.
     if (selectedPaymentOption === "Indexx Pay") {
-      setIsIndexxPayPopupOpen(true);
+      try {
+        const res = await createQuantumOrder({
+          email: user.email,
+          currencyIn: "IndexxPay",
+          currencyOut: "BTCY",
+          amount: Number(payAmount),
+          outAmount: calculateBTCYAmount(Number(payAmount), btcyPrice),
+        });
+        const data = res.data as Record<string, unknown>;
+        const checkoutUrl = typeof data?.url === "string" ? data.url : "";
+        const orderId =
+          typeof data?.orderId === "string" || typeof data?.orderId === "number"
+            ? String(data.orderId)
+            : "";
+        if (!checkoutUrl) throw new Error("Missing indexx Pay checkout link.");
+        if (orderId) {
+          storeQuantumPaymentOrderData({ email: user.email, orderId });
+          setPendingOrderId(orderId);
+          pendingOrderIdRef.current = orderId;
+        }
+        analytics.trackOrderCreated({
+          order_id: orderId,
+          amount: Number(payAmount),
+          currency: selectedPaymentOption,
+        });
+        window.location.href = checkoutUrl;
+      } catch (error) {
+        console.error("indexx Pay checkout failed:", error);
+        const message = axios.isAxiosError(error)
+          ? (error.response?.data as { data?: { message?: string } })?.data?.message
+          : undefined;
+        openGenericFailure(
+          message || "We couldn't open the indexx Pay checkout. Please try again."
+        );
+      }
       return;
     }
 
@@ -1729,7 +1765,7 @@ const QuantumMiningPage = () => {
             )}
             {selectedPaymentOption === "Indexx Pay" && !errors.payAmount && (
               <p className="text-tertiary text-sm mt-2">
-                Your USDXX balance and confirmation appear in the next step.
+                You pay on indexx Pay: card, Apple Pay, Google Pay, PayPal, bank, Zelle, wire or USDT.
               </p>
             )}
           </div>

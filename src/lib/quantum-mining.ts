@@ -27,7 +27,8 @@ export type QuantumCurrencyIn =
   | "CreditCard"
   | "PayPal"
   | "WireTransfer"
-  | "Stripe";
+  | "Stripe"
+  | "IndexxPay";
 
 export type CryptoOrderData = {
   orderId: string;
@@ -485,7 +486,8 @@ export function isCryptoPayment(option: PaymentOption): boolean {
  */
 export function optionToCurrencyIn(opt: PaymentOption): QuantumCurrencyIn {
   if (opt === "Indexx Pay") {
-    throw new Error("Indexx Pay conversions do not create Quantum payment orders");
+    // Paid on the indexx Pay checkout (card, PayPal, bank, Zelle, USDT...).
+    return "IndexxPay";
   }
   if (opt === "Wire Transfer") {
     return "WireTransfer";
