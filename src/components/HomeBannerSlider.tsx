@@ -12,6 +12,8 @@ import {
 import NewYearPromotionalBanner from "./NewYearPromotionalBanner";
 import SlateLotteryBanner from "./SlateLotteryBanner";
 import LeaderboardBanner from "./LeaderboardBanner";
+import ChristmasSaleBanner from "./ChristmasSaleBanner";
+import { isChristmasSaleOn } from "@/lib/christmas-sale";
 
 
 // Time each banner stays before auto-advancing (ms).
@@ -45,6 +47,12 @@ const HomeBannerSlider = () => {
       onMouseLeave={() => setIsPaused(false)}
     >
       <CarouselContent className="items-stretch">
+        {/* Christmas Power Mining Sale goes first while it is on (14 Dec – 2 Jan). */}
+        {isChristmasSaleOn() && (
+          <CarouselItem>
+            <ChristmasSaleBanner />
+          </CarouselItem>
+        )}
         <CarouselItem>
           <NewYearPromotionalBanner />
         </CarouselItem>
