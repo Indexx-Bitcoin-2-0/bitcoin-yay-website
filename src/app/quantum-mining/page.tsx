@@ -685,11 +685,43 @@ const QuantumMiningPage = () => {
       setPendingOrderId(result.orderId);
 
       (async () => {
+        // indexx Pay sends the shopper back as soon as the payment goes
+        // through, and its signed "paid" message can reach our backend a few
+        // seconds later. Keep checking for up to a minute before saying no.
+        const waitUntil = Date.now() + 60_000;
+        let showedVerifying = false;
         try {
-          const res = await getUserOrder({
+          let res = await getUserOrder({
             email: result.email!,
             orderId: result.orderId!,
           });
+          // Same reading of the order's status as below (the response's own
+          // top-level "status" is the HTTP code, not the order's).
+          const statusOf = (r: typeof res) => {
+            const b =
+              typeof r.data === "object" && r.data !== null
+                ? (r.data as Record<string, unknown>)
+                : {};
+            const fromSignal = buildOrderSignal(b, result.orderId!, b).status;
+            if (fromSignal) return fromSignal;
+            const d = b.data as Record<string, unknown> | undefined;
+            const o = b.order as Record<string, unknown> | undefined;
+            const nested = d?.status ?? o?.status;
+            return typeof nested === "string" ? nested : "";
+          };
+          while (!isCompletedStatus(statusOf(res)) && Date.now() < waitUntil) {
+            if (/cancel|fail|expired|reject/i.test(statusOf(res))) break;
+            if (!showedVerifying) {
+              showedVerifying = true;
+              setIsVerifyingPopupOpen(true);
+            }
+            await new Promise((resolve) => setTimeout(resolve, 3000));
+            res = await getUserOrder({
+              email: result.email!,
+              orderId: result.orderId!,
+            });
+          }
+          if (showedVerifying) setIsVerifyingPopupOpen(false);
 
           const body = res.data as unknown;
           const bodyRecord =
@@ -748,6 +780,13 @@ const QuantumMiningPage = () => {
 
           if (isCompletedStatus(normalizedStatus)) {
             finalizeOrder(withStatus);
+          } else if (!/cancel|fail|expired|reject/i.test(normalizedStatus)) {
+            openGenericFailure(
+              "Your payment is still being confirmed. Your BTCY will be added to your balance as soon as it is; there's no need to pay again."
+            );
+            setPendingOrderId(null);
+            pendingOrderIdRef.current = null;
+            clearQuantumPaymentOrderData();
           } else {
             openGenericFailure(
               "We couldn't confirm this payment. Please try again."
@@ -758,6 +797,7 @@ const QuantumMiningPage = () => {
           }
         } catch (e) {
           console.error("getUserOrder failed:", e);
+          if (showedVerifying) setIsVerifyingPopupOpen(false);
           openGenericFailure("We couldn't fetch the latest order status.");
           setPendingOrderId(null);
           pendingOrderIdRef.current = null;
@@ -1685,62 +1725,7 @@ const QuantumMiningPage = () => {
         {/* Payment Options -- split into what you already hold (a currency
             balance) vs. what brings new money in (a payment method), instead
             of flattening both into one undifferentiated row. */}
-        {INDEXX_PAY_ONLY ? (
-          <div className="mb-8 mx-auto w-full max-w-[460px] flex flex-col gap-3">
-            <button
-              type="button"
-              disabled={isIndexxPayBusy}
-              aria-busy={isIndexxPayBusy}
-              onClick={() => {
-                if (isIndexxPayBusy) return;
-                // No amount yet: send the shopper to the amount box instead
-                // of showing a dimmed button that does nothing.
-                if (isBuyDisabled) {
-                  document.getElementById("quantum-pay-amount")?.focus();
-                  if (!hasNumericPayAmount) return;
-                }
-                handleBuyNow();
-              }}
-              className="flex w-full min-h-[64px] items-center justify-center gap-3 rounded-[14px] px-6 text-white text-lg md:text-xl font-semibold tracking-[0.01em] bg-[linear-gradient(180deg,#3460c9_0%,#2c51b1_100%)] shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_8px_20px_-8px_rgba(44,81,177,0.75)] transition hover:brightness-110 active:translate-y-px focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#8db6ff] disabled:cursor-not-allowed disabled:opacity-60"
-            >
-              {isIndexxPayBusy ? (
-                <span
-                  aria-hidden="true"
-                  className="h-5 w-5 rounded-full border-[2.5px] border-white/35 border-t-white animate-spin"
-                />
-              ) : (
-                <Image
-                  src="/logos/pay.png"
-                  alt=""
-                  width={34}
-                  height={30}
-                  className="rounded-md bg-white p-[2px]"
-                />
-              )}
-              <span>
-                {isIndexxPayBusy ? (
-                  "Opening indexx Pay…"
-                ) : (
-                  <>
-                    Pay with <b className="font-extrabold">indexx Pay</b>
-                  </>
-                )}
-              </span>
-            </button>
-            <ul className="flex flex-wrap justify-center gap-1.5">
-              {["Card", "Apple Pay", "Google Pay", "PayPal", "Bank (ACH)", "Zelle", "Wire", "USDT"].map(
-                (method) => (
-                  <li
-                    key={method}
-                    className="rounded-full bg-white/10 px-2.5 py-1.5 text-xs font-medium text-[#c9d3ea]"
-                  >
-                    {method}
-                  </li>
-                )
-              )}
-            </ul>
-          </div>
-        ) : (
+        {INDEXX_PAY_ONLY ? null : (
         <div className="mb-8 space-y-6">
           <div>
             <p className="text-sm uppercase tracking-wide text-tertiary mb-3">
@@ -1812,7 +1797,7 @@ const QuantumMiningPage = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
           <div>
             <label className="block text-xl mb-2">
-              Pay with {selectedPaymentOption}
+              {INDEXX_PAY_ONLY ? "You pay (USD)" : `Pay with ${selectedPaymentOption}`}
             </label>
             <div className="relative">
               <input
@@ -1866,7 +1851,54 @@ const QuantumMiningPage = () => {
           </div>
         </div>
 
-        {/* Buy Now Button */}
+        {/* Buy Now Button: with indexx Pay only, its button is the one action */}
+        {INDEXX_PAY_ONLY ? (
+          <div className="mt-14 mx-auto w-full max-w-[460px] flex flex-col gap-3">
+            <button
+              type="button"
+              disabled={isIndexxPayBusy}
+              aria-busy={isIndexxPayBusy}
+              onClick={() => {
+                if (isIndexxPayBusy) return;
+                // No amount yet: send the shopper to the amount box instead
+                // of showing a dimmed button that does nothing.
+                if (isBuyDisabled) {
+                  document.getElementById("quantum-pay-amount")?.focus();
+                  if (!hasNumericPayAmount) return;
+                }
+                handleBuyNow();
+              }}
+              className="flex w-full min-h-[64px] items-center justify-center gap-3 rounded-[14px] px-6 text-white text-lg md:text-xl font-semibold tracking-[0.01em] bg-[linear-gradient(180deg,#3460c9_0%,#2c51b1_100%)] shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_8px_20px_-8px_rgba(44,81,177,0.75)] transition hover:brightness-110 active:translate-y-px focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#8db6ff] disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              {isIndexxPayBusy ? (
+                <span
+                  aria-hidden="true"
+                  className="h-5 w-5 rounded-full border-[2.5px] border-white/35 border-t-white animate-spin"
+                />
+              ) : (
+                <Image
+                  src="/logos/pay.png"
+                  alt=""
+                  width={34}
+                  height={30}
+                  className="rounded-md bg-white p-[2px]"
+                />
+              )}
+              <span>
+                {isIndexxPayBusy ? (
+                  "Opening indexx Pay…"
+                ) : (
+                  <>
+                    Pay with <b className="font-extrabold">indexx Pay</b>
+                  </>
+                )}
+              </span>
+            </button>
+            <p className="text-center text-sm text-tertiary">
+              Card, Apple Pay, Google Pay, PayPal, bank (ACH), Zelle, wire or USDT
+            </p>
+          </div>
+        ) : (
         <div
           className={`flex justify-center mt-20 ${isBuyDisabled ? "pointer-events-none opacity-60" : ""
             }`}
@@ -1886,6 +1918,7 @@ const QuantumMiningPage = () => {
             imageStyling="w-40"
           />
         </div>
+        )}
       </div>
 
       {/* Benefits Section - Three Cards */}
