@@ -1895,7 +1895,7 @@ const QuantumMiningPage = () => {
               </span>
             </button>
             <p className="text-center text-sm text-tertiary">
-              Card, Apple Pay, Google Pay, PayPal, bank (ACH), Zelle, wire or USDT
+              indexx Pay supports Card, Apple Pay, Google Pay, PayPal, bank (ACH), Zelle, wire or USDT
             </p>
           </div>
         ) : (
