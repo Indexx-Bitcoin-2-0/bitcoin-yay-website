@@ -123,7 +123,7 @@ export default function SalePage() {
                     <Image
                         src={ChristmasTreeImage}
                         alt="Christmas Tree"
-                        className="w-30 h-30 object-contain"
+                        className="h-48 w-48 object-contain md:h-64 md:w-64 lg:h-72 lg:w-72"
                     />
                 </div>
                 {/* Title */}
