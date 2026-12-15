@@ -1782,11 +1782,6 @@ const QuantumMiningPage = () => {
             {errors.payAmount && (
               <p className="text-red-500 text-sm mt-2">{errors.payAmount}</p>
             )}
-            {selectedPaymentOption === "Indexx Pay" && !errors.payAmount && (
-              <p className="text-tertiary text-sm mt-2">
-                You pay on indexx Pay: card, Apple Pay, Google Pay, PayPal, bank, Zelle, wire or USDT.
-              </p>
-            )}
           </div>
 
           <div>
