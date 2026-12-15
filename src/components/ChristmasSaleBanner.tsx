@@ -32,7 +32,7 @@ const ChristmasSaleBanner = () => {
       {/* Top - sale badge (centered) */}
       <div className="relative flex flex-col items-center">
         <div className="flex items-center gap-3 rounded-full bg-[#c81e2d]/20 px-6 py-2.5">
-          <Image src={ChristmasIcon} alt="" className="h-9 w-9 object-contain md:h-11 md:w-11" />
+          <Image src={ChristmasIcon} alt="" className="h-11 w-11 object-contain md:h-14 md:w-14" />
           <span className="text-base font-semibold text-white md:text-xl">
             Christmas Power Mining Sale · 14 Dec – 2 Jan
           </span>
@@ -53,7 +53,7 @@ const ChristmasSaleBanner = () => {
             <Image
               src={ChristmasIcon}
               alt="Christmas mistletoe and Santa hat"
-              className="hidden h-24 w-24 shrink-0 object-contain md:block lg:h-32 lg:w-32"
+              className="h-28 w-28 shrink-0 object-contain md:h-40 md:w-40 lg:h-56 lg:w-56"
             />
           </div>
 
