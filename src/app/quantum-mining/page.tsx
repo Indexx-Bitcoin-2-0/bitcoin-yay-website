@@ -312,6 +312,11 @@ const CURRENCY_PAYMENT_OPTIONS = [
   },
 ] as const;
 
+// indexx Pay is the one way to pay: its checkout offers card, Apple Pay,
+// Google Pay, PayPal, bank, Zelle, wire and USDT. The older choices stay in
+// the code but are hidden while this is on.
+const INDEXX_PAY_ONLY = process.env.NEXT_PUBLIC_INDEXX_PAY_ONLY !== "off";
+
 const METHOD_PAYMENT_OPTIONS = [
   {
     name: "Indexx Pay",
@@ -404,8 +409,9 @@ const QuantumMiningPage = () => {
 
   const [payAmount, setPayAmount] = useState("");
   const [getAmount, setGetAmount] = useState("");
-  const [selectedPaymentOption, setSelectedPaymentOption] =
+  const [chosenPaymentOption, setSelectedPaymentOption] =
     useState<PaymentOption>("Indexx Pay");
+  const selectedPaymentOption: PaymentOption = INDEXX_PAY_ONLY ? "Indexx Pay" : chosenPaymentOption;
   const [selectedNetwork, setSelectedNetwork] = useState<"Ethereum" | "Solana">(
     "Ethereum"
   );
@@ -1667,6 +1673,18 @@ const QuantumMiningPage = () => {
         {/* Payment Options -- split into what you already hold (a currency
             balance) vs. what brings new money in (a payment method), instead
             of flattening both into one undifferentiated row. */}
+        {INDEXX_PAY_ONLY ? (
+          <div className="mb-8">
+            <div className="flex justify-center">
+              {METHOD_PAYMENT_OPTIONS.filter((option) => option.name === "Indexx Pay").map((option) =>
+                renderPaymentOptionTile(option)
+              )}
+            </div>
+            <p className="text-center text-tertiary text-sm mt-4">
+              Pay by card, Apple Pay, Google Pay, PayPal, bank, Zelle, wire or USDT on indexx Pay.
+            </p>
+          </div>
+        ) : (
         <div className="mb-8 space-y-6">
           <div>
             <p className="text-sm uppercase tracking-wide text-tertiary mb-3">
@@ -1689,6 +1707,7 @@ const QuantumMiningPage = () => {
             </div>
           </div>
         </div>
+        )}
 
         {/* Network for crypto */}
         {isCryptoPayment(selectedPaymentOption) && (
