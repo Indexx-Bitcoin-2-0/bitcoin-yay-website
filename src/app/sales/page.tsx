@@ -7,6 +7,7 @@ import Image from "next/image";
 import Link from "next/link";
 import axios from "axios";
 import CustomButton2 from "@/components/CustomButton2";
+import PowerPlanCardPrice from "@/components/PowerPlanCardPrice";
 
 import CartButtonImage from "@/assets/images/UpgradeNowSalesPage.svg";
 import GooglePlayButtonImage from "@/assets/images/buttons/get-on-playstore-button.webp";
@@ -127,7 +128,7 @@ export default function SalePage() {
                 </div>
                 {/* Title */}
                 <h1 className="text-3xl md:text-4xl lg:text-5xl xl:text-6xl 2xl:text-7xl font-bold text-white uppercase mb-4 md:mb-10">
-                    CHRISTMAS SALE — LIMITED • 70% OFF
+                    CHRISTMAS SALE • 50% OFF • 14 DEC – 2 JAN
                 </h1>
                 <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8 lg:gap-12">
 
@@ -136,16 +137,16 @@ export default function SalePage() {
                     <div className="flex-1 w-full lg:w-auto">
                         {/* Main Headline */}
                         <h2 className="text-2xl md:text-3xl lg:text-4xl xl:text-5xl 2xl:text-6xl font-bold text-white mb-6 md:mb-8 leading-tight">
-                            Christmas Crypto Rush is Live — Upgrade & Mine Faster
+                            The Christmas Sale is Live — Upgrade & Mine Faster
                         </h2>
 
                         {/* Body Text */}
                         <div className="text-base md:text-lg lg:text-xl text-gray-300 mb-8 md:mb-10 space-y-4">
                             <p>
-                                Experience up to 9x faster BTCY mining — many users already upgraded.
+                                Unlock up to 9x faster BTCY mining with Electric, Turbo or Nuclear Mining.
                             </p>
                             <p>
-                                Christmas Sale is live: Get 70% OFF on all Power Mining plans until 28th December.
+                                Get 50% OFF Electric, Turbo and Nuclear Mining from 14 December to 2 January (UTC).
                             </p>
                         </div>
 
@@ -153,7 +154,7 @@ export default function SalePage() {
                         <div className="flex flex-col sm:flex-row items-start justify-start gap-4 md:gap-6 mb-6 md:mb-8">
                             {/* Upgrade Now Button */}
                             <CustomButton2
-                                text="Upgrade Now  70% OFF"
+                                text="Upgrade Now  50% OFF"
                                 image={CartButtonImage}
                                 link="/mining/power-mining"
                                 imageStyling="w-24 h-24"
@@ -181,7 +182,7 @@ export default function SalePage() {
 
                         {/* Disclaimer */}
                         <p className="text-xs md:text-sm text-gray-400 max-w-2xl">
-                            Limited-time Christmas sale! Prices & availability apply.
+                            Sale ends 2 January at 23:59 UTC; normal prices return on 3 January. In the app, the price your app store shows before you confirm is the price you pay.
                         </p>
                     </div>
 
@@ -262,13 +263,13 @@ export default function SalePage() {
                     {/* Title Section */}
                     <div className="text-center mb-8 md:mb-12">
                         <h2 className="text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-semibold text-primary mb-4 md:mb-6">
-                            Power Mining —  Christmas Sale
+                            Power Mining — Christmas Sale
                         </h2>
                         <p className="text-sm md:text-base lg:text-1xl text-[#D5D5D5] mb-4">
                             Boost your mining time & earnings with an exclusive discount
                         </p>
                         <p className="text-base md:text-lg lg:text-xl text-gray-300 font-bold">
-                            Choose your plan — 70% OFF until 28/12
+                            Choose your plan — 50% OFF until 2 January
                         </p>
                     </div>
 
@@ -292,17 +293,7 @@ export default function SalePage() {
                                 <h3 className="text-xl md:text-2xl font-bold text-white mb-2">
                                     Electric Mining
                                 </h3>
-                                <p className="text-sm md:text-base text-gray-400 mb-4">
-                                    $30 / month ~9 BTCY/hr
-                                </p>
-                                <div className="flex flex-col gap-2 mb-4">
-                                    <span className="text-base md:text-lg lg:text-xl font-bold text-gray-400 line-through">
-                                        $100
-                                    </span>
-                                    <span className="text-3xl md:text-4xl lg:text-5xl font-bold text-primary">
-                                        $30
-                                    </span>
-                                </div>
+                                <PowerPlanCardPrice planKey="electric" speed="~4.5 BTCY/hr" />
                                 <div className="flex flex-col gap-2 text-sm md:text-base text-gray-300">
                                     <p className="">Referral + Priority</p>
                                 </div>
@@ -316,17 +307,7 @@ export default function SalePage() {
                                 <h3 className="text-xl md:text-2xl font-bold text-white mb-2">
                                     Turbo Mining
                                 </h3>
-                                <p className="text-sm md:text-base text-gray-400 mb-4">
-                                    $90 / month ~18 BTCY/hr
-                                </p>
-                                <div className="flex flex-col gap-2 mb-4">
-                                    <span className="text-base md:text-lg lg:text-xl font-bold text-gray-400 line-through">
-                                        $300
-                                    </span>
-                                    <span className="text-3xl md:text-4xl lg:text-5xl font-bold text-primary">
-                                        $90
-                                    </span>
-                                </div>
+                                <PowerPlanCardPrice planKey="turbo" speed="~9 BTCY/hr" />
                                 <div className="flex flex-col gap-2 text-sm md:text-base text-gray-300">
                                     <p className="">Referral + Priority</p>
                                 </div>
@@ -340,17 +321,7 @@ export default function SalePage() {
                                 <h3 className="text-xl md:text-2xl font-bold text-white mb-2">
                                     Nuclear Mining
                                 </h3>
-                                <p className="text-sm md:text-base text-gray-400 mb-4">
-                                    $180 / month ~27 BTCY/hr
-                                </p>
-                                <div className="flex flex-col gap-2 mb-4">
-                                    <span className="text-base md:text-lg lg:text-xl font-bold text-gray-400 line-through">
-                                        $600
-                                    </span>
-                                    <span className="text-3xl md:text-4xl lg:text-5xl font-bold text-primary">
-                                        $180
-                                    </span>
-                                </div>
+                                <PowerPlanCardPrice planKey="nuclear" speed="~13.5 BTCY/hr" />
                                 <div className="flex flex-col gap-2 text-sm md:text-base text-gray-300">
                                     <p className="">Referral + Priority</p>
                                 </div>
@@ -491,7 +462,7 @@ export default function SalePage() {
                     FAQ
                 </h2>
                 <h3 className="text-xl md:text-2xl lg:text-3xl font-semibold text-primary text-center mb-12 md:mb-16">
-                    Power Mining, BTCY & Christmas Promo
+                    Power Mining, BTCY & the Christmas Sale
                 </h3>
 
                 <div className="space-y-4">
@@ -516,7 +487,7 @@ export default function SalePage() {
                                 Are Bitcoin-yay tokens backed by real blockchain technology?
                             </AccordionTrigger>
                             <AccordionContent className="text-base md:text-lg text-gray-300 pt-2 pb-4">
-                                Yes, Bitcoin-yay is secured by true blockchain technology, giving you transparent and tamper-proof ownership. With the official launch coming soon, the price is expected to increase — so buying now offers the highest benefit.
+                                Yes, Bitcoin-yay is secured by true blockchain technology, giving you transparent and tamper-proof ownership. Like any token, BTCY has no guaranteed price: its value can go up or down, and may be zero.
                             </AccordionContent>
                         </AccordionItem>
 
@@ -537,10 +508,10 @@ export default function SalePage() {
                             className="border border-bg2 rounded-lg px-4 md:px-6 mt-4"
                         >
                             <AccordionTrigger className="text-left text-lg md:text-xl font-semibold text-white hover:no-underline">
-                                How does the Christmas Power Mining promotion work?
+                                How does the Christmas Power Mining Sale work?
                             </AccordionTrigger>
                             <AccordionContent className="text-base md:text-lg text-gray-300 pt-2 pb-4">
-                                From Now to 28th December, you can get Power Mining at <strong>70% off</strong> the regular price. During this promotional period, any eligible Power Mining package you purchase inside the app will show the discounted price before you confirm payment.
+                                From 14 December to 2 January (until 23:59 UTC), Electric, Turbo and Nuclear Mining are <strong>50% off</strong>: $17.50 instead of $35, $37.50 instead of $75 and $50 instead of $100 a month. On bitcoinyay.com the sale price applies to new plans, renewals and upgrades paid during the sale. In the app, the price your app store shows before you confirm is the price you pay. Normal prices return on 3 January.
                             </AccordionContent>
                         </AccordionItem>
 
@@ -588,7 +559,7 @@ export default function SalePage() {
                                 Can I still mine for free without buying Power Mining?
                             </AccordionTrigger>
                             <AccordionContent className="text-base md:text-lg text-gray-300 pt-2 pb-4">
-                                Yes. Free mining remains available to everyone. Power Mining is an optional upgrade for users who want to earn faster, reach Alchemy sooner, tap less frequently, and benefit from the limited-time from now to 28 December, Christmas 70% off promotion.
+                                Yes. Free mining remains available to everyone. Power Mining is an optional upgrade for users who want to earn faster, reach Alchemy sooner and tap less often, and from 14 December to 2 January it is 50% off.
                             </AccordionContent>
                         </AccordionItem>
                     </Accordion>

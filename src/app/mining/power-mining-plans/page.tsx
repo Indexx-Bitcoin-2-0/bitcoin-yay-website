@@ -11,6 +11,7 @@ import PaymentMethodPopup, { PaymentMethod } from "@/components/PaymentMethodPop
 import { useAuth } from "@/contexts/AuthContext";
 import { PROVIDER_LABELS } from "@/constants/paymentProviders";
 import {
+  fetchPlanCatalog,
   purchaseSubscription,
   validateCoupon,
   CouponValidationResponse,
@@ -41,7 +42,6 @@ const PLANS = [
     keyMonthly: "electric",
     priceWeekly: 10,
     keyWeekly: "weeklyElectric",
-    originalPriceMonthly: 100,
   },
   {
     id: "turbo",
@@ -52,7 +52,6 @@ const PLANS = [
     keyMonthly: "turbo",
     priceWeekly: 20,
     keyWeekly: "weeklyTurbo",
-    originalPriceMonthly: 300,
   },
   {
     id: "nuclear",
@@ -63,13 +62,31 @@ const PLANS = [
     keyMonthly: "nuclear",
     priceWeekly: 30,
     keyWeekly: "weeklyNuclear",
-    originalPriceMonthly: 600,
   },
 ];
 
 const PowerMiningPlansPage = () => {
   const { user, isLoading } = useAuth();
   const [selectedPlanId, setSelectedPlanId] = useState<"electric" | "turbo" | "nuclear">("electric");
+  // Monthly sale price per plan key (e.g. the Christmas sale), from the backend's plan catalog.
+  const [monthlyPromoPrice, setMonthlyPromoPrice] = useState<Record<string, number>>({});
+  useEffect(() => {
+    let active = true;
+    fetchPlanCatalog(user?.email)
+      .then((catalog) => {
+        if (!active) return;
+        const prices: Record<string, number> = {};
+        for (const plan of PLANS) {
+          const promo = catalog[plan.keyMonthly]?.activePromo;
+          if (promo && promo.finalAmount < plan.priceMonthly) prices[plan.keyMonthly] = promo.finalAmount;
+        }
+        setMonthlyPromoPrice(prices);
+      })
+      .catch(() => active && setMonthlyPromoPrice({}));
+    return () => {
+      active = false;
+    };
+  }, [user?.email]);
   const [duration, setDuration] = useState<"weekly" | "monthly">("monthly");
 
   // Logic from Electric Mining
@@ -402,8 +419,6 @@ const PowerMiningPlansPage = () => {
             {/* Description */}
             <p className="text-base md:text-lg text-gray-300 leading-relaxed mb-8">
               Keep going! Once you reach 10,000 BTCY, you'll unlock the Lotto feature. With your current plan, you already have access to the Shop and Indexx.ai - no upgrade needed! Want even more perks and faster mining? You can upgrade to a higher plan anytime. Boost your earnings by completing daily tasks, referring friends, and staying active!
-              <br />
-              <span className="text-primary">Have at least 5 Referrals</span>
             </p>
 
             {/* Features */}
@@ -436,8 +451,14 @@ const PowerMiningPlansPage = () => {
                       <div className="text-left">
                         <h4 className="text-xl md:text-2xl font-bold text-white">{plan.name}</h4>
                         <div className="flex items-center gap-3 mt-1 text-gray-400">
-                          <span className="line-through text-gray-500">${plan.originalPriceMonthly}</span>
-                          <span className="text-white font-semibold">${plan.priceMonthly}/m</span>
+                          {monthlyPromoPrice[plan.keyMonthly] != null ? (
+                            <>
+                              <span className="line-through text-gray-500">${plan.priceMonthly}</span>
+                              <span className="text-white font-semibold">{formatUsd(monthlyPromoPrice[plan.keyMonthly])}/m</span>
+                            </>
+                          ) : (
+                            <span className="text-white font-semibold">${plan.priceMonthly}/m</span>
+                          )}
                         </div>
                       </div>
                     </div>

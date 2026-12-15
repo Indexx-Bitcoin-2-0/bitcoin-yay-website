@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import axios, { AxiosError } from "axios";
-import { buildApiUrl } from "@/lib/api-config";
+import { buildApiUrl, IS_TEST_API, POWER_MINING_STRIPE_ENABLED } from "@/lib/api-config";
 
 const SUBSCRIPTIONS_BASE_URL = buildApiUrl("/api/v1/bitcoinyay/subscriptions");
 
@@ -15,15 +15,20 @@ export async function POST(request: Request) {
   try {
     const payload = await request.json();
 
-    if (payload?.provider?.toLowerCase() === "stripe") {
+    const isStripe = payload?.provider?.toLowerCase() === "stripe";
+    if (isStripe && !POWER_MINING_STRIPE_ENABLED) {
       return NextResponse.json(
         { error: "Stripe is currently unavailable for Power Mining subscriptions." },
         { status: 400 }
       );
     }
 
+    // The test site always uses Stripe test mode (/purchase-test). On the live
+    // site Stripe must charge for real (/purchase); PayPal keeps /purchase-test
+    // as before (the server's own PayPal mode decides sandbox or live).
+    const endpoint = isStripe && !IS_TEST_API ? "purchase" : "purchase-test";
     const response = await axios.post(
-      `${SUBSCRIPTIONS_BASE_URL}/purchase-test`,
+      `${SUBSCRIPTIONS_BASE_URL}/${endpoint}`,
       payload,
       {
         timeout: 180000,

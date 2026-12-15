@@ -11,6 +11,7 @@ import TygaPayIcon from "@/assets/images/popup/tygapay.svg";
 import VenmoIcon from "@/assets/images/popup/venmo.svg";
 import AchIcon from "@/assets/images/popup/ach.svg";
 import CreditCardIcon from "@/assets/images/popup/creditCard.svg";
+import { POWER_MINING_STRIPE_ENABLED } from "@/lib/api-config";
 
 export type PaymentMethod = "paypal" | "stripe" | "creditcard" | "ach" | "wire" | "zelle" | "tygapay" | "venmo";
 
@@ -89,8 +90,10 @@ const PaymentMethodPopup: React.FC<PaymentMethodPopupProps> = ({
         {
             id: "stripe" as PaymentMethod,
             name: "Stripe",
-            description: "Stripe is currently unavailable for Power Mining subscriptions.",
-            disabled: true,
+            description: POWER_MINING_STRIPE_ENABLED
+                ? "Pay with your credit or debit card (powered by Stripe)."
+                : "Stripe is currently unavailable for Power Mining subscriptions.",
+            disabled: !POWER_MINING_STRIPE_ENABLED,
             icon: (
                 <Image
                     src={StripeIcon}
