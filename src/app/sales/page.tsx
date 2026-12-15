@@ -143,7 +143,7 @@ export default function SalePage() {
                         {/* Body Text */}
                         <div className="text-base md:text-lg lg:text-xl text-gray-300 mb-8 md:mb-10 space-y-4">
                             <p>
-                                Unlock up to 9x faster BTCY mining with Electric, Turbo or Nuclear Mining.
+                                Unlock up to 13.5x faster BTCY mining with Electric, Turbo or Nuclear Mining.
                             </p>
                             <p>
                                 Get 50% OFF Electric, Turbo and Nuclear Mining from 14 December to 2 January (UTC).
@@ -350,17 +350,17 @@ export default function SalePage() {
             {/* Benefits Section - Fourth 4/4 Part 1 */}
             <div className="mx-auto mt-40 md:mt-60 px-4 md:px-8 lg:px-20 xl:px-40 relative max-w-[2000px]">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12 lg:gap-16">
-                    {/* 9x Faster Mining */}
+                    {/* 13.5x Faster Mining */}
                     <div className="flex flex-col items-center text-center">
 
                         <Image
                             src={CardImage1}
-                            alt="9x Faster Mining"
+                            alt="13.5x Faster Mining"
                             className="w-full max-w-xs h-auto object-contain mb-6"
                         />
 
                         <h3 className="text-2xl md:text-3xl lg:text-4xl font-semibold text-primary mb-4">
-                            9x Faster Mining
+                            13.5x Faster Mining
                         </h3>
                         <p className="text-base md:text-lg text-gray-300">
                             Upgrade cycles increase hourly BTCY output.
@@ -511,7 +511,7 @@ export default function SalePage() {
                                 How does the Christmas Power Mining Sale work?
                             </AccordionTrigger>
                             <AccordionContent className="text-base md:text-lg text-gray-300 pt-2 pb-4">
-                                From 14 December to 2 January (until 23:59 UTC), Electric, Turbo and Nuclear Mining are <strong>50% off</strong>: $17.50 instead of $35, $37.50 instead of $75 and $50 instead of $100 a month. On bitcoinyay.com the sale price applies to new plans, renewals and upgrades paid during the sale. In the app, the price your app store shows before you confirm is the price you pay. Normal prices return on 3 January. If you have joined the New Year Airdrop, buying or renewing a plan also earns you 20 Yay Points (once).
+                                From 14 December to 2 January (until 23:59 UTC), Electric, Turbo and Nuclear Mining are <strong>50% off</strong>: $17.50 instead of $35, $37.50 instead of $75 and $50 instead of $100 a month. On bitcoinyay.com the sale price applies to new plans, renewals and upgrades paid during the sale. In the app, the price your app store shows before you confirm is the price you pay. Normal prices return on 3 January.
                             </AccordionContent>
                         </AccordionItem>
 

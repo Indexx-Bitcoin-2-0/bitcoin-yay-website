@@ -13,6 +13,8 @@ import NewYearPromotionalBanner from "./NewYearPromotionalBanner";
 import SlateLotteryBanner from "./SlateLotteryBanner";
 import LeaderboardBanner from "./LeaderboardBanner";
 import CurrentAirdropBanner from "./BlackFridayAirdropBanner";
+import ChristmasSaleBanner from "./ChristmasSaleBanner";
+import { isChristmasSaleOn } from "@/lib/christmas-sale";
 
 
 // Time each banner stays before auto-advancing (ms).
@@ -46,7 +48,13 @@ const HomeBannerSlider = () => {
       onMouseLeave={() => setIsPaused(false)}
     >
       <CarouselContent className="items-stretch">
-        {/* The current airdrop goes first. */}
+        {/* Christmas Power Mining Sale goes first while it is on (14 Dec – 2 Jan),
+            then the current airdrop. */}
+        {isChristmasSaleOn() && (
+          <CarouselItem>
+            <ChristmasSaleBanner />
+          </CarouselItem>
+        )}
         <CarouselItem>
           <CurrentAirdropBanner />
         </CarouselItem>
