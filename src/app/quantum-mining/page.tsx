@@ -1689,10 +1689,16 @@ const QuantumMiningPage = () => {
           <div className="mb-8 mx-auto w-full max-w-[460px] flex flex-col gap-3">
             <button
               type="button"
-              disabled={isBuyDisabled || isIndexxPayBusy}
+              disabled={isIndexxPayBusy}
               aria-busy={isIndexxPayBusy}
               onClick={() => {
-                if (isBuyDisabled || isIndexxPayBusy) return;
+                if (isIndexxPayBusy) return;
+                // No amount yet: send the shopper to the amount box instead
+                // of showing a dimmed button that does nothing.
+                if (isBuyDisabled) {
+                  document.getElementById("quantum-pay-amount")?.focus();
+                  if (!hasNumericPayAmount) return;
+                }
                 handleBuyNow();
               }}
               className="flex w-full min-h-[64px] items-center justify-center gap-3 rounded-[14px] px-6 text-white text-lg md:text-xl font-semibold tracking-[0.01em] bg-[linear-gradient(180deg,#3460c9_0%,#2c51b1_100%)] shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_8px_20px_-8px_rgba(44,81,177,0.75)] transition hover:brightness-110 active:translate-y-px focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#8db6ff] disabled:cursor-not-allowed disabled:opacity-60"
@@ -1813,6 +1819,7 @@ const QuantumMiningPage = () => {
                 type="number"
                 className="w-full px-4 py-3 border border-bg3 rounded-lg text-lg focus:outline-none focus:border-primary hover:border-primary [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                 placeholder="0"
+                id="quantum-pay-amount"
                 value={payAmount}
                 onChange={(e) => handlePayAmountChange(e.target.value)}
               />
