@@ -46,6 +46,46 @@ import DownloadLogo from "@/assets/images/download-button.svg";
 
 const STATUS_LABEL: Record<Campaign["status"], string> = { scheduled: "Starts soon", live: "Live now", ended: "Ended" };
 
+// Before the start: "Opens 18 Dec" and a live countdown instead of the Join buttons
+// (the server only lets people join once the airdrop is live).
+const msUntil = (value?: string | null) => {
+  const t = value ? new Date(value).getTime() : NaN;
+  return Number.isNaN(t) ? 0 : Math.max(0, t - Date.now());
+};
+
+function OpensCountdown({ startsAt, campaign, onOpen }: { startsAt: string; campaign: Campaign; onOpen: () => void }) {
+  const [left, setLeft] = useState(() => msUntil(startsAt));
+  useEffect(() => {
+    const timer = setInterval(() => {
+      const next = msUntil(startsAt);
+      setLeft(next);
+      if (next === 0) { clearInterval(timer); onOpen(); }
+    }, 1000);
+    return () => clearInterval(timer);
+  }, [startsAt, onOpen]);
+  const total = Math.floor(left / 1000);
+  const parts: [number, string][] = [
+    [Math.floor(total / 86400), "days"],
+    [Math.floor((total % 86400) / 3600), "hours"],
+    [Math.floor((total % 3600) / 60), "minutes"],
+    [total % 60, "seconds"],
+  ];
+  const day = new Date(startsAt).toLocaleString("en-GB", { day: "numeric", month: "short", timeZone: campaign.displayTimeZone || "UTC" });
+  return (
+    <div className="flex flex-col items-center md:items-start gap-4">
+      <p className="text-3xl md:text-4xl font-bold text-primary">Opens {day}</p>
+      <div className="flex gap-3" aria-live="polite">
+        {parts.map(([value, label]) => (
+          <div key={label} className="min-w-[72px] rounded-2xl bg-black/40 px-3 py-3 text-center">
+            <p className="text-3xl md:text-4xl font-bold text-white tabular-nums">{String(value).padStart(2, "0")}</p>
+            <p className="text-sm text-tertiary">{label}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 const ProgressBar = ({ value, target }: { value: number; target: number }) => (
   <div className="mt-4 h-3 overflow-hidden rounded-full bg-white/10">
     <div className="h-full rounded-full bg-primary" style={{ width: `${Math.min(100, Math.round((value / Math.max(target, 1)) * 100))}%` }} />
@@ -61,6 +101,9 @@ export default function BlackFridayAirdrop() {
   const [progress, setProgress] = useState<Progress | null>(null);
   const [loginOpen, setLoginOpen] = useState(false);
   const [joining, setJoining] = useState(false);
+  // Set when the countdown reaches zero, so Join appears without a page reload.
+  const [opened, setOpened] = useState(false);
+  const markOpened = useCallback(() => setOpened(true), []);
   const [message, setMessage] = useState("");
   const [copied, setCopied] = useState(false);
 
@@ -121,7 +164,8 @@ export default function BlackFridayAirdrop() {
   const total = Math.max(progress?.totalReferrals ?? 0, verified);
   const announcement = winners?.announcementAt || campaign.winnerAnnouncementAt;
   const zone = zoneLabel(campaign);
-  const canJoin = campaign.allowRegistration !== false && campaign.status !== "ended" && !progress?.joined;
+  const notOpenYet = campaign.status !== "ended" && msUntil(campaign.startsAt) > 0 && !opened;
+  const canJoin = campaign.allowRegistration !== false && campaign.status !== "ended" && !notOpenYet && !progress?.joined;
   const faq = campaign.faq || [];
   const milestoneArt = [MilestoneArt1, MilestoneArt2];
 
@@ -159,6 +203,11 @@ export default function BlackFridayAirdrop() {
             {formatDate(campaign.startsAt, campaign)} – {formatDate(campaign.endsAt, campaign)} <span className="text-tertiary">({zone})</span>
           </p>
 
+          {notOpenYet && campaign.startsAt ? (
+            <div className="mt-10">
+              <OpensCountdown startsAt={campaign.startsAt} campaign={campaign} onOpen={markOpened} />
+            </div>
+          ) : null}
           <div className="font-bold mt-10 flex flex-wrap justify-center md:justify-start items-start gap-12 text-center">
             {canJoin ? (
               <CustomButton2
