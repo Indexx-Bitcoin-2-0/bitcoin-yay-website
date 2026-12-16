@@ -31,7 +31,58 @@ export type Campaign = {
   displayTimeZone?: string;
   allowRegistration?: boolean;
   faq?: Array<{ question: string; answer: string }>;
+  /** New Year Airdrop and later: Yay Points instead of a referral draw. */
+  pointsEnabled?: boolean;
+  points?: PointsRules | null;
 };
+
+/** pool / maxPerPerson / turboDays: the tier's reward (7 Dec plan). reward: older fixed-reward text. */
+export type PointsTier = { key: string; title?: string; points: number; reward?: string; pool?: number; maxPerPerson?: number; turboDays?: number };
+export type PointsRules = {
+  daily: { mining: number; watch_earn: number; social_boost: number; share_boost: number; allFourBonus: number };
+  streak: { days: number; points: number; max: number };
+  followAll: number;
+  qualifiedReferral: number;
+  p2pFirstBuy: number;
+  p2pRepeatBuy: number;
+  p2pRepeatBuyMax: number;
+  referralFirstBuy: number;
+  p2pSale: number;
+  p2pSaleMax: number;
+  /** Buy or renew a Power Mining plan (once). */
+  powerMining?: number;
+  doublePoints?: { start: string; end: string } | null;
+  tiers: PointsTier[];
+  /** Final leaderboard prizes in BTCY by rank (index 0 = 1st). */
+  leaderboardPrizes?: number[];
+  /** Whole pool in BTCY (tier pools + leaderboard prizes). */
+  rewardPool?: number;
+  buyerBonus?: { enabled: boolean; percent: number; maxPerPerson: number };
+};
+export type RewardEstimate = {
+  pooled: boolean;
+  currency: string;
+  rewardPool: number;
+  tierPoolTotal: number;
+  leaderboardTotal: number;
+  leaderboardPrizes: Array<{ rank: number; amount: number }>;
+  qualifiers: number;
+  tiers: Array<{ key: string; title?: string; points: number; pool: number; maxPerPerson: number; turboDays: number; members: number; estimatedPerPerson: number }>;
+  buyerBonus: { enabled: boolean; percent: number; maxPerPerson: number };
+  updatedAt: string | null;
+};
+export type Points = {
+  total: number;
+  breakdown: Record<string, number>;
+  tier: PointsTier | null;
+  nextTier: (PointsTier & { remaining: number }) | null;
+  referredBuyers: number;
+  rank: number | null;
+  today: { day: string; done: string[] };
+  /** Estimated BTCY now (changes as people reach tiers); null when not joined. */
+  estimate?: { currency: string; tierShare: number; leaderboardPrize: number; total: number; turboDays: number } | null;
+};
+export type PointsLeaderboard = { updatedAt: string | null; prizeRanks?: number; rows: Array<{ rank: number; participant: string; points: number; tier: string | null; referredBuyers: number; prize?: number }> };
 
 export type LeaderboardRow = { rank: number; participant: string; verifiedReferrals: number; totalReferrals: number; milestone: string | null; milestoneTitle: string | null; luckyDrawEligible: boolean };
 
@@ -49,6 +100,7 @@ export type Progress = {
   isWinner?: boolean;
   referralUrl?: string;
   statusMessage?: string;
+  points?: Points | null;
 };
 
 const DEFAULT_TIME_ZONE = "America/Los_Angeles";
@@ -104,6 +156,8 @@ const readJson = async <T>(response: Response): Promise<T> => {
 
 export const getCampaign = () => fetch(CAMPAIGN_BASE).then(response => readJson<Campaign>(response));
 export const getLeaderboard = () => fetch(`${CAMPAIGN_BASE}/leaderboard`).then(response => readJson<LeaderboardRow[]>(response));
+export const getPointsLeaderboard = () => fetch(`${CAMPAIGN_BASE}/points/leaderboard`).then(response => readJson<PointsLeaderboard>(response));
+export const getRewardEstimate = () => fetch(`${CAMPAIGN_BASE}/points/rewards`).then(response => readJson<RewardEstimate>(response));
 export const getWinners = () => fetch(`${CAMPAIGN_BASE}/winners`).then(response => readJson<Winners>(response));
 
 export const getProgress = (token: string) =>

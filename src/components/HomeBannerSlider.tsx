@@ -14,7 +14,7 @@ import SlateLotteryBanner from "./SlateLotteryBanner";
 import LeaderboardBanner from "./LeaderboardBanner";
 import ChristmasSaleBanner from "./ChristmasSaleBanner";
 import { isChristmasSaleOn } from "@/lib/christmas-sale";
-
+import CurrentAirdropBanner from "./BlackFridayAirdropBanner";
 
 // Time each banner stays before auto-advancing (ms).
 const AUTOPLAY_INTERVAL = 6000;
@@ -53,6 +53,10 @@ const HomeBannerSlider = () => {
             <ChristmasSaleBanner />
           </CarouselItem>
         )}
+        {/* Then the current airdrop. */}
+        <CarouselItem>
+          <CurrentAirdropBanner />
+        </CarouselItem>
         <CarouselItem>
           <NewYearPromotionalBanner />
         </CarouselItem>
