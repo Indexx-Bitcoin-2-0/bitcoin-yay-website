@@ -1,6 +1,6 @@
 import { io, Socket } from "socket.io-client";
 import axios from "axios";
-import { API_BASE_URL } from "@/lib/api-config";
+import { API_BASE_URL, buildIndexxPayApiUrl } from "@/lib/api-config";
 import {
   QUANTUM_BUY_ORDER_API_ROUTE,
   QUANTUM_CRYPTO_CHECK_PAYMENT_API_ROUTE,
@@ -17,7 +17,8 @@ export type PaymentOption =
   | "PayPal"
   | "USD"
   | "Wire Transfer"
-  | "Stripe";
+  | "Stripe"
+  | "Indexx Pay";
 
 export type QuantumCurrencyIn =
   | "USDT"
@@ -26,7 +27,8 @@ export type QuantumCurrencyIn =
   | "CreditCard"
   | "PayPal"
   | "WireTransfer"
-  | "Stripe";
+  | "Stripe"
+  | "IndexxPay";
 
 export type CryptoOrderData = {
   orderId: string;
@@ -199,10 +201,12 @@ export async function createQuantumOrder(
     const env = data.env ?? (isTestHost ? "test" : "main");
     const payload = env ? { ...data, env } : data;
 
-    const response = await axios.post<CreateOrderResponse>(
-      QUANTUM_BUY_ORDER_API_ROUTE,
-      payload
-    );
+    // An indexx Pay order is started on the indexx Pay server; every other way to pay stays on the exchange API.
+    const route =
+      payload.currencyIn === "IndexxPay"
+        ? buildIndexxPayApiUrl("/api/v1/inex/order/createOrderForQuantum")
+        : QUANTUM_BUY_ORDER_API_ROUTE;
+    const response = await axios.post<CreateOrderResponse>(route, payload);
 
     return response.data;
   } catch (error) {
@@ -483,6 +487,10 @@ export function isCryptoPayment(option: PaymentOption): boolean {
  * Converts payment option to currency format expected by API
  */
 export function optionToCurrencyIn(opt: PaymentOption): QuantumCurrencyIn {
+  if (opt === "Indexx Pay") {
+    // Paid on the indexx Pay checkout (card, PayPal, bank, Zelle, USDT...).
+    return "IndexxPay";
+  }
   if (opt === "Wire Transfer") {
     return "WireTransfer";
   }

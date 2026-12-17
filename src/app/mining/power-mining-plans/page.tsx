@@ -8,6 +8,8 @@ import Image from "next/image";
 import CustomButton2 from "@/components/CustomButton2";
 import LoginPopup from "@/components/LoginPopup";
 import PaymentMethodPopup, { PaymentMethod } from "@/components/PaymentMethodPopup";
+import IndexxPayReturnPopup from "@/components/IndexxPayReturnPopup";
+import PowerMiningIcon from "@/assets/images/mining/power-mining-icon.webp";
 import { useAuth } from "@/contexts/AuthContext";
 import { PROVIDER_LABELS } from "@/constants/paymentProviders";
 import {
@@ -321,7 +323,7 @@ const PowerMiningPlansPage = () => {
 
   const handlePaymentMethodSelect = (method: PaymentMethod) => {
     const supportedProvider: PaymentProvider =
-      method === "stripe" ? "stripe" : "paypal";
+      method === "indexxpay" ? "indexxpay" : method === "stripe" ? "stripe" : "paypal";
     void startSubscription(supportedProvider);
   };
 
@@ -543,6 +545,7 @@ const PowerMiningPlansPage = () => {
         onLoginSuccess={handleLoginSuccess}
         onRegisterClick={handleRegisterClick}
       />
+      <IndexxPayReturnPopup icon={PowerMiningIcon} />
       <PaymentMethodPopup
         isOpen={isPaymentPopupOpen}
         onClose={() => setIsPaymentPopupOpen(false)}

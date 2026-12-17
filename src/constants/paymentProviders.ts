@@ -28,4 +28,5 @@ export const PAYMENT_PROVIDERS: PaymentProviderConfig[] = [
 export const PROVIDER_LABELS: Record<PaymentProvider, string> = {
   stripe: "Stripe",
   paypal: "PayPal",
+  indexxpay: "indexx Pay",
 };

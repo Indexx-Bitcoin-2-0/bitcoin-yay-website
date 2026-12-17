@@ -11,9 +11,11 @@ import TygaPayIcon from "@/assets/images/popup/tygapay.svg";
 import VenmoIcon from "@/assets/images/popup/venmo.svg";
 import AchIcon from "@/assets/images/popup/ach.svg";
 import CreditCardIcon from "@/assets/images/popup/creditCard.svg";
-import { POWER_MINING_STRIPE_ENABLED } from "@/lib/api-config";
+import { POWER_MINING_STRIPE_ENABLED, INDEXX_PAY_ONLY } from "@/lib/api-config";
 
-export type PaymentMethod = "paypal" | "stripe" | "creditcard" | "ach" | "wire" | "zelle" | "tygapay" | "venmo";
+export type PaymentMethod = "paypal" | "stripe" | "creditcard" | "ach" | "wire" | "zelle" | "tygapay" | "venmo" | "indexxpay";
+
+// Power Mining is paid through indexx Pay only when INDEXX_PAY_ONLY is on (see lib/api-config).
 
 interface PaymentMethodPopupProps {
     isOpen: boolean;
@@ -59,7 +61,7 @@ const PaymentMethodPopup: React.FC<PaymentMethodPopupProps> = ({
         // Don't close - the parent will handle showing the confirmation popup
     };
 
-    const paymentMethods = [
+    const allMethods = [
         {
             id: "creditcard" as PaymentMethod,
             name: "Credit Card (via PayPal)",
@@ -170,6 +172,8 @@ const PaymentMethodPopup: React.FC<PaymentMethodPopupProps> = ({
         },
     ];
 
+    const paymentMethods = allMethods;
+
     return (
         <PopupComponent isOpen={isOpen} onClose={onClose}>
             <div className="w-90 md:w-120 lg:w-140 p-6 md:p-8 xl:p-10 max-h-[70vh] overflow-y-auto">
@@ -197,6 +201,23 @@ const PaymentMethodPopup: React.FC<PaymentMethodPopupProps> = ({
                     </p>
                 )}
 
+                {INDEXX_PAY_ONLY ? (
+                    <div className="mx-auto w-full max-w-[460px] flex flex-col gap-3">
+                        <button
+                            type="button"
+                            onClick={() => handlePaymentMethodClick("indexxpay", false)}
+                            className="flex w-full min-h-[64px] items-center justify-center gap-3 rounded-[14px] px-6 text-white text-lg md:text-xl font-semibold tracking-[0.01em] bg-[linear-gradient(180deg,#3460c9_0%,#2c51b1_100%)] shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_8px_20px_-8px_rgba(44,81,177,0.75)] transition hover:brightness-110 active:translate-y-px focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#8db6ff]"
+                        >
+                            <Image src="/logos/pay.png" alt="" width={34} height={30} className="rounded-md bg-white p-[2px]" />
+                            <span>
+                                Pay with <b className="font-extrabold">indexx Pay</b>
+                            </span>
+                        </button>
+                        <p className="text-center text-sm text-tertiary">
+                            indexx Pay supports Card, Apple Pay, Google Pay, PayPal, bank (ACH), Zelle, wire or USDT. Card and PayPal renew each month.
+                        </p>
+                    </div>
+                ) : (
                 <div className="flex flex-col gap-4">
                     {paymentMethods.map((method) => (
                         <button
@@ -227,6 +248,7 @@ const PaymentMethodPopup: React.FC<PaymentMethodPopupProps> = ({
                         </button>
                     ))}
                 </div>
+                )}
             </div>
         </PopupComponent>
     );

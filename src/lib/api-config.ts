@@ -18,6 +18,30 @@ export const IS_TEST_API = /^https?:\/\/test\./i.test(API_BASE_URL);
 export const POWER_MINING_STRIPE_ENABLED =
   IS_TEST_API || process.env.NEXT_PUBLIC_POWER_MINING_STRIPE === "on";
 
+/**
+ * indexx Pay on the Buy BTCY and Power Mining pages.
+ * Test site: on unless NEXT_PUBLIC_INDEXX_PAY_ONLY=off.
+ * Live site: off (the old payment options) unless NEXT_PUBLIC_INDEXX_PAY_ONLY=on.
+ * To switch the live site back, set it to off (or remove it) and redeploy.
+ */
+export const INDEXX_PAY_ONLY = IS_TEST_API
+  ? process.env.NEXT_PUBLIC_INDEXX_PAY_ONLY !== "off"
+  : process.env.NEXT_PUBLIC_INDEXX_PAY_ONLY === "on";
+
+/**
+ * Where the indexx Pay calls go (starting a Buy BTCY checkout or a Power Mining
+ * plan). Live: the indexx Pay server, api.pay.indexx.ai, which shares the
+ * exchange's database. Test: the test API. Everything else stays on API_BASE_URL.
+ */
+export const INDEXX_PAY_API_BASE_URL = (
+  process.env.NEXT_PUBLIC_INDEXX_PAY_API_URL ??
+  (IS_TEST_API ? API_BASE_URL : `https://api.pay.${INDEX_X_DOMAIN}`)
+).replace(/\/$/, "");
+
+export function buildIndexxPayApiUrl(path: string) {
+  return `${INDEXX_PAY_API_BASE_URL}${path.startsWith("/") ? path : `/${path}`}`;
+}
+
 export function buildApiUrl(path: string) {
   return `${API_BASE_URL}${path.startsWith("/") ? path : `/${path}`}`;
 }

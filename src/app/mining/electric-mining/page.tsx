@@ -8,6 +8,7 @@ import { ChevronDown, Check } from "lucide-react";
 import CustomButton2 from "@/components/CustomButton2";
 import LoginPopup from "@/components/LoginPopup";
 import PaymentMethodPopup, { PaymentMethod } from "@/components/PaymentMethodPopup";
+import IndexxPayReturnPopup from "@/components/IndexxPayReturnPopup";
 import { useAuth } from "@/contexts/AuthContext";
 import { PROVIDER_LABELS } from "@/constants/paymentProviders";
 import {
@@ -287,7 +288,7 @@ const ElectricMiningPage = () => {
 
   const handlePaymentMethodSelect = (method: PaymentMethod) => {
     const supportedProvider: PaymentProvider =
-      method === "stripe" ? "stripe" : "paypal";
+      method === "indexxpay" ? "indexxpay" : method === "stripe" ? "stripe" : "paypal";
     void startSubscription(supportedProvider);
   };
 
@@ -444,6 +445,7 @@ const ElectricMiningPage = () => {
         onLoginSuccess={handleLoginSuccess}
         onRegisterClick={handleRegisterClick}
       />
+      <IndexxPayReturnPopup planName={PLAN_NAME} icon={ElectricMiningButtonImage} />
       <PaymentMethodPopup
         isOpen={isPaymentPopupOpen}
         onClose={() => setIsPaymentPopupOpen(false)}

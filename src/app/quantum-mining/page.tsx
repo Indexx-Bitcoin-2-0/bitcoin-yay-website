@@ -1,9 +1,11 @@
 "use client";
 
-import { EXTERNAL_URLS } from "@/lib/api-config";
+import axios from "axios";
+import { API_BASE_URL, EXTERNAL_URLS, INDEXX_PAY_ONLY } from "@/lib/api-config";
 
 import Image from "next/image";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { IndexxPayClient } from "indexx-pay-js-sdk";
 import { ChevronDown, Check } from "lucide-react";
 import {
   Accordion,
@@ -14,6 +16,7 @@ import {
 import CustomButton2 from "@/components/CustomButton2";
 import PaymentPopup from "./PaymentPopup";
 import WireTransferPopup from "./WireTransferPopup";
+import IndexxPayPopup from "./IndexxPayPopup";
 import LoginPopup from "@/components/LoginPopup";
 import { useAuth } from "@/contexts/AuthContext";
 
@@ -63,7 +66,6 @@ import {
   clearQuantumPaymentOrderData,
   isCryptoPayment,
   optionToCurrencyIn,
-  calculateBaseBTCYAmount,
   calculateBTCYAmount,
   MIN_PURCHASE_AMOUNT_USD,
   validateOrderData,
@@ -284,7 +286,11 @@ const isCompletedStatus = (status?: string) => {
   );
 };
 
-const PAYMENT_OPTIONS = [
+// Two different kinds of thing were being flattened into one list: a
+// currency you already hold (USDT, USDC, USD -- you're paying with a
+// balance) versus a payment method/portal that moves new money in
+// (Indexx Pay, PayPal, a wire, a card processor).
+const CURRENCY_PAYMENT_OPTIONS = [
   {
     name: "USDT",
     icon: USDTIcon,
@@ -298,16 +304,29 @@ const PAYMENT_OPTIONS = [
     inputIconClassName: "w-10 h-10",
   },
   {
-    name: "PayPal",
-    icon: PaypalIcon,
-    optionIconClassName: "w-10 h-10",
-    inputIconClassName: "w-10 h-10",
-  },
-  {
     name: "USD",
     icon: USDIcon,
     optionIconClassName: "w-10 h-10",
     inputIconClassName: "w-14 h-10",
+  },
+] as const;
+
+// With INDEXX_PAY_ONLY on, indexx Pay is the one way to pay: its checkout
+// offers card, Apple Pay, Google Pay, PayPal, bank, Zelle, wire and USDT.
+// With it off, the page shows the older choices as before, without indexx Pay.
+
+const METHOD_PAYMENT_OPTIONS = [
+  {
+    name: "Indexx Pay",
+    icon: "/logos/pay.png",
+    optionIconClassName: "w-10 h-10 rounded-lg",
+    inputIconClassName: "w-10 h-10 rounded-lg",
+  },
+  {
+    name: "PayPal",
+    icon: PaypalIcon,
+    optionIconClassName: "w-10 h-10",
+    inputIconClassName: "w-10 h-10",
   },
   {
     name: "Wire Transfer",
@@ -322,6 +341,11 @@ const PAYMENT_OPTIONS = [
     inputIconClassName: "w-10 h-10",
     disabled: true,
   },
+] as const;
+
+const PAYMENT_OPTIONS = [
+  ...CURRENCY_PAYMENT_OPTIONS,
+  ...METHOD_PAYMENT_OPTIONS,
 ] as const;
 
 const AUTO_CHECK_DURATION_MS = 2 * 60 * 1000;
@@ -372,17 +396,27 @@ const isConfirmedQuantumPayment = (
 
 const QuantumMiningPage = () => {
   const { user } = useAuth();
+  const indexxPayClient = useMemo(
+    () =>
+      new IndexxPayClient({
+        baseUrl: API_BASE_URL,
+        getToken: () => user?.access_token ?? "",
+      }),
+    [user?.access_token]
+  );
 
   const [payAmount, setPayAmount] = useState("");
   const [getAmount, setGetAmount] = useState("");
-  const [selectedPaymentOption, setSelectedPaymentOption] =
-    useState<PaymentOption>("USDT");
+  const [chosenPaymentOption, setSelectedPaymentOption] =
+    useState<PaymentOption>(INDEXX_PAY_ONLY ? "Indexx Pay" : "USDT");
+  const selectedPaymentOption: PaymentOption = INDEXX_PAY_ONLY ? "Indexx Pay" : chosenPaymentOption;
   const [selectedNetwork, setSelectedNetwork] = useState<"Ethereum" | "Solana">(
     "Ethereum"
   );
   const [isNetworkDropdownOpen, setIsNetworkDropdownOpen] = useState(false);
   const [isPaymentPopupOpen, setIsPaymentPopupOpen] = useState(false);
   const [isWireTransferPopupOpen, setIsWireTransferPopupOpen] = useState(false);
+  const [isIndexxPayPopupOpen, setIsIndexxPayPopupOpen] = useState(false);
   const [errors, setErrors] = useState<Errors>({});
   const [isLoginPopupOpen, setIsLoginPopupOpen] = useState(false);
   const [btcyPrice, setBtcyPrice] = useState(0);
@@ -404,6 +438,21 @@ const QuantumMiningPage = () => {
   const [cancelError, setCancelError] = useState<string>();
   const [isCancellingOrder, setIsCancellingOrder] = useState(false);
   const [walletUrl, setWalletUrl] = useState(WALLET_OVERVIEW_BASE_URL);
+  const [usdxxBalance, setUsdxxBalance] = useState<number | null>(null);
+  const [isLoadingUsdxxBalance, setIsLoadingUsdxxBalance] = useState(false);
+  const [usdxxBalanceError, setUsdxxBalanceError] = useState<string | null>(
+    null
+  );
+  const [isIndexxPayBusy, setIsIndexxPayBusy] = useState(false);
+  // Coming back from the indexx Pay checkout with the browser's Back button
+  // can restore this page as it was left, still "Opening indexx Pay…".
+  useEffect(() => {
+    const onPageShow = (event: PageTransitionEvent) => {
+      if (event.persisted) setIsIndexxPayBusy(false);
+    };
+    window.addEventListener("pageshow", onPageShow);
+    return () => window.removeEventListener("pageshow", onPageShow);
+  }, []);
 
   // Socket
   const socketRef = useRef<unknown>(null);
@@ -412,6 +461,7 @@ const QuantumMiningPage = () => {
   const verificationRunIdRef = useRef(0);
 
   const handledReturnRef = useRef(false);
+  const handledIndexxPayReturnRef = useRef(false);
 
   // Track Page View
   useEffect(() => {
@@ -425,6 +475,45 @@ const QuantumMiningPage = () => {
   useEffect(() => {
     pendingOrderIdRef.current = pendingOrderId;
   }, [pendingOrderId]);
+
+  useEffect(() => {
+    if (selectedPaymentOption !== "Indexx Pay" || !user?.email) {
+      setUsdxxBalance(null);
+      setUsdxxBalanceError(null);
+      setIsLoadingUsdxxBalance(false);
+      return;
+    }
+
+    let active = true;
+    setIsLoadingUsdxxBalance(true);
+    setUsdxxBalanceError(null);
+    indexxPayClient
+      .getBalance(user.email)
+      .then((result) => {
+        if (!active) return;
+        setUsdxxBalance(Number(result.balance));
+        setUsdxxBalanceError(null);
+      })
+      .catch((error) => {
+        if (!active) return;
+        // Surfaced in the UI below instead of failing silently -- a bare
+        // `null` balance used to be indistinguishable from "still loading".
+        console.error("Indexx Pay getBalance failed:", error);
+        setUsdxxBalance(null);
+        setUsdxxBalanceError(
+          error instanceof Error
+            ? error.message
+            : "Couldn't load your USDXX balance."
+        );
+      })
+      .finally(() => {
+        if (active) setIsLoadingUsdxxBalance(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [indexxPayClient, selectedPaymentOption, user?.email]);
 
   useEffect(() => {
     let isActive = true;
@@ -470,6 +559,7 @@ const QuantumMiningPage = () => {
     verificationRunIdRef.current += 1;
     setIsPaymentPopupOpen(false);
     setIsWireTransferPopupOpen(false);
+    setIsIndexxPayPopupOpen(false);
     setIsVerifyingPopupOpen(false);
     setFailRequiresTxHash(false);
     setFailureMessage(message);
@@ -481,6 +571,7 @@ const QuantumMiningPage = () => {
     verificationRunIdRef.current += 1;
     setIsPaymentPopupOpen(false);
     setIsWireTransferPopupOpen(false);
+    setIsIndexxPayPopupOpen(false);
     setIsVerifyingPopupOpen(false);
     setFailRequiresTxHash(true);
     setFailureMessage(message);
@@ -496,6 +587,7 @@ const QuantumMiningPage = () => {
       verificationRunIdRef.current += 1;
       setIsPaymentPopupOpen(false);
       setIsWireTransferPopupOpen(false);
+      setIsIndexxPayPopupOpen(false);
       setIsVerifyingPopupOpen(false);
       setFailOpen(false);
       setFailRequiresTxHash(false);
@@ -591,11 +683,43 @@ const QuantumMiningPage = () => {
       setPendingOrderId(result.orderId);
 
       (async () => {
+        // indexx Pay sends the shopper back as soon as the payment goes
+        // through, and its signed "paid" message can reach our backend a few
+        // seconds later. Keep checking for up to a minute before saying no.
+        const waitUntil = Date.now() + 60_000;
+        let showedVerifying = false;
         try {
-          const res = await getUserOrder({
+          let res = await getUserOrder({
             email: result.email!,
             orderId: result.orderId!,
           });
+          // Same reading of the order's status as below (the response's own
+          // top-level "status" is the HTTP code, not the order's).
+          const statusOf = (r: typeof res) => {
+            const b =
+              typeof r.data === "object" && r.data !== null
+                ? (r.data as Record<string, unknown>)
+                : {};
+            const fromSignal = buildOrderSignal(b, result.orderId!, b).status;
+            if (fromSignal) return fromSignal;
+            const d = b.data as Record<string, unknown> | undefined;
+            const o = b.order as Record<string, unknown> | undefined;
+            const nested = d?.status ?? o?.status;
+            return typeof nested === "string" ? nested : "";
+          };
+          while (!isCompletedStatus(statusOf(res)) && Date.now() < waitUntil) {
+            if (/cancel|fail|expired|reject/i.test(statusOf(res))) break;
+            if (!showedVerifying) {
+              showedVerifying = true;
+              setIsVerifyingPopupOpen(true);
+            }
+            await new Promise((resolve) => setTimeout(resolve, 3000));
+            res = await getUserOrder({
+              email: result.email!,
+              orderId: result.orderId!,
+            });
+          }
+          if (showedVerifying) setIsVerifyingPopupOpen(false);
 
           const body = res.data as unknown;
           const bodyRecord =
@@ -654,6 +778,13 @@ const QuantumMiningPage = () => {
 
           if (isCompletedStatus(normalizedStatus)) {
             finalizeOrder(withStatus);
+          } else if (!/cancel|fail|expired|reject/i.test(normalizedStatus)) {
+            openGenericFailure(
+              "Your payment is still being confirmed. Your BTCY will be added to your balance as soon as it is; there's no need to pay again."
+            );
+            setPendingOrderId(null);
+            pendingOrderIdRef.current = null;
+            clearQuantumPaymentOrderData();
           } else {
             openGenericFailure(
               "We couldn't confirm this payment. Please try again."
@@ -664,6 +795,7 @@ const QuantumMiningPage = () => {
           }
         } catch (e) {
           console.error("getUserOrder failed:", e);
+          if (showedVerifying) setIsVerifyingPopupOpen(false);
           openGenericFailure("We couldn't fetch the latest order status.");
           setPendingOrderId(null);
           pendingOrderIdRef.current = null;
@@ -672,6 +804,42 @@ const QuantumMiningPage = () => {
       })();
     }
   }, [finalizeOrder, openGenericFailure, upsertLatestSignal, user?.email]);
+
+  // Return from indexx_pay's hosted buy-btcy page (the "Open Indexx Pay
+  // website instead" escape hatch in IndexxPayPopup). Unlike the PayPal
+  // return above, there's no order to re-check the status of -- the
+  // conversion was already confirmed there before it redirected back, so
+  // these query params are the confirmed result itself.
+  useEffect(() => {
+    if (handledIndexxPayReturnRef.current) return;
+    handledIndexxPayReturnRef.current = true;
+
+    if (typeof window === "undefined") return;
+
+    const url = new URL(window.location.href);
+    const status = url.searchParams.get("indexxPayStatus");
+    if (!status) return;
+
+    window.history.replaceState({}, "", url.origin + url.pathname);
+
+    if (status === "success") {
+      // Anyone can craft this return URL, so the amounts in it are not shown
+      // as fact -- the success screen stays generic and the user's real BTCY
+      // balance is what they check. The conversion itself happened (and was
+      // verified) server-side on indexx_pay before it redirected here.
+      finalizeOrder({
+        orderId: `indexxpay-${Date.now()}`,
+        status: "COMPLETED",
+        currency: "BTCY",
+        paymentType: "Indexx Pay",
+        orderType: "Quantum",
+      });
+      return;
+    }
+
+    // cancelled -- no order was ever created, nothing to undo.
+    setIsIndexxPayPopupOpen(false);
+  }, [finalizeOrder]);
 
   const handlePayAmountChange = (value: string) => {
     setPayAmount(value);
@@ -1065,6 +1233,87 @@ const QuantumMiningPage = () => {
     }
   }, [finalizeOrder, upsertLatestSignal]);
 
+  // Indexx Pay: spends the signed-in user's USDXX balance and credits BTCY
+  // directly via the backend's atomic convert endpoint. This never marks
+  // BTCY as purchased client-side -- finalizeOrder only fires once the
+  // conversion call has actually resolved.
+  const handleIndexxPayBuy = useCallback(async () => {
+    if (isIndexxPayBusy) return;
+
+    const amount = Number(payAmount);
+
+    if (usdxxBalance === null) {
+      openGenericFailure(
+        "We couldn't load your USDXX balance. Please try again."
+      );
+      return;
+    }
+
+    if (amount > usdxxBalance) {
+      setErrors((prev) => ({
+        ...prev,
+        payAmount: `Insufficient USDXX balance (available: ${usdxxBalance.toFixed(2)})`,
+      }));
+      return;
+    }
+
+    setIsIndexxPayBusy(true);
+    try {
+      const result = await indexxPayClient.convertUsdxxToBtcy(amount);
+      setUsdxxBalance(result.usdxxBalance);
+
+      const orderId = `indexxpay-${Date.now()}`;
+      analytics.trackOrderCreated({
+        order_id: orderId,
+        amount: result.usdxxDebited,
+        currency: "USDXX",
+      });
+
+      setErrors({});
+      finalizeOrder({
+        orderId,
+        status: "COMPLETED",
+        amount: result.btcyCredited,
+        currency: "BTCY",
+        paymentType: "Indexx Pay",
+        orderType: "Quantum",
+        raw: result,
+      });
+    } catch (error) {
+      console.error("convertUsdxxToBtcy failed", error);
+      openGenericFailure(
+        error instanceof Error
+          ? error.message
+          : "Failed to convert USDXX to BTCY. Please try again."
+      );
+    } finally {
+      setIsIndexxPayBusy(false);
+    }
+  }, [
+    finalizeOrder,
+    indexxPayClient,
+    isIndexxPayBusy,
+    openGenericFailure,
+    payAmount,
+    usdxxBalance,
+  ]);
+
+  // Escape hatch out of the popup above: if the inline balance/convert calls
+  // ever don't work for this site's session (see zodiacAuth.js's estate-token
+  // bridge), the user can still finish on indexx_pay's own hosted page, the
+  // same page bitcoin-yay-mobile now always uses for this exact reason.
+  const handleOpenIndexxPayWebsite = useCallback(() => {
+    const returnBase = `${window.location.origin}${window.location.pathname}`;
+    const successUrl = `${returnBase}?indexxPayStatus=success`;
+    const cancelUrl = `${returnBase}?indexxPayStatus=cancelled`;
+    const target =
+      `${EXTERNAL_URLS.indexx.pay}/dashboard/buy-btcy` +
+      `?amount=${encodeURIComponent(payAmount)}` +
+      `&successUrl=${encodeURIComponent(successUrl)}` +
+      `&cancelUrl=${encodeURIComponent(cancelUrl)}`;
+    window.location.href = target;
+  }, [payAmount]);
+
   // MAIN BUY HANDLER: calls API first, then either redirect (paypal/usd) or open popup (crypto)
   const handleBuyNow = async () => {
     const validation = validateOrderData(
@@ -1101,6 +1350,52 @@ const QuantumMiningPage = () => {
       currency: selectedPaymentOption,
       network: isCryptoPayment(selectedPaymentOption) ? selectedNetwork : undefined,
     });
+
+    // Indexx Pay: the backend creates the Quantum order and its indexx Pay
+    // checkout; the shopper pays there (card, PayPal, bank, Zelle, USDT...)
+    // and comes back to ?status=success&orderId=…. BTCY is credited when
+    // indexx Pay's signed "paid" message reaches the backend.
+    if (selectedPaymentOption === "Indexx Pay") {
+      if (isIndexxPayBusy) return;
+      setIsIndexxPayBusy(true);
+      try {
+        const res = await createQuantumOrder({
+          email: user.email,
+          currencyIn: "IndexxPay",
+          currencyOut: "BTCY",
+          amount: Number(payAmount),
+          outAmount: calculateBTCYAmount(Number(payAmount), btcyPrice),
+        });
+        const data = res.data as Record<string, unknown>;
+        const checkoutUrl = typeof data?.url === "string" ? data.url : "";
+        const orderId =
+          typeof data?.orderId === "string" || typeof data?.orderId === "number"
+            ? String(data.orderId)
+            : "";
+        if (!checkoutUrl) throw new Error("Missing indexx Pay checkout link.");
+        if (orderId) {
+          storeQuantumPaymentOrderData({ email: user.email, orderId });
+          setPendingOrderId(orderId);
+          pendingOrderIdRef.current = orderId;
+        }
+        analytics.trackOrderCreated({
+          order_id: orderId,
+          amount: Number(payAmount),
+          currency: selectedPaymentOption,
+        });
+        window.location.href = checkoutUrl;
+      } catch (error) {
+        console.error("indexx Pay checkout failed:", error);
+        const message = axios.isAxiosError(error)
+          ? (error.response?.data as { data?: { message?: string } })?.data?.message
+          : undefined;
+        openGenericFailure(
+          message || "We couldn't open the indexx Pay checkout. Please try again."
+        );
+        setIsIndexxPayBusy(false);
+      }
+      return;
+    }
 
     try {
       const outAmount = calculateBTCYAmount(Number(payAmount), btcyPrice);
@@ -1314,6 +1609,53 @@ const QuantumMiningPage = () => {
     setLatestOrderSignal(null);
   };
 
+  const renderPaymentOptionTile = (option: (typeof PAYMENT_OPTIONS)[number]) => {
+    const name = option.name as PaymentOption;
+    const isSelected = name === selectedPaymentOption;
+    const isDisabled = "disabled" in option && option.disabled;
+    return (
+      <button
+        type="button"
+        key={name}
+        disabled={isDisabled}
+        aria-label={isDisabled ? `${name} - Coming Soon` : name}
+        className={`relative transition-all duration-200 ${
+          isDisabled ? "cursor-not-allowed opacity-50" : "cursor-pointer"
+        }`}
+        onClick={() => !isDisabled && setSelectedPaymentOption(name)}
+      >
+        <div className="group flex flex-col items-center">
+          <span className="mb-2">
+            <Image
+              src={option.icon}
+              alt={name}
+              className={option.optionIconClassName}
+              {...(typeof option.icon === "string"
+                ? { width: 40, height: 40 }
+                : {})}
+            />
+          </span>
+          <span
+            className={`text-lg ${
+              name === "Indexx Pay"
+                ? "text-white"
+                : `${!isDisabled ? "group-hover:text-primary" : ""} ${
+                    isSelected ? "text-primary" : ""
+                  }`
+            }`}
+          >
+            {name}
+          </span>
+          {isDisabled && (
+            <span className="mt-1 text-xs font-semibold uppercase tracking-wide text-primary">
+              Coming Soon
+            </span>
+          )}
+        </div>
+      </button>
+    );
+  };
+
   return (
     <div className="mx-auto mt-40 max-w-[1800px] px-4 md:px-10 xl:px-20">
       <div className="flex flex-col-reverse lg:flex-row">
@@ -1385,50 +1727,35 @@ const QuantumMiningPage = () => {
           </p>
         </div>
 
-        {/* Payment Options */}
-        <div className="grid grid-cols-2 md:grid-cols-6 gap-2 md:gap-2 mb-8 justify-items-center">
-          {PAYMENT_OPTIONS.map((option) => {
-            const name = option.name as PaymentOption;
-            const isSelected = name === selectedPaymentOption;
-            const isDisabled = "disabled" in option && option.disabled;
-            return (
-              <button
-                type="button"
-                key={name}
-                disabled={isDisabled}
-                aria-label={isDisabled ? `${name} - Coming Soon` : name}
-                className={`relative transition-all duration-200 ${
-                  isDisabled
-                    ? "cursor-not-allowed opacity-50"
-                    : "cursor-pointer"
-                }`}
-                onClick={() => !isDisabled && setSelectedPaymentOption(name)}
-              >
-                <div className="group flex flex-col items-center">
-                  <span className="mb-2">
-                    <Image
-                      src={option.icon}
-                      alt={name}
-                      className={option.optionIconClassName}
-                    />
-                  </span>
-                  <span
-                    className={`text-lg ${
-                      !isDisabled ? "group-hover:text-primary" : ""
-                    } ${isSelected ? "text-primary" : ""}`}
-                  >
-                    {name}
-                  </span>
-                  {isDisabled && (
-                    <span className="mt-1 text-xs font-semibold uppercase tracking-wide text-primary">
-                      Coming Soon
-                    </span>
-                  )}
-                </div>
-              </button>
-            );
-          })}
+        {/* Payment Options -- split into what you already hold (a currency
+            balance) vs. what brings new money in (a payment method), instead
+            of flattening both into one undifferentiated row. */}
+        {INDEXX_PAY_ONLY ? null : (
+        <div className="mb-8 space-y-6">
+          <div>
+            <p className="text-sm uppercase tracking-wide text-tertiary mb-3">
+              Pay with a currency
+            </p>
+            <div className="grid grid-cols-3 gap-2 md:gap-2 justify-items-center">
+              {CURRENCY_PAYMENT_OPTIONS.map((option) =>
+                renderPaymentOptionTile(option)
+              )}
+            </div>
+          </div>
+          <div>
+            <p className="text-sm uppercase tracking-wide text-tertiary mb-3">
+              Pay with a payment method
+            </p>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-2 md:gap-2 justify-items-center">
+              {METHOD_PAYMENT_OPTIONS.filter(
+                (option) => INDEXX_PAY_ONLY || option.name !== "Indexx Pay"
+              ).map((option) =>
+                renderPaymentOptionTile(option)
+              )}
+            </div>
+          </div>
         </div>
+        )}
 
         {/* Network for crypto */}
         {isCryptoPayment(selectedPaymentOption) && (
@@ -1477,13 +1804,14 @@ const QuantumMiningPage = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
           <div>
             <label className="block text-xl mb-2">
-              Pay with {selectedPaymentOption}
+              {INDEXX_PAY_ONLY ? "You pay (USD)" : `Pay with ${selectedPaymentOption}`}
             </label>
             <div className="relative">
               <input
                 type="number"
                 className="w-full px-4 py-3 border border-bg3 rounded-lg text-lg focus:outline-none focus:border-primary hover:border-primary [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                 placeholder="0"
+                id="quantum-pay-amount"
                 value={payAmount}
                 onChange={(e) => handlePayAmountChange(e.target.value)}
               />
@@ -1493,6 +1821,9 @@ const QuantumMiningPage = () => {
                     src={selectedPaymentVisual.icon}
                     alt={selectedPaymentVisual.name}
                     className={selectedPaymentVisual.inputIconClassName}
+                    {...(typeof selectedPaymentVisual.icon === "string"
+                      ? { width: 40, height: 40 }
+                      : {})}
                   />
                 </span>
               </div>
@@ -1527,7 +1858,54 @@ const QuantumMiningPage = () => {
           </div>
         </div>
 
-        {/* Buy Now Button */}
+        {/* Buy Now Button: with indexx Pay only, its button is the one action */}
+        {INDEXX_PAY_ONLY ? (
+          <div className="mt-14 mx-auto w-full max-w-[460px] flex flex-col gap-3">
+            <button
+              type="button"
+              disabled={isIndexxPayBusy}
+              aria-busy={isIndexxPayBusy}
+              onClick={() => {
+                if (isIndexxPayBusy) return;
+                // No amount yet: send the shopper to the amount box instead
+                // of showing a dimmed button that does nothing.
+                if (isBuyDisabled) {
+                  document.getElementById("quantum-pay-amount")?.focus();
+                  if (!hasNumericPayAmount) return;
+                }
+                handleBuyNow();
+              }}
+              className="flex w-full min-h-[64px] items-center justify-center gap-3 rounded-[14px] px-6 text-white text-lg md:text-xl font-semibold tracking-[0.01em] bg-[linear-gradient(180deg,#3460c9_0%,#2c51b1_100%)] shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_8px_20px_-8px_rgba(44,81,177,0.75)] transition hover:brightness-110 active:translate-y-px focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#8db6ff] disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              {isIndexxPayBusy ? (
+                <span
+                  aria-hidden="true"
+                  className="h-5 w-5 rounded-full border-[2.5px] border-white/35 border-t-white animate-spin"
+                />
+              ) : (
+                <Image
+                  src="/logos/pay.png"
+                  alt=""
+                  width={34}
+                  height={30}
+                  className="rounded-md bg-white p-[2px]"
+                />
+              )}
+              <span>
+                {isIndexxPayBusy ? (
+                  "Opening indexx Pay…"
+                ) : (
+                  <>
+                    Pay with <b className="font-extrabold">indexx Pay</b>
+                  </>
+                )}
+              </span>
+            </button>
+            <p className="text-center text-sm text-tertiary">
+              indexx Pay supports Card, Apple Pay, Google Pay, PayPal, bank (ACH), Zelle, wire or USDT
+            </p>
+          </div>
+        ) : (
         <div
           className={`flex justify-center mt-20 ${isBuyDisabled ? "pointer-events-none opacity-60" : ""
             }`}
@@ -1535,7 +1913,11 @@ const QuantumMiningPage = () => {
         >
           <CustomButton2
             image={CartButtonImage}
-            text="With Quantum Power"
+            text={
+              selectedPaymentOption === "Indexx Pay" && isIndexxPayBusy
+                ? "Opening indexx Pay…"
+                : "With Quantum Power"
+            }
             onClick={() => {
               if (isBuyDisabled) return;
               handleBuyNow();
@@ -1543,6 +1925,7 @@ const QuantumMiningPage = () => {
             imageStyling="w-40"
           />
         </div>
+        )}
       </div>
 
       {/* Benefits Section - Three Cards */}
@@ -1972,6 +2355,19 @@ const QuantumMiningPage = () => {
         onClose={() => setIsWireTransferPopupOpen(false)}
         payAmount={payAmount}
         wireOrderId={pendingOrderId}
+      />
+
+      <IndexxPayPopup
+        isOpen={isIndexxPayPopupOpen}
+        onClose={() => setIsIndexxPayPopupOpen(false)}
+        payAmount={payAmount}
+        btcyAmount={getAmount}
+        usdxxBalance={usdxxBalance}
+        isLoadingBalance={isLoadingUsdxxBalance}
+        balanceError={usdxxBalanceError}
+        isConfirming={isIndexxPayBusy}
+        onConfirm={handleIndexxPayBuy}
+        onOpenIndexxPayWebsite={handleOpenIndexxPayWebsite}
       />
 
       <CancelConfirmationPopup

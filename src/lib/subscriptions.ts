@@ -1,6 +1,6 @@
 import { API_BASE_URL } from "@/lib/api-config";
 
-export type PaymentProvider = "stripe" | "paypal";
+export type PaymentProvider = "stripe" | "paypal" | "indexxpay";
 
 export interface SubscriptionPurchasePayload {
   email: string;
@@ -174,6 +174,7 @@ export interface CouponValidationResponse {
 export async function purchaseSubscription(
   payload: SubscriptionPurchasePayload
 ): Promise<SubscriptionPurchaseResponse> {
+  if (payload.provider === "indexxpay") return startIndexxPaySubscription(payload);
   const response = await fetch(SUBSCRIPTIONS_PURCHASE_URL, {
     method: "POST",
     headers: {
@@ -315,4 +316,29 @@ export async function fetchUserSubscriptionPlan(
   }
 
   return result.data ?? null;
+}
+
+/**
+ * Power Mining as an indexx Pay subscription: returns { checkoutUrl } for the
+ * indexx Pay sign-up page. The shopper comes back to this page afterwards.
+ */
+async function startIndexxPaySubscription(
+  payload: SubscriptionPurchasePayload
+): Promise<SubscriptionPurchaseResponse> {
+  const here = typeof window !== "undefined" ? window.location.href.split("#")[0].split("?")[0] : "";
+  const response = await fetch(`${LOCAL_SUBSCRIPTIONS_BASE_URL}/indexx-pay`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      email: payload.email,
+      planKey: payload.planKey,
+      successUrl: `${here}?indexxpay=success`,
+      cancelUrl: `${here}?indexxpay=cancelled`,
+    }),
+  });
+  const result = await response.json().catch(() => null);
+  if (!response.ok || !result?.success) {
+    throw new Error(result?.error || "Unable to start the indexx Pay checkout.");
+  }
+  return result.data;
 }
