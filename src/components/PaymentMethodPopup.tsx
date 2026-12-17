@@ -62,23 +62,6 @@ const PaymentMethodPopup: React.FC<PaymentMethodPopupProps> = ({
         // Don't close - the parent will handle showing the confirmation popup
     };
 
-    const indexxPayMethods = [
-        {
-            id: "indexxpay" as PaymentMethod,
-            name: "indexx Pay",
-            description:
-                "indexx Pay supports Card, Apple Pay, Google Pay, PayPal, bank (ACH), Zelle, wire or USDT. Card and PayPal renew each month.",
-            disabled: false,
-            icon: (
-                <Image
-                    src={CreditCardIcon}
-                    alt=""
-                    className="w-10 h-10 md:w-12 md:h-12 object-contain"
-                />
-            ),
-        },
-    ];
-
     const allMethods = [
         {
             id: "creditcard" as PaymentMethod,
@@ -190,7 +173,7 @@ const PaymentMethodPopup: React.FC<PaymentMethodPopupProps> = ({
         },
     ];
 
-    const paymentMethods = INDEXX_PAY_ONLY ? indexxPayMethods : allMethods;
+    const paymentMethods = allMethods;
 
     return (
         <PopupComponent isOpen={isOpen} onClose={onClose}>
@@ -219,6 +202,23 @@ const PaymentMethodPopup: React.FC<PaymentMethodPopupProps> = ({
                     </p>
                 )}
 
+                {INDEXX_PAY_ONLY ? (
+                    <div className="mx-auto w-full max-w-[460px] flex flex-col gap-3">
+                        <button
+                            type="button"
+                            onClick={() => handlePaymentMethodClick("indexxpay", false)}
+                            className="flex w-full min-h-[64px] items-center justify-center gap-3 rounded-[14px] px-6 text-white text-lg md:text-xl font-semibold tracking-[0.01em] bg-[linear-gradient(180deg,#3460c9_0%,#2c51b1_100%)] shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_8px_20px_-8px_rgba(44,81,177,0.75)] transition hover:brightness-110 active:translate-y-px focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#8db6ff]"
+                        >
+                            <Image src="/logos/pay.png" alt="" width={34} height={30} className="rounded-md bg-white p-[2px]" />
+                            <span>
+                                Pay with <b className="font-extrabold">indexx Pay</b>
+                            </span>
+                        </button>
+                        <p className="text-center text-sm text-tertiary">
+                            indexx Pay supports Card, Apple Pay, Google Pay, PayPal, bank (ACH), Zelle, wire or USDT. Card and PayPal renew each month.
+                        </p>
+                    </div>
+                ) : (
                 <div className="flex flex-col gap-4">
                     {paymentMethods.map((method) => (
                         <button
@@ -249,6 +249,7 @@ const PaymentMethodPopup: React.FC<PaymentMethodPopupProps> = ({
                         </button>
                     ))}
                 </div>
+                )}
             </div>
         </PopupComponent>
     );
