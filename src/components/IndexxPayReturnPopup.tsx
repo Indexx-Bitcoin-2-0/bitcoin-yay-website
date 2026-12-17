@@ -1,13 +1,14 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import Image, { StaticImageData } from "next/image";
 import PopupComponent from "@/components/PopupComponent";
 
 /**
  * After the indexx Pay sign-up page sends the shopper back (?indexxpay=success
  * or ?indexxpay=cancelled), say what happened, then clean the address bar.
  */
-const IndexxPayReturnPopup: React.FC<{ planName?: string }> = ({ planName }) => {
+const IndexxPayReturnPopup: React.FC<{ planName?: string; icon?: StaticImageData }> = ({ planName, icon }) => {
   const [result, setResult] = useState<"success" | "cancelled" | null>(null);
 
   useEffect(() => {
@@ -25,6 +26,13 @@ const IndexxPayReturnPopup: React.FC<{ planName?: string }> = ({ planName }) => 
   return (
     <PopupComponent isOpen={result !== null} onClose={close}>
       <div className="w-90 md:w-120 lg:w-140 p-6 md:p-8 xl:p-10 text-center">
+        {icon && (
+          <Image
+            src={icon}
+            alt=""
+            className={`mx-auto mb-5 w-20 h-20 md:w-24 md:h-24 object-contain ${result === "success" ? "" : "opacity-60 grayscale"}`}
+          />
+        )}
         {result === "success" ? (
           <>
             <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">Payment received</h2>
@@ -47,7 +55,7 @@ const IndexxPayReturnPopup: React.FC<{ planName?: string }> = ({ planName }) => 
         <button
           type="button"
           onClick={close}
-          className="w-full min-h-[52px] rounded-[14px] px-6 text-white text-lg font-semibold bg-[linear-gradient(180deg,#3460c9_0%,#2c51b1_100%)] transition hover:brightness-110 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#8db6ff]"
+          className="mx-auto w-full max-w-[320px] min-h-[52px] rounded-full px-8 bg-primary text-black text-lg font-semibold transition hover:opacity-90 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-white"
         >
           {result === "success" ? "Start mining" : "Close"}
         </button>

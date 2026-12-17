@@ -445,7 +445,7 @@ const NuclearMiningPage = () => {
         onLoginSuccess={handleLoginSuccess}
         onRegisterClick={handleRegisterClick}
       />
-      <IndexxPayReturnPopup planName={PLAN_NAME} />
+      <IndexxPayReturnPopup planName={PLAN_NAME} icon={NuclearMiningButtonImage} />
       <PaymentMethodPopup
         isOpen={isPaymentPopupOpen}
         onClose={() => setIsPaymentPopupOpen(false)}

@@ -445,7 +445,7 @@ const TurboMiningPage = () => {
         onLoginSuccess={handleLoginSuccess}
         onRegisterClick={handleRegisterClick}
       />
-      <IndexxPayReturnPopup planName={PLAN_NAME} />
+      <IndexxPayReturnPopup planName={PLAN_NAME} icon={TurboMiningButtonImage} />
       <PaymentMethodPopup
         isOpen={isPaymentPopupOpen}
         onClose={() => setIsPaymentPopupOpen(false)}

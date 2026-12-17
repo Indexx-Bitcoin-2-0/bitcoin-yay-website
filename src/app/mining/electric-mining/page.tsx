@@ -445,7 +445,7 @@ const ElectricMiningPage = () => {
         onLoginSuccess={handleLoginSuccess}
         onRegisterClick={handleRegisterClick}
       />
-      <IndexxPayReturnPopup planName={PLAN_NAME} />
+      <IndexxPayReturnPopup planName={PLAN_NAME} icon={ElectricMiningButtonImage} />
       <PaymentMethodPopup
         isOpen={isPaymentPopupOpen}
         onClose={() => setIsPaymentPopupOpen(false)}
