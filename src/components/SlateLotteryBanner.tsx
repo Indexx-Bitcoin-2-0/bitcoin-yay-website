@@ -17,7 +17,7 @@ import { getAuthenticatedWalletUrl } from "@/lib/authenticated-wallet";
 const VISIT_URL: string = EXTERNAL_URLS.promotion.emmm;
 
 // Slate Lottery promo banner. Rendered inside the home page banner slider
-// (src/components/HomeBannerSlider.tsx) alongside NewYearPromotionalBanner.
+// (src/components/HomeBannerSlider.tsx) alongside the other home slides.
 const SlateLotteryBanner = () => {
   const { user } = useAuth();
   const [visitUrl, setVisitUrl] = useState(VISIT_URL);
