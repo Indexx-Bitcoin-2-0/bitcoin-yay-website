@@ -2,6 +2,8 @@
 
 import { Suspense, useEffect, useMemo } from "react";
 import { useSearchParams } from "next/navigation";
+import CustomButton2 from "@/components/CustomButton2";
+import CheckMarkButtonImage from "@/assets/images/buttons/check-mark-button.webp";
 
 /**
  * indexx Pay sends a shopper who paid in the Bitcoin Yay app here (it only
@@ -36,12 +38,16 @@ function AppReturn() {
             : "You weren't charged. You can try again in the Bitcoin Yay app."}
         </p>
         {orderId && <p className="text-sm text-gray-400 mb-8">Order {orderId}</p>}
-        <a
-          href={appLink}
-          className="inline-flex items-center justify-center w-full max-w-[320px] min-h-[52px] rounded-full px-8 bg-primary text-black text-lg font-semibold transition hover:opacity-90 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-white"
-        >
-          Open the app
-        </a>
+        <div className="flex justify-center">
+          <CustomButton2
+            image={CheckMarkButtonImage}
+            text="Open the app"
+            onClick={() => {
+              window.location.href = appLink;
+            }}
+            imageStyling="w-24"
+          />
+        </div>
       </div>
     </main>
   );
