@@ -39,6 +39,9 @@ const IndexxPayReturnPopup: React.FC<{ planName?: string; icon?: StaticImageData
             <p className="text-base md:text-lg text-gray-300 mb-2">
               Thank you. {plan} is now active on your account.
             </p>
+            <p className="text-base md:text-lg text-white font-semibold mb-3">
+              Open the Bitcoin Yay app on your phone and tap Start Mining to mine at the faster speed.
+            </p>
             <p className="text-sm md:text-base text-gray-400 mb-8">
               Card and PayPal renew each month. indexx Pay emails you a receipt and a link to manage or cancel your plan.
               A bank, Zelle, wire or USDT payment switches it on once the money arrives.
@@ -57,7 +60,7 @@ const IndexxPayReturnPopup: React.FC<{ planName?: string; icon?: StaticImageData
           onClick={close}
           className="mx-auto w-full max-w-[320px] min-h-[52px] rounded-full px-8 bg-primary text-black text-lg font-semibold transition hover:opacity-90 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-white"
         >
-          {result === "success" ? "Start mining" : "Close"}
+          {result === "success" ? "Start mining in the mobile app" : "Close"}
         </button>
       </div>
     </PopupComponent>
