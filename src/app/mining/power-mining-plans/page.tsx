@@ -321,7 +321,7 @@ const PowerMiningPlansPage = () => {
 
   const handlePaymentMethodSelect = (method: PaymentMethod) => {
     const supportedProvider: PaymentProvider =
-      method === "stripe" ? "stripe" : "paypal";
+      method === "indexxpay" ? "indexxpay" : method === "stripe" ? "stripe" : "paypal";
     void startSubscription(supportedProvider);
   };
 

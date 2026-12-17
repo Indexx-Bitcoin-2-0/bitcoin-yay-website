@@ -1,0 +1,27 @@
+import { NextResponse } from "next/server";
+import axios, { AxiosError } from "axios";
+import { buildApiUrl } from "@/lib/api-config";
+
+// Power Mining through indexx Pay: the backend starts the subscription and returns its checkout.
+const START_URL = buildApiUrl("/api/v1/bitcoinyay/subscriptions/indexx-pay");
+
+export async function POST(request: Request) {
+  if (!START_URL) {
+    return NextResponse.json({ success: false, error: "Missing NEXT_PUBLIC_API_URL configuration" }, { status: 500 });
+  }
+  try {
+    const body = await request.json();
+    const response = await axios.post(
+      START_URL,
+      { email: body?.email, planKey: body?.planKey, successUrl: body?.successUrl, cancelUrl: body?.cancelUrl },
+      { timeout: 60000 }
+    );
+    return NextResponse.json(response.data, { status: response.status });
+  } catch (err) {
+    const error = err as AxiosError;
+    if (error.response?.data) {
+      return NextResponse.json(error.response.data, { status: error.response.status || 500 });
+    }
+    return NextResponse.json({ success: false, error: "Unable to start the indexx Pay checkout" }, { status: 500 });
+  }
+}

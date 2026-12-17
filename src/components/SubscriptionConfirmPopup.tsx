@@ -40,6 +40,7 @@ const SubscriptionConfirmPopup: React.FC<SubscriptionConfirmPopupProps> = ({
         const names: Record<PaymentProvider, string> = {
             paypal: "PayPal",
             stripe: "Stripe",
+            indexxpay: "indexx Pay",
         };
         return names[paymentMethod] || paymentMethod;
     };

@@ -13,7 +13,10 @@ import AchIcon from "@/assets/images/popup/ach.svg";
 import CreditCardIcon from "@/assets/images/popup/creditCard.svg";
 import { POWER_MINING_STRIPE_ENABLED } from "@/lib/api-config";
 
-export type PaymentMethod = "paypal" | "stripe" | "creditcard" | "ach" | "wire" | "zelle" | "tygapay" | "venmo";
+export type PaymentMethod = "paypal" | "stripe" | "creditcard" | "ach" | "wire" | "zelle" | "tygapay" | "venmo" | "indexxpay";
+
+// Test site: Power Mining is paid through indexx Pay only (set NEXT_PUBLIC_INDEXX_PAY_ONLY=off for the old list).
+const INDEXX_PAY_ONLY = process.env.NEXT_PUBLIC_INDEXX_PAY_ONLY !== "off";
 
 interface PaymentMethodPopupProps {
     isOpen: boolean;
@@ -59,7 +62,24 @@ const PaymentMethodPopup: React.FC<PaymentMethodPopupProps> = ({
         // Don't close - the parent will handle showing the confirmation popup
     };
 
-    const paymentMethods = [
+    const indexxPayMethods = [
+        {
+            id: "indexxpay" as PaymentMethod,
+            name: "indexx Pay",
+            description:
+                "indexx Pay supports Card, Apple Pay, Google Pay, PayPal, bank (ACH), Zelle, wire or USDT. Card and PayPal renew each month.",
+            disabled: false,
+            icon: (
+                <Image
+                    src={CreditCardIcon}
+                    alt=""
+                    className="w-10 h-10 md:w-12 md:h-12 object-contain"
+                />
+            ),
+        },
+    ];
+
+    const allMethods = [
         {
             id: "creditcard" as PaymentMethod,
             name: "Credit Card (via PayPal)",
@@ -169,6 +189,8 @@ const PaymentMethodPopup: React.FC<PaymentMethodPopupProps> = ({
             ),
         },
     ];
+
+    const paymentMethods = INDEXX_PAY_ONLY ? indexxPayMethods : allMethods;
 
     return (
         <PopupComponent isOpen={isOpen} onClose={onClose}>
