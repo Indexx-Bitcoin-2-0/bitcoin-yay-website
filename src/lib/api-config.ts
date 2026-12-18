@@ -114,10 +114,10 @@ export const EXTERNAL_URLS = {
     contact: `${WIBS_URL}/contact-us`,
   },
   social: {
-    facebook: `${FACEBOOK_URL}/profile.php?id=61574910722200`,
-    instagram: "https://www.instagram.com/bitcoin.yay/",
+    facebook: `${FACEBOOK_URL}/share/1FUvDC7f4F/`,
+    instagram: "https://www.instagram.com/bitcoin_yay",
     telegram: `${TELEGRAM_URL}/+Cmz7QGEuxP5jY2U1`,
-    x: "https://x.com/bitcoin_YAY",
+    x: "https://x.com/bitcoinyay",
     youtube: `${YOUTUBE_URL}/@BitcoinYay`,
   },
   share: {
