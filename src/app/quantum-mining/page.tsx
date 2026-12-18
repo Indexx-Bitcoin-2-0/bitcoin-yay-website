@@ -312,7 +312,7 @@ const CURRENCY_PAYMENT_OPTIONS = [
 ] as const;
 
 // With INDEXX_PAY_ONLY on, indexx Pay is the one way to pay: its checkout
-// offers card, Apple Pay, Google Pay, PayPal and bank at launch.
+// offers card, Apple Pay, Google Pay, PayPal, Venmo, bank, Zelle and wire at launch.
 // With it off, the page shows the older choices as before, without indexx Pay.
 
 const METHOD_PAYMENT_OPTIONS = [
@@ -1884,7 +1884,7 @@ const QuantumMiningPage = () => {
               </span>
             </button>
             <p className="text-center text-sm text-tertiary">
-              indexx Pay supports Card, Apple Pay, Google Pay, PayPal or bank (ACH)
+              indexx Pay supports Card, Apple Pay, Google Pay, PayPal, Venmo, bank (ACH), Zelle or wire
             </p>
           </div>
         ) : (

@@ -214,7 +214,7 @@ const PaymentMethodPopup: React.FC<PaymentMethodPopupProps> = ({
                             </span>
                         </button>
                         <p className="text-center text-sm text-tertiary">
-                            indexx Pay supports Card, Apple Pay, Google Pay, PayPal or bank (ACH). Card and PayPal renew each month.
+                            indexx Pay supports Card, Apple Pay, Google Pay, PayPal, Venmo, bank (ACH), Zelle or wire. Card and PayPal renew each month.
                         </p>
                     </div>
                 ) : (
