@@ -9,7 +9,7 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel";
-import NewYearPromotionalBanner from "./NewYearPromotionalBanner";
+import EmmmChristmasBanner, { isEmmmChristmasOn } from "./EmmmChristmasBanner";
 import SlateLotteryBanner from "./SlateLotteryBanner";
 import LeaderboardBanner from "./LeaderboardBanner";
 import ChristmasSaleBanner from "./ChristmasSaleBanner";
@@ -57,9 +57,12 @@ const HomeBannerSlider = () => {
         <CarouselItem>
           <CurrentAirdropBanner />
         </CarouselItem>
-        <CarouselItem>
-          <NewYearPromotionalBanner />
-        </CarouselItem>
+        {/* EMMM "12 Days of EMMM" Christmas offer, until 26 Dec. */}
+        {isEmmmChristmasOn() && (
+          <CarouselItem>
+            <EmmmChristmasBanner />
+          </CarouselItem>
+        )}
         <CarouselItem>
           <SlateLotteryBanner />
         </CarouselItem>

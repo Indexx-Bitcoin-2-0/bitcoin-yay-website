@@ -4,7 +4,6 @@ import { usePathname } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import IconicHeader from "@/components/IconicHeader";
-import EmmmCyberWeekBanner from "@/components/EmmmCyberWeekBanner";
 
 export default function ConditionalLayout({
   children,
@@ -16,7 +15,6 @@ export default function ConditionalLayout({
 
   return (
     <>
-      {!hideHeaderFooter && pathname === "/" && <EmmmCyberWeekBanner />}
       {!hideHeaderFooter && <Navbar />}
       {!hideHeaderFooter && <IconicHeader />}
       {/* pt matches the IconicHeader height (responsive) so content clears it. */}
