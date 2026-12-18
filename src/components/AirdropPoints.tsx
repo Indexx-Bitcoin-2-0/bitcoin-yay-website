@@ -5,6 +5,7 @@
 // the BTCY reward pool, tiers with the live estimate, and the leaderboard
 // (Top 10 win prizes). BTCY amounts only, never a dollar value.
 import { useEffect, useState } from "react";
+import SocialBoostUpload from "@/components/SocialBoostUpload";
 import { Campaign, PointsLeaderboard, Progress, RewardEstimate, getPointsLeaderboard, getRewardEstimate } from "@/lib/black-friday";
 
 const CHECKLIST: Array<{ key: string; label: string; how: string }> = [
@@ -58,10 +59,13 @@ export function PointsDashboard({ campaign, progress }: { campaign: Campaign; pr
       <h3 className="mt-10 text-3xl font-semibold">Today&apos;s checklist</h3>
       <ul className="mt-4 divide-y divide-white/10">
         {CHECKLIST.map(item => (
-          <li key={item.key} className="flex items-center gap-4 py-4">
-            <span className={`w-8 text-3xl font-bold ${done.has(item.key) ? "text-primary" : "text-white/30"}`}>{done.has(item.key) ? "✓" : "○"}</span>
-            <span className="flex-1"><span className="block text-xl font-semibold">{item.label}</span><span className="text-lg text-tertiary">{item.how}</span></span>
-            {rules ? <span className="text-xl font-semibold text-primary">+{(rules.daily as Record<string, number>)[item.key] || 0}</span> : null}
+          <li key={item.key} className="py-4">
+            <div className="flex items-center gap-4">
+              <span className={`w-8 text-3xl font-bold ${done.has(item.key) ? "text-primary" : "text-white/30"}`}>{done.has(item.key) ? "✓" : "○"}</span>
+              <span className="flex-1"><span className="block text-xl font-semibold">{item.label}</span><span className="text-lg text-tertiary">{item.how}</span></span>
+              {rules ? <span className="text-xl font-semibold text-primary">+{(rules.daily as Record<string, number>)[item.key] || 0}</span> : null}
+            </div>
+            {item.key === "social_boost" && progress?.joined && campaign.status === "live" && !done.has(item.key) ? <SocialBoostUpload /> : null}
           </li>
         ))}
       </ul>
