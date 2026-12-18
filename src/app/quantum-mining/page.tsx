@@ -312,7 +312,7 @@ const CURRENCY_PAYMENT_OPTIONS = [
 ] as const;
 
 // With INDEXX_PAY_ONLY on, indexx Pay is the one way to pay: its checkout
-// offers card, Apple Pay, Google Pay, PayPal, bank, Zelle, wire and USDT.
+// offers card, Apple Pay, Google Pay, PayPal and bank at launch.
 // With it off, the page shows the older choices as before, without indexx Pay.
 
 const METHOD_PAYMENT_OPTIONS = [
@@ -342,6 +342,11 @@ const METHOD_PAYMENT_OPTIONS = [
     disabled: true,
   },
 ] as const;
+
+/** The choices shown while indexx Pay is off, in the order the live page has them. */
+const OLDER_PAYMENT_OPTIONS = ["USDT", "USDC", "PayPal", "USD", "Wire Transfer", "Stripe"].map(
+  (name) => [...CURRENCY_PAYMENT_OPTIONS, ...METHOD_PAYMENT_OPTIONS].find((o) => o.name === name)!
+);
 
 const PAYMENT_OPTIONS = [
   ...CURRENCY_PAYMENT_OPTIONS,
@@ -1727,33 +1732,10 @@ const QuantumMiningPage = () => {
           </p>
         </div>
 
-        {/* Payment Options -- split into what you already hold (a currency
-            balance) vs. what brings new money in (a payment method), instead
-            of flattening both into one undifferentiated row. */}
+        {/* Payment Options: the older choices, only while indexx Pay is off */}
         {INDEXX_PAY_ONLY ? null : (
-        <div className="mb-8 space-y-6">
-          <div>
-            <p className="text-sm uppercase tracking-wide text-tertiary mb-3">
-              Pay with a currency
-            </p>
-            <div className="grid grid-cols-3 gap-2 md:gap-2 justify-items-center">
-              {CURRENCY_PAYMENT_OPTIONS.map((option) =>
-                renderPaymentOptionTile(option)
-              )}
-            </div>
-          </div>
-          <div>
-            <p className="text-sm uppercase tracking-wide text-tertiary mb-3">
-              Pay with a payment method
-            </p>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-2 md:gap-2 justify-items-center">
-              {METHOD_PAYMENT_OPTIONS.filter(
-                (option) => INDEXX_PAY_ONLY || option.name !== "Indexx Pay"
-              ).map((option) =>
-                renderPaymentOptionTile(option)
-              )}
-            </div>
-          </div>
+        <div className="grid grid-cols-2 md:grid-cols-6 gap-2 md:gap-2 mb-8 justify-items-center">
+          {OLDER_PAYMENT_OPTIONS.map((option) => renderPaymentOptionTile(option))}
         </div>
         )}
 
@@ -1902,7 +1884,7 @@ const QuantumMiningPage = () => {
               </span>
             </button>
             <p className="text-center text-sm text-tertiary">
-              indexx Pay supports Card, Apple Pay, Google Pay, PayPal, bank (ACH), Zelle, wire or USDT
+              indexx Pay supports Card, Apple Pay, Google Pay, PayPal or bank (ACH)
             </p>
           </div>
         ) : (

@@ -44,7 +44,7 @@ const IndexxPayReturnPopup: React.FC<{ planName?: string; icon?: StaticImageData
             </p>
             <p className="text-sm md:text-base text-gray-400 mb-8">
               Card and PayPal renew each month. indexx Pay emails you a receipt and a link to manage or cancel your plan.
-              A bank, Zelle, wire or USDT payment switches it on once the money arrives.
+              A bank payment switches it on once the money arrives.
             </p>
           </>
         ) : (
