@@ -463,7 +463,7 @@ export default function Whitepaper() {
             <>
               <CustomListItem content="Website: bitcoinyay.com" />
               <CustomListItem content="Telegram: t.me/+pC3IVlPlwSEyODAx" />
-              <CustomListItem content="X (Twitter): x.com/bitcoin_YAY" />
+              <CustomListItem content="X (Twitter): x.com/bitcoinyay" />
             </>
           }
         />
