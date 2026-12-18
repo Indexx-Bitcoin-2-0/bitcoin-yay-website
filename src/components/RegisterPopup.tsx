@@ -94,7 +94,7 @@ const RegisterPopup: React.FC<RegisterPopupProps> = ({
       return;
     }
 
-    if (!/\S+@\S+\.\S+/.test(formData.email)) {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) {
       setEmailAvailable(null);
       return;
     }
@@ -213,7 +213,7 @@ const RegisterPopup: React.FC<RegisterPopupProps> = ({
 
     if (!formData.email.trim()) {
       newErrors.email = "Email is required.";
-    } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) {
       newErrors.email = "Email address is invalid.";
     } else if (emailAliasInfo.isGmail && emailAliasInfo.hasAlias) {
       newErrors.email =
