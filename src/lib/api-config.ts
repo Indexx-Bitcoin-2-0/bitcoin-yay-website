@@ -18,15 +18,19 @@ export const IS_TEST_API = /^https?:\/\/test\./i.test(API_BASE_URL);
 export const POWER_MINING_STRIPE_ENABLED =
   IS_TEST_API || process.env.NEXT_PUBLIC_POWER_MINING_STRIPE === "on";
 
+/** Live site only: true shows the older payment options whatever the setting below says. */
+const INDEXX_PAY_LIVE_PAUSED = true;
+
 /**
  * indexx Pay on the Buy BTCY and Power Mining pages.
  * Test site: on unless NEXT_PUBLIC_INDEXX_PAY_ONLY=off.
  * Live site: off (the old payment options) unless NEXT_PUBLIC_INDEXX_PAY_ONLY=on.
- * To switch the live site back, set it to off (or remove it) and redeploy.
+ * Paused on the live site since 21 Dec 2026: set INDEXX_PAY_LIVE_PAUSED to false
+ * (with the setting still on) to offer it again.
  */
 export const INDEXX_PAY_ONLY = IS_TEST_API
   ? process.env.NEXT_PUBLIC_INDEXX_PAY_ONLY !== "off"
-  : process.env.NEXT_PUBLIC_INDEXX_PAY_ONLY === "on";
+  : !INDEXX_PAY_LIVE_PAUSED && process.env.NEXT_PUBLIC_INDEXX_PAY_ONLY === "on";
 
 /**
  * Where the indexx Pay calls go (starting a Buy BTCY checkout or a Power Mining
