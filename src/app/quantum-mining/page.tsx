@@ -1822,7 +1822,9 @@ const QuantumMiningPage = () => {
               </div>
             </div>
             {errors.payAmount && (
-              <p className="text-red-500 text-sm mt-2">{errors.payAmount}</p>
+              <p role="alert" className="text-red-500 text-sm mt-2">
+                {errors.payAmount}
+              </p>
             )}
           </div>
 
@@ -1860,11 +1862,17 @@ const QuantumMiningPage = () => {
               aria-busy={isIndexxPayBusy}
               onClick={() => {
                 if (isIndexxPayBusy) return;
-                // No amount yet: send the shopper to the amount box instead
-                // of showing a dimmed button that does nothing.
+                // No amount yet: send the shopper to the amount box and say
+                // why, instead of a dimmed button that does nothing.
                 if (isBuyDisabled) {
                   document.getElementById("quantum-pay-amount")?.focus();
-                  if (!hasNumericPayAmount) return;
+                  if (!hasNumericPayAmount) {
+                    setErrors((prev) => ({
+                      ...prev,
+                      payAmount: "Enter an amount to continue",
+                    }));
+                    return;
+                  }
                 }
                 handleBuyNow();
               }}
