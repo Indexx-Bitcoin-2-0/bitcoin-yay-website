@@ -73,8 +73,8 @@ const EmmmNewYearPopup = () => {
         role="dialog"
         aria-modal="true"
         aria-labelledby="emmm-new-year-title"
-        className="relative m-auto w-full max-w-[380px] rounded-3xl p-6 text-center text-white shadow-2xl"
-        style={{ background: "radial-gradient(circle at 50% 32%, rgba(249,125,22,.32), transparent 46%), #0d1421" }}
+        className="relative m-auto w-full max-w-[420px] overflow-hidden rounded-2xl p-6 text-center text-white shadow-2xl md:max-w-[960px] md:p-12"
+        style={{ background: "radial-gradient(circle at 25% 45%, rgba(255,135,40,.30), transparent 48%), #2a2a2a" }}
         onClick={event => event.stopPropagation()}
       >
         <button
@@ -86,26 +86,45 @@ const EmmmNewYearPopup = () => {
         >
           <X className="h-5 w-5" aria-hidden="true" />
         </button>
-        <Image src={Wordmark} alt="emmm" className="mx-auto h-7 w-auto" />
-        <Image src={Tiger} alt="" className="mx-auto my-4 h-[min(210px,28vh)] w-auto" />
-        <p className="text-xs font-bold uppercase tracking-widest text-[#ff9a45]">New Year gift for BTCY users</p>
-        <h2 id="emmm-new-year-title" className="mt-2 text-3xl font-extrabold leading-tight">Get $25 to predict 2027</h2>
-        <p className="mt-3 text-base text-white/85">
-          Sign up on EMMM with code <b className="text-[#ff9a45]">NY27</b>
-        </p>
-        <a
-          href={HREF}
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={close}
-          className="mt-5 block rounded-xl bg-[#f97d16] py-3.5 text-lg font-bold text-[#171717] hover:bg-[#ff9346]"
-        >
-          Claim my $25
-        </a>
-        <p className="mt-4 text-xs leading-relaxed text-white/70">
-          $25 bonus credit for new users · Deposit $10+ within 7 days to keep it · First 30 depositors ·{" "}
-          <a href="https://emmm.io/predict-2027" target="_blank" rel="noopener noreferrer" className="underline">Terms apply</a> · 18+
-        </p>
+        <div className="flex flex-col items-center md:flex-row md:gap-12">
+          <Image src={Tiger} alt="" className="order-2 my-3 h-[min(200px,24vh)] w-auto md:order-1 md:my-0 md:h-[min(440px,62vh)]" />
+          <div className="contents md:order-2 md:flex md:flex-1 md:flex-col md:items-start md:text-left">
+            <Image src={Wordmark} alt="emmm" className="order-1 h-7 w-auto md:h-10" />
+            <p className="order-3 text-xs font-bold uppercase tracking-widest text-primary md:mt-6 md:text-base">
+              New Year gift for BTCY users
+            </p>
+            <h2
+              id="emmm-new-year-title"
+              className="order-4 mt-2 text-4xl font-bold uppercase leading-[0.95] tracking-tight md:text-6xl"
+            >
+              <span className="text-primary">Get $25</span> to predict 2027
+            </h2>
+            <p className="order-5 mt-3 text-base text-white/85 md:mt-5 md:text-xl">
+              Sign up on EMMM with code <b className="text-primary">NY27</b>
+            </p>
+            <a
+              href={HREF}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={close}
+              aria-label="Claim my $25"
+              className="order-6 mt-4 block w-32 transition-transform duration-300 hover:scale-110 md:mt-6 md:w-40"
+            >
+              {/* The site's own oval button (buy-now-button.webp), with this offer's words */}
+              <svg viewBox="0 0 360 332" className="h-auto w-full" aria-hidden="true">
+                <ellipse cx="180" cy="166" rx="200.6" ry="140.5" transform="rotate(-38.2 180 166)" fill="#ff8728" />
+                <text x="180" textAnchor="middle" fill="#fff" fontSize="48" fontWeight="700">
+                  <tspan x="180" y="156">Claim</tspan>
+                  <tspan x="180" y="212">my $25</tspan>
+                </text>
+              </svg>
+            </a>
+            <p className="order-7 mt-4 text-xs leading-relaxed text-white/70 md:text-sm">
+              $25 bonus credit for new users · Deposit $10+ within 7 days to keep it · First 30 depositors ·{" "}
+              <a href="https://emmm.io/predict-2027" target="_blank" rel="noopener noreferrer" className="underline">Terms apply</a> · 18+
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   );
