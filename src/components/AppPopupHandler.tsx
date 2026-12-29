@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import PopupComponent from "@/components/PopupComponent";
+import EmmmNewYearPopup from "@/components/EmmmNewYearPopup";
 import CustomButton from "@/components/CustomButton";
 import DefaultArt from "@/assets/images/btcy-airdrop/btcy-airdrop-rider.webp";
 import UsdxxMark from "@/assets/images/usdxx/usdxx-mark.webp";
@@ -26,11 +27,13 @@ const AppPopupHandler = () => {
   const pathname = usePathname();
   const router = useRouter();
   const [popup, setPopup] = useState<AppPopup | null>(null);
+  // True once we know there is no admin popup to show, so only one shows at a time.
+  const [noAdminPopup, setNoAdminPopup] = useState(false);
 
   useEffect(() => {
     if (isPopupHiddenOn(pathname)) { setPopup(null); return; }
     let alive = true;
-    loadAppPopup().then(result => { if (alive) setPopup(result); });
+    loadAppPopup().then(result => { if (alive) { setPopup(result); setNoAdminPopup(!result); } });
     return () => { alive = false; };
   }, [pathname]);
 
@@ -49,7 +52,7 @@ const AppPopupHandler = () => {
     else window.open(href, "_blank", "noopener,noreferrer");
   };
 
-  if (!popup) return null;
+  if (!popup) return noAdminPopup && !isPopupHiddenOn(pathname) ? <EmmmNewYearPopup /> : null;
   const ends = endsLabel(popup.endDate);
   // Optional note line set in the admin (App Home Popup → Note line).
   const note = popup.popupNote?.trim();
