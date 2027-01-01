@@ -19,7 +19,18 @@ interface EmailVerificationPopupProps {
   onVerified: () => void;
   onResendCode: () => void;
   verificationApiRoute?: string;
+  resendApiRoute?: string;
+  // Extra fields the resend call needs, e.g. which brand the email should show.
+  resendFields?: Record<string, string>;
+  notice?: string;
 }
+
+// The API's own wording for a wrong or old code would confuse customers.
+const CODE_ERRORS: Record<string, string> = {
+  "Email Registered": "That code isn't right. Please try again.",
+  "Invalid Email Code": "That code isn't right. Please try again.",
+  emailCodeExpired: "That code has expired. Please use Resend below.",
+};
 
 const EmailVerificationPopup: React.FC<EmailVerificationPopupProps> = ({
   isOpen,
@@ -28,6 +39,9 @@ const EmailVerificationPopup: React.FC<EmailVerificationPopupProps> = ({
   onVerified,
   onResendCode,
   verificationApiRoute = FORGOT_PASSWORD_VERIFY_API_ROUTE,
+  resendApiRoute = FORGOT_PASSWORD_API_ROUTE,
+  resendFields,
+  notice,
 }) => {
   const [verificationCode, setVerificationCode] = useState("");
   const [error, setError] = useState("");
@@ -68,7 +82,7 @@ const EmailVerificationPopup: React.FC<EmailVerificationPopupProps> = ({
         const errorMessage =
           extractApiMessage(error.response?.data) ||
           "Invalid verification code. Please try again.";
-        setError(errorMessage);
+        setError(CODE_ERRORS[errorMessage] ?? errorMessage);
       } else {
         setError("Verification failed. Please try again.");
       }
@@ -82,8 +96,9 @@ const EmailVerificationPopup: React.FC<EmailVerificationPopupProps> = ({
     setError("");
 
     try {
-      const response = await axios.post(FORGOT_PASSWORD_API_ROUTE, {
+      const response = await axios.post(resendApiRoute, {
         email: email.trim(),
+        ...resendFields,
       });
 
       if (response.status === 200) {
@@ -119,6 +134,11 @@ const EmailVerificationPopup: React.FC<EmailVerificationPopupProps> = ({
             Please enter the 6 digits code sent to
           </p>
           <p className="text-tertiary text-base">{email}</p>
+          {notice && (
+            <p className="text-tertiary text-base mt-4" role="status">
+              {notice}
+            </p>
+          )}
         </div>
 
         {/* Form */}

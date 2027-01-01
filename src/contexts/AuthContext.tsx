@@ -1,5 +1,6 @@
 "use client";
 
+import { notifyIfEmailNotConfirmed } from "@/lib/confirm-email";
 import React, {
   createContext,
   useContext,
@@ -154,6 +155,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
             .json()
             .catch(() => undefined);
           handleAuthFailure(response, payload);
+          notifyIfEmailNotConfirmed(response.status, payload);
         }
       }
 
@@ -177,6 +179,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
           const authorization = error.config?.headers?.get?.("Authorization");
           if (authorization && error.response) {
             handleAuthFailure(error.response, error.response.data);
+            notifyIfEmailNotConfirmed(error.response.status, error.response.data);
           }
         }
         return Promise.reject(error);
