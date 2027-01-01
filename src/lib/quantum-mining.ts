@@ -1,5 +1,6 @@
 import { io, Socket } from "socket.io-client";
 import axios from "axios";
+import { signInHeader } from "@/lib/sign-in-header";
 import { API_BASE_URL, buildIndexxPayApiUrl } from "@/lib/api-config";
 import {
   QUANTUM_BUY_ORDER_API_ROUTE,
@@ -270,6 +271,7 @@ export async function cancelQuantumOrder(
       QUANTUM_CANCEL_ORDER_API_ROUTE,
       data,
       {
+        headers: signInHeader(),
         validateStatus: () => true,
       }
     );

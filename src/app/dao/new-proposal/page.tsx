@@ -1,5 +1,6 @@
 "use client";
 
+import { signInHeader } from "@/lib/sign-in-header";
 import { useState, FormEvent } from "react";
 import { ChevronDown, Check } from "lucide-react";
 
@@ -99,6 +100,7 @@ export default function NewProposal() {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
+              ...signInHeader(),
           },
           body: JSON.stringify({ email: user?.email }),
         }

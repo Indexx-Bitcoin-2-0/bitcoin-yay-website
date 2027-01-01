@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { forwardSignIn } from "@/lib/sign-in-header";
 import axios, { AxiosError } from "axios";
 import { buildApiUrl } from "@/lib/api-config";
 
@@ -19,6 +20,7 @@ export async function POST(request: Request) {
       payload,
       {
         timeout: 180000,
+        headers: forwardSignIn(request),
       }
     );
 

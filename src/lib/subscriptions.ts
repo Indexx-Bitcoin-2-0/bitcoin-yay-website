@@ -1,4 +1,5 @@
 import { API_BASE_URL } from "@/lib/api-config";
+import { signInHeader } from "@/lib/sign-in-header";
 
 export type PaymentProvider = "stripe" | "paypal" | "indexxpay";
 
@@ -179,6 +180,7 @@ export async function purchaseSubscription(
     method: "POST",
     headers: {
       "Content-Type": "application/json",
+      ...signInHeader(),
     },
     body: JSON.stringify(payload),
   });
@@ -220,6 +222,7 @@ export async function validateCoupon(
     method: "POST",
     headers: {
       "Content-Type": "application/json",
+      ...signInHeader(),
     },
     body: JSON.stringify(requestPayload),
   });
