@@ -1,5 +1,6 @@
 "use client";
 
+import { signInHeader } from "@/lib/sign-in-header";
 import { useState, useEffect } from "react";
 import Image from "next/image";
 
@@ -69,6 +70,7 @@ export default function Dashboard() {
             method: "POST",
             headers: {
               "Content-Type": "application/json",
+              ...signInHeader(),
             },
             body: JSON.stringify({ email: user.email }), // use email from checkAuth
           }
