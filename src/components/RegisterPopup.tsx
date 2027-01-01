@@ -4,6 +4,7 @@ import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import axios from "axios";
 import PopupComponent from "@/components/PopupComponent";
+import ConfirmEmailPopup from "@/components/ConfirmEmailPopup";
 import SetPasswordPopup from "@/components/SetPasswordPopup";
 import SuccessRegistrationPopup from "@/components/SuccessRegistrationPopup";
 import { useAuth } from "@/contexts/AuthContext";
@@ -69,6 +70,7 @@ const RegisterPopup: React.FC<RegisterPopupProps> = ({
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [showSuccessPopup, setShowSuccessPopup] = useState(false);
+  const [confirmingEmail, setConfirmingEmail] = useState("");
   const [isCheckingEmail, setIsCheckingEmail] = useState(false);
   const [isCheckingUsername, setIsCheckingUsername] = useState(false);
   const [emailAvailable, setEmailAvailable] = useState<boolean | null>(null);
@@ -282,6 +284,7 @@ const RegisterPopup: React.FC<RegisterPopupProps> = ({
         password: formData.password,
         confirmPassword: formData.confirmPassword,
         referralCode: formData.referralCode.trim(),
+        recaptchaToken,
       };
 
       const response = await axios.post(REGISTER_API_ROUTE, payload);
@@ -301,7 +304,7 @@ const RegisterPopup: React.FC<RegisterPopupProps> = ({
 
         login(userData);
         onClose();
-        setShowSuccessPopup(true);
+        setConfirmingEmail(userData.email);
 
         setFormData({
           firstName: "",
@@ -456,6 +459,13 @@ const RegisterPopup: React.FC<RegisterPopupProps> = ({
   const handleSkipPassword = () => {
     // User chose to skip setting password, just close the popup
     setShowSetPassword(false);
+  };
+
+  // The account already exists here. Closing without the code is allowed: the
+  // API asks for it again before the first trade, payment or upload.
+  const handleEmailStepDone = () => {
+    setConfirmingEmail("");
+    setShowSuccessPopup(true);
   };
 
   const handleCloseSuccessPopup = () => {
@@ -847,6 +857,13 @@ const RegisterPopup: React.FC<RegisterPopupProps> = ({
         onClose={handleCloseSetPassword}
         onPasswordSet={handlePasswordSet}
         onSkip={handleSkipPassword}
+      />
+
+      {/* Email code - shown right after an email and password registration */}
+      <ConfirmEmailPopup
+        email={confirmingEmail}
+        onDone={handleEmailStepDone}
+        onClose={handleEmailStepDone}
       />
 
       {/* SuccessRegistrationPopup - shown after successful registration */}
