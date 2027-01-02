@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { forwardSignIn } from "@/lib/sign-in-header";
 import axios, { AxiosError } from "axios";
 import { buildApiUrl } from "@/lib/api-config";
 
@@ -38,7 +39,8 @@ export async function GET(
         const encodedEmail = encodeURIComponent(email);
         const forwardUrl = `${MINING_BASE_URL}/getUserSubscriptionPlan/${encodeURIComponent(coinSymbol)}/${encodedEmail}`;
         console.log("Forwarding mining subscription plan request to:", forwardUrl);
-        const response = await axios.get(forwardUrl, { timeout: 180000 });
+        // Pass the visitor's sign-in on, as the other routes here do.
+        const response = await axios.get(forwardUrl, { timeout: 180000, headers: forwardSignIn(request) });
 
         return NextResponse.json(response.data, { status: response.status });
     } catch (err) {

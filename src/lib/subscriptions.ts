@@ -306,6 +306,7 @@ export async function fetchUserSubscriptionPlan(
     )}`,
     {
       method: "GET",
+      headers: signInHeader(),
     }
   );
 
