@@ -36,6 +36,7 @@ import {
   SELL_BTCY_ELIGIBILITY_ROUTE,
 } from "@/routes";
 import { getAuthenticatedWalletUrl } from "@/lib/authenticated-wallet";
+import { signInHeader } from "@/lib/sign-in-header";
 import {
   applyReceivedAmountDeduction,
   fetchPrices,
@@ -153,6 +154,8 @@ const isKycBlockedEligibility = (eligibility: SellEligibilityData | null) => {
 const fetchSellEligibility = (email: string) =>
   axios.get(SELL_BTCY_ELIGIBILITY_ROUTE, {
     params: { email },
+    // The server answers this only for the signed-in customer's own account.
+    headers: signInHeader(),
     validateStatus: () => true,
   });
 
