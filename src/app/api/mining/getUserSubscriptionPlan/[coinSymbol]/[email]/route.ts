@@ -3,6 +3,8 @@ import axios, { AxiosError } from "axios";
 import { buildApiUrl } from "@/lib/api-config";
 
 const MINING_BASE_URL = buildApiUrl("/api/v1/mining");
+const COIN_SYMBOL = /^[A-Za-z0-9]{1,15}$/;
+const EMAIL = /^[^\s\/\\?#%@]+@[^\s\/\\?#%@]+\.[^\s\/\\?#%@]+$/;
 
 export async function GET(
     request: Request,
@@ -23,9 +25,18 @@ export async function GET(
         );
     }
 
+    // Both parts go into the address of a call to our API. Only a plain coin name
+    // and a plain email are passed on, so this route can't be pointed at another API.
+    if (!COIN_SYMBOL.test(coinSymbol) || !EMAIL.test(email)) {
+        return NextResponse.json(
+            { error: "coinSymbol or email is not valid" },
+            { status: 400 }
+        );
+    }
+
     try {
         const encodedEmail = encodeURIComponent(email);
-        const forwardUrl = `${MINING_BASE_URL}/getUserSubscriptionPlan/${coinSymbol}/${encodedEmail}`;
+        const forwardUrl = `${MINING_BASE_URL}/getUserSubscriptionPlan/${encodeURIComponent(coinSymbol)}/${encodedEmail}`;
         console.log("Forwarding mining subscription plan request to:", forwardUrl);
         const response = await axios.get(forwardUrl, { timeout: 180000 });
 
