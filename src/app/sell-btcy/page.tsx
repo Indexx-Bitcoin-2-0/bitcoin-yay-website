@@ -150,9 +150,10 @@ const isKycBlockedEligibility = (eligibility: SellEligibilityData | null) => {
   );
 };
 
-const fetchSellEligibility = (email: string) =>
+const fetchSellEligibility = (email: string, accessToken?: string) =>
   axios.get(SELL_BTCY_ELIGIBILITY_ROUTE, {
     params: { email },
+    headers: accessToken ? { Authorization: `Bearer ${accessToken}` } : undefined,
     validateStatus: () => true,
   });
 
@@ -294,7 +295,7 @@ export default function SellBtcyPage() {
 
       setEligibilityLoading(true);
       try {
-        const response = await fetchSellEligibility(user.email);
+        const response = await fetchSellEligibility(user.email, user.access_token);
         if (!isActive) return;
 
         setSellEligibility(normalizeSellEligibility(response.data));
@@ -441,7 +442,7 @@ export default function SellBtcyPage() {
     try {
       setLoading(true);
 
-      const eligibilityResponse = await fetchSellEligibility(user.email);
+      const eligibilityResponse = await fetchSellEligibility(user.email, user.access_token);
       const eligibility = normalizeSellEligibility(eligibilityResponse.data);
       setSellEligibility(eligibility);
 
