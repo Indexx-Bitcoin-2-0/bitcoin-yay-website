@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { forwardSignIn } from "@/lib/sign-in-header";
+import { forwardSignIn, signInMissing } from "@/lib/sign-in-header";
 import axios, { AxiosError } from "axios";
 import { buildApiUrl } from "@/lib/api-config";
 
@@ -17,6 +17,9 @@ export async function GET(
             { status: 500 }
         );
     }
+
+    const notSignedIn = signInMissing(request);
+    if (notSignedIn) return notSignedIn;
 
     const { coinSymbol, email } = params;
     if (!coinSymbol || !email) {

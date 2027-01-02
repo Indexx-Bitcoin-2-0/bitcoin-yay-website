@@ -16,3 +16,13 @@ export const forwardSignIn = (request: Request): Record<string, string> => {
   const header = request.headers.get("authorization");
   return header ? { Authorization: header } : {};
 };
+
+/**
+ * For our own API routes: the answer to send back when the caller is not signed in, or nothing
+ * when they are. These routes pass a request on to the API, so they are not left open to
+ * callers with no sign-in. The API itself still checks whose sign-in it is.
+ */
+export const signInMissing = (request: Request): Response | null =>
+  /^Bearer\s+\S+/i.test(request.headers.get("authorization") || "")
+    ? null
+    : Response.json({ success: false, error: "Please sign in first." }, { status: 401 });

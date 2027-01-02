@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { signInHeader } from "@/lib/sign-in-header";
 
 export default function DataDeletionPage() {
   const [email, setEmail] = useState("");
@@ -18,6 +19,7 @@ export default function DataDeletionPage() {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
+          ...signInHeader(),
         },
         body: JSON.stringify({ email }),
       });

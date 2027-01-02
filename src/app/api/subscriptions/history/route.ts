@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { forwardSignIn, signInMissing } from "@/lib/sign-in-header";
 import axios, { AxiosError } from "axios";
 import { buildApiUrl } from "@/lib/api-config";
 
@@ -12,6 +13,9 @@ export async function GET(request: Request) {
     );
   }
 
+  const notSignedIn = signInMissing(request);
+  if (notSignedIn) return notSignedIn;
+
   try {
     const url = new URL(request.url);
     console.log("Forwarding subscription history request to:", `${SUBSCRIPTIONS_BASE_URL}/history${url.search}`);
@@ -19,6 +23,7 @@ export async function GET(request: Request) {
       `${SUBSCRIPTIONS_BASE_URL}/history${url.search}`,
       {
         timeout: 180000,
+        headers: forwardSignIn(request),
       }
     );
 

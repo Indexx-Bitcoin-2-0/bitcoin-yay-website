@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { forwardSignIn } from "@/lib/sign-in-header";
+import { forwardSignIn, signInMissing } from "@/lib/sign-in-header";
 import axios, { AxiosError } from "axios";
 import { buildApiUrl } from "@/lib/api-config";
 
@@ -12,6 +12,9 @@ export async function POST(request: Request) {
       { status: 500 }
     );
   }
+
+  const notSignedIn = signInMissing(request);
+  if (notSignedIn) return notSignedIn;
 
   try {
     const payload = await request.json();
