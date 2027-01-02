@@ -498,7 +498,9 @@ export default function SellBtcyPage() {
         network,
       };
 
-      const res = await axios.post(SELL_BTCY_CREATE_ORDER_ROUTE, payload);
+      const res = await axios.post(SELL_BTCY_CREATE_ORDER_ROUTE, payload, {
+        headers: user.access_token ? { Authorization: `Bearer ${user.access_token}` } : undefined,
+      });
 
       console.log("SELL ORDER RESPONSE:", res.data);
 
