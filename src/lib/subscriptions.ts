@@ -149,7 +149,8 @@ export async function fetchPlanCatalog(email?: string): Promise<PlanCatalog> {
     url.searchParams.set("email", trimmedEmail);
   }
 
-  const response = await fetch(url.toString(), { method: "GET" });
+  // The sign-in goes along only when the catalog is asked for one customer.
+  const response = await fetch(url.toString(), { method: "GET", headers: trimmedEmail ? signInHeader() : {} });
   const result = await response.json().catch(() => null);
   if (!response.ok || !result?.success) {
     throw new Error(result?.error || "Unable to load the plan catalog.");
@@ -258,6 +259,7 @@ export async function fetchSubscriptionHistory(
     `${SUBSCRIPTION_HISTORY_URL}?${queryParams.toString()}`,
     {
       method: "GET",
+      headers: signInHeader(),
     }
   );
 
@@ -280,6 +282,7 @@ export async function changeSubscriptionPlan(
     method: "POST",
     headers: {
       "Content-Type": "application/json",
+      ...signInHeader(),
     },
     body: JSON.stringify(payload),
   });
@@ -332,7 +335,7 @@ async function startIndexxPaySubscription(
   const here = typeof window !== "undefined" ? window.location.href.split("#")[0].split("?")[0] : "";
   const response = await fetch(`${LOCAL_SUBSCRIPTIONS_BASE_URL}/indexx-pay`, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json", ...signInHeader() },
     body: JSON.stringify({
       email: payload.email,
       planKey: payload.planKey,

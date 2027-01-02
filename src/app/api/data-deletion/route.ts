@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { forwardSignIn } from "@/lib/sign-in-header";
 import axios, { AxiosError } from "axios";
 import { API_BASE_URL } from "@/lib/api-config";
 
@@ -20,7 +21,8 @@ export async function POST(request: Request) {
 
     const response = await axios.post<DeleteAccountResponse>(
       `${API_BASE_URL}/api/v1/inex/user/deleteaccount`,
-      { email }
+      { email },
+      { headers: forwardSignIn(request) }
     );
 
     return NextResponse.json(
